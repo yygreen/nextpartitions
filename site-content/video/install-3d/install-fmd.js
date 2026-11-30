@@ -77,10 +77,12 @@ const CAM = [
   // step 4: one bracket pair in close-up, then the wall from the front
   [67, [PX + 9, 67.5, -61.25 + 10], [PX + 0.8, 64, -61], 40],
   [78.5, [PX + 7, 67, -61.25 + 9], [PX + 0.4, 64, -61], 40],
-  [81.5, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
-  [83, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
-  [88, [MID - 32, 42, 14], [MID - 38, 41, -61], 52],
-  [91.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
+  // then a straight-on medium shot of the back wall, both bracket heights in frame: hold on this panel line, pan along
+  // the wall while the other brackets go on (a pulsing ring marks each), then back to the room
+  [S[4] + 17.5, [PX + 4, 42, -61.25 + 73], [PX - 2, 41, -61.25], 52],
+  [S[4] + 19, [PX + 4, 42, -61.25 + 73], [PX - 2, 41, -61.25], 52],
+  [S[4] + 25, [MID - 4, 42, -61.25 + 75], [MID - 10, 41, -61.25], 52],
+  [S[4] + 29.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
   // step 5: panels drop in, then the through-bolt at a wall bracket
   [95, [RUN + 20, 150, 120], [MID - 6, 20, -36], 40],
   [99.5, [RUN + 8, 146, 110], [MID - 6, 20, -36], 40],
@@ -281,7 +283,7 @@ function addBacking() {
 // leveling bracket, washer and top nut
 const Y = { clampW: 0, clampN: 0.07, levN: 0.5, levW: 0.8, topW: 1.0, topN: 1.07 }
 const BR_Y = [18, 64]
-// pulsing rings that mark each wall bracket as it goes on in the medium shot (drawn in the overlay)
+// [t, point]: a pulsing ring marks a part that has just gone on in a wider shot
 const PINGS = []
 function buildOps() {
   const T = spec.pil.t, wallZ = -spec.depth + 0.06, pt = spec.panel.t // the tiles sit 0.05 in front of the wall line
@@ -330,13 +332,13 @@ function buildOps() {
   const t4 = S[4] + 5.2
   wallBracket(PX, 64, 1, t4, true)
   wallBracket(PX, 64, -1, t4 + 8.6, false)
-  k = 0
-  // the rest go on pair by pair, right to left, as the camera pans along the wall
-  for (const px of [...spec.panels].sort((a, b) => b - a)) for (const y of BR_Y) {
-    if (px === PX && y === 64) continue
-    const t = S[4] + 21 + (k++) * 0.85
-    for (const s of [1, -1]) wallBracket(px, y, s, t, false)
-    PINGS.push([t + 0.45, [px, y, wallZ + 1]])
+  // the rest go on pair by pair along the wall in the medium shot; a pulsing ring marks each pair as it goes on
+  // order: the centre line's lower pair, then the right line, then the left line once the camera has panned to it
+  const [L1, L2, L3] = spec.panels
+  for (const [k, [px, y]] of [[L2, 18], [L3, 64], [L3, 18], [L1, 64], [L1, 18]].entries()) {
+    const t = S[4] + 19.3 + k * 1.0
+    for (const [j, s] of [1, -1].entries()) wallBracket(px, y, s, t + j * 0.15, false)
+    PINGS.push([t + 0.5, [px, y, wallZ + 1]])
   }
   // --- step 5: through-bolts at the wall brackets ---
   const t5 = S[5] + 10.5
@@ -521,7 +523,7 @@ const LABELS = [
   [S[3] + 25.6, S[4] - 0.3, () => [anchors[2][0], 0.85, anchors[2][1]], 'Leveling nuts on one level line', 40, -120],
   [S[4] + 6.4, S[4] + 9.2, () => [PX + 0.5 + 0.95, 64.5, -spec.depth], 'Wall plug in the backing', 90, -150],
   [S[4] + 10, S[4] + 13.2, () => [PX + 0.5 + 1.2, 65, -spec.depth + 0.2], 'Angle bracket', 120, -140],
-  [S[4] + 14, S[4] + 17.4, () => [PX - 0.5, 64, -spec.depth + 1], 'The panel slots in between', -120, -150],
+  [S[4] + 14, S[4] + 16.3, () => [PX - 0.5, 64, -spec.depth + 1], 'The panel slots in between', -120, -150],
   [S[5] + 4, S[5] + 8.5, () => [spec.panels[1], spec.panel.y0 * 0.5, -spec.panel.front - 6], 'Block holds the height', 90, -120],
   [S[5] + 11.2, S[6] - 0.3, () => [PX + 0.6, 64, -spec.depth + 0.85], 'Through-bolt, finger tight', 90, -140],
   [S[6] + 6, S[6] + 11, () => [pil(3).x + pil(3).w / 2, spec.pil.y0 + SHOE_UP + 2 + pilDy(3, now), 0.4], 'Shoe held up for now', 70, -110],
@@ -546,6 +548,14 @@ const LABELS = [
   [S[10] + 2.6, S[10] + 8.4, () => [P2, spec.pil.y1 - 2, 0.6], 'Firm, no rocking at the floor', 70, -100],
   [S[10] + 10.2, S[10] + 13.6, () => [spec.doors[0].x + spec.doors[0].w - spec.latch.fromEdge, spec.latch.y, 0.6], 'Opens from outside in an emergency', 60, -110],
 ]
+function pings(t) {
+  return PINGS.map(([a, p]) => {
+    const u = (t - a) / 2.2
+    if (u < 0 || u > 1) return ''
+    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
+  }).join('')
+}
 function label(slot, [a, b, at, text, dx, dy], t) {
   const el = document.getElementById('l' + slot)
   const r = win(t, a, b)
@@ -563,14 +573,6 @@ const dashed = (p0, p1, r, d = 1) => {
 }
 // step 3: the level line across the leveling nuts; step 7: a plumb line down a pilaster and a door opening's width;
 // step 10: a push arrow at a pilaster top
-function pings(t) {
-  return PINGS.map(([a, p]) => {
-    const u = (t - a) / 2.2
-    if (u < 0 || u > 1) return ''
-    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
-  }).join('')
-}
 function guides(t) {
   let s = ''
   let r = win(t, S[3] + 25.2, S[4] - 0.3, 0.6, 0.4)
