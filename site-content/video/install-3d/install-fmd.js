@@ -77,7 +77,9 @@ const CAM = [
   // step 4: one bracket pair in close-up, then the wall from the front
   [67, [PX + 9, 67.5, -61.25 + 10], [PX + 0.8, 64, -61], 40],
   [78.5, [PX + 7, 67, -61.25 + 9], [PX + 0.4, 64, -61], 40],
-  [83.5, [MID + 30, 92, 100], [MID - 6, 34, -54], 44],
+  [81.5, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
+  [83, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
+  [88, [MID - 32, 42, 14], [MID - 38, 41, -61], 52],
   [91.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
   // step 5: panels drop in, then the through-bolt at a wall bracket
   [95, [RUN + 20, 150, 120], [MID - 6, 20, -36], 40],
@@ -310,7 +312,7 @@ function buildOps() {
     }
   })
   // --- step 4: wall brackets. Close-up on the upper pair at PX, then the rest quickly ---
-  const wallBracket = (px, y, s, t, detailed) => {
+  const wallBracket = (px, y, s, t, detailed, glow) => {
     const face = px + s * pt / 2
     const legX = face + s * 0.95
     const holes = [y + 0.5, y - 0.5]
@@ -319,7 +321,7 @@ function buildOps() {
       ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((hy, i) => HW.driveScrew(ops, V(legX, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach((hy) => ops.add(HW.screw(1), V(legX, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
@@ -329,7 +331,7 @@ function buildOps() {
   k = 0
   for (const px of spec.panels) for (const y of BR_Y) for (const s of [1, -1]) {
     if (px === PX && y === 64) continue
-    wallBracket(px, y, s, S[4] + 20.5 + (k++) * 0.28, false)
+    wallBracket(px, y, s, S[4] + 20.5 + (k++) * 0.28, false, [S[4] + 28.5, S[4] + 30])
   }
   // --- step 5: through-bolts at the wall brackets ---
   const t5 = S[5] + 10.5
