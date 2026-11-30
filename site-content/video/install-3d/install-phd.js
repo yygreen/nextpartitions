@@ -79,8 +79,12 @@ const CAM = [
   // step 3: one U-bracket in close-up, then the wall from the front
   [41, [PX + 7, 67.5, -D + 10], [PX, 64, -61], 40],
   [52, [PX + 5, 66.5, -D + 8.5], [PX, 64, -61], 40],
-  [55, [MID + 30, 92, 100], [MID - 6, 34, -54], 44],
-  [63.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
+  // then along the top row to the right, down, back along the bottom row and up: each bracket goes on as the camera reaches it
+  [54.6, [PX + 16, 67, -D + 25], [PX + 18, 64, -D], 40],
+  [56.4, [131.75 + 8, 67, -D + 25], [131.75, 63.5, -D], 40],
+  [57.7, [131.75 + 8, 27, -D + 28], [131.75, 18.5, -D], 40],
+  [61.2, [59.75 + 8, 27, -D + 28], [59.75, 18.5, -D], 40],
+  [63.6, [59.75 + 8, 67, -D + 25], [59.75, 63.5, -D], 40],
   // step 4: the floor brackets at the third pilaster, then low along the front line
   [68.8, [P2 + 10, 11, 15], [P2 + 1, 0.6, -1.3], 40],
   [76, [P2 + 8.5, 10, 13], [P2 + 1, 0.6, -1.3], 40],
@@ -336,14 +340,15 @@ function buildOps() {
     }
   }
   wallBracket(PX, 64, S[3] + 5.2, true)
-  let k = 0
-  for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) wallBracket(px, y, S[3] + 18.5 + (k++) * 0.3, false)
+  // the rest in the order the camera passes them (see the step 3 camera keys)
+  const [L1, L2, L3] = spec.panels
+  ;[[L3, 64, 55.5], [L3, 18, 57.3], [L2, 18, 59.1], [L1, 18, 60.9], [L1, 64, 62.9]].forEach(([px, y, t]) => wallBracket(px, y, t, false))
   // --- step 4: floor L-brackets on plugs. Close-up at the third pilaster ---
   const t4 = S[4] + 4.6
   spec.pilasters.forEach((p, i) => floorAt(p).forEach((x, j) => {
     const L = () => HW.angle(LEG_A, 2.2, 2), pos = V(x, 0, -T), hole = V(x, 0, PLUG_Z)
     if (i === 2) {
-      HW.drillPlug(ops, hole, UP, t4 + j * 2, { down: V(0, 0, 1) })
+      HW.drillPlug(ops, hole, UP, t4 + j * 2, { down: V(0, 0, 1), lift: 0.02 })
       ops.add(L(), pos, UP, t4 + 4.4 + j * 0.4, { dist: 3, dur: 0.6, down: RIGHT })
       HW.driveScrew(ops, V(x, 0.12, PLUG_Z), UP, t4 + 5.4 + j * 1.5, { down: V(0, 0, 1) })
     } else {
@@ -373,7 +378,7 @@ function buildOps() {
     })
   }
   pilBracket(PX, 64, S[6] + 12.6, true)
-  k = 0
+  let k = 0
   for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) pilBracket(px, y, S[6] + 17.6 + (k++) * 0.12, false)
   // --- step 7: through-bolts. Close-up at PX: drilled through from stall 2, barrel nut in, screw from stall 3 ---
   const bz = pilZ - 1.1, tb = S[7] + 16

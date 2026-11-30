@@ -203,7 +203,8 @@ export function driveScrew(ops, pos, n, t, o = {}) {
 export function drillPlug(ops, pos, n, t, o = {}) {
   ops.add(drill(), pos, n, t, { kind: 'tool', dur: 0.35, hold: 0.55, dist: 3.5, depth: 0.6, down: o.down })
   ops.hole(pos, n, t + 0.5, 0.17, o.holeUntil ?? t + 1.6)
-  ops.add(plug(), pos, n, t + 1.4, { dist: 1.4, dur: 0.4 })
+  // lift: set the plug's cap a hair proud of a surface that sits exactly at pos, so the two don't flicker
+  ops.add(plug(), o.lift ? pos.clone().add(n.clone().multiplyScalar(o.lift)) : pos, n, t + 1.4, { dist: 1.4, dur: 0.4 })
 }
 
 // ---------- kit cards ----------
