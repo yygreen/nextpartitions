@@ -35,7 +35,7 @@ const FACE = '#64788c', SEAM = '#34404b', CORE = '#c9a46c'
 // the alcove: its side walls return this far in front of the pilaster faces
 const RET = 20
 // the right end of the front: an alcove pilaster this wide, then an in-line front panel to the right wall
-const AP_W = 5, FP_LEN = 18, FP_GAP = 0.5, FP_WALL = 1
+const AP_W = 5, FP_LEN = 30, FP_GAP = 0.5, FP_WALL = 1 // the panel is wide enough not to read as a door
 const RUN = 156.5 + AP_W + FP_GAP + FP_LEN + FP_WALL, MID = RUN / 2
 const FP = { x0: 156.5 + AP_W + FP_GAP, x1: RUN - FP_WALL, y0: 12, y1: 70 }
 
@@ -330,7 +330,7 @@ function alcoveSpec(s0) {
   s.run = RUN
   s.pilasters[4] = { x: 156.5, w: AP_W }
   s.stalls[3] = [s.stalls[3][0], RUN]
-  s.toilets[3] = 154 // the door is offset from the toilet in an alcove's end stall
+  s.toilets[3] = 160 // the door is offset from the toilet in an alcove's end stall
   return s
 }
 function setup({ specs, width, height, gl = 1 }) {
@@ -472,7 +472,7 @@ const floorAt = (p, i) => (p.w > 6 ? [p.x + 1.4, p.x + p.w - 1.4] : [i === 0 ? p
 const boltsAt = (p) => (p.w > 16 ? [p.x + 2, p.x + p.w - 2] : [p.x + p.w / 2])
 const pilOf = (px) => spec.pilasters.findIndex((p) => px > p.x && px < p.x + p.w)
 const LEG_A = 1.1, PLUG_Z = -T - 0.7, BOLT_Y = 1.7, LY = 0.05
-const CLIP_Y = [17, 63] // alcove clips, near the front panel's top and bottom
+const CLIP_Y = [63, 17] // alcove clips, near the front panel's top and bottom (the upper one in close-up)
 
 // every fastening, in time order
 function buildOps() {
@@ -589,10 +589,10 @@ function buildOps() {
   // alcove clips: on the back, one leg on the alcove pilaster's back face, the other on the front panel's back face
   const ap = spec.pilasters[4], cx = (ap.x + ap.w + FP.x0) / 2
   CLIP_Y.forEach((y, n) => {
-    const t = S[8] + 25.8 + n * 1.6
+    const t = S[8] + 25.8 + n * 2.2
     ops.add(alcoveClip(), V(cx, y, -T), BACK, t, { dist: 3, dur: 0.5 })
     ;[[ap.x + ap.w - 0.8, -T - 0.12], [FP.x0 + 0.8, -T / 2 - PT / 2 - 0.1]].forEach(([x, z], j) => {
-      if (n === 1) HW.driveScrew(ops, V(x, y, z), BACK, t + 0.8 + j * 1.1, { len: 0.5, tool: j === 0 })
+      if (n === 0) HW.driveScrew(ops, V(x, y, z), BACK, t + 0.8 + j * 1.1, { len: 0.5, tool: j === 0 })
       else ops.add(HW.screw(0.5), V(x, y, z), BACK, t + 0.6 + j * 0.2, { dist: 1, dur: 0.4, spin: 2 })
     })
   })
@@ -787,7 +787,7 @@ const LABELS = [
   [S[4] + 11.2, S[4] + 13, () => [pil(2).x + pil(2).w - 1.4, 1.8, -T - 0.06], 'L-bracket, loose for now', 70, -120],
   [S[4] + 17.2, S[4] + 18.8, () => [pil(0).x + pil(0).w - 1.2, 1.8, -T - 0.06], 'One bracket, away from the wall', 80, -130],
   [S[5] + 4, S[5] + 8.5, () => [spec.panels[1], spec.panel.y0 * 0.5, -spec.panel.front - 6], 'Block holds the height', 90, -120],
-  [S[5] + 7.2, S[5] + 11.4, () => [(FP.x0 + FP.x1) / 2, FP.y1, -T / 2], 'Front panel, in line', -60, -110],
+  [S[5] + 7.2, S[5] + 11.4, () => [(FP.x0 + FP.x1) / 2, FP.y1, -T / 2], 'Fixed front panel, in line', -60, -110],
   [S[6] + 6.4, S[6] + 8.6, () => [PX + HOLE, 64.6 + DROP, -T - 0.12], 'U-bracket', 80, -140],
   [S[6] + 9, S[6] + 11.4, () => [PX - HOLE, 64.6 + DROP, -T - 0.12], 'Pilot hole: back face only', -80, -150],
   [S[6] + 14.6, S[6] + 16.8, () => [P2, spec.pil.y0 + DROP - 0.5, -T / 2], 'Leveling bolt in the reinforced foot', 80, -90],
@@ -797,6 +797,7 @@ const LABELS = [
   [S[7] + 17.6, S[7] + 19.8, () => [pil(0).x + pil(0).w - 1.2, BOLT_Y, -T - 0.12], 'Screwed to the L-bracket', 80, -120],
   [S[8] + 5.4, S[8] + 8.6, () => [pil(3).x + pil(3).w / 2, spec.pil.y1, 0], 'Tops level with each other', 60, 110],
   [S[8] + 9.8, S[8] + 14.2, () => [(pil(3).x + pil(3).w + pil(4).x) / 2, 76, 0], 'Last opening: check it at the far wall', -60, -110],
+  [S[8] + 10.4, S[8] + 14.2, () => [(FP.x0 + FP.x1) / 2, 50, 0], 'Fixed front panel', 40, 110],
   [S[8] + 15.8, S[8] + 17.8, () => [PX - EAR, 64, -T - 1.1], 'Pilot hole into one face', -60, -140],
   [S[8] + 19.4, S[8] + 21.2, () => [PX + EAR + 0.1, 64, -T - 1.1], 'A screw from each side', 60, -140],
   [S[8] + 27.6, S[8] + 29.4, () => [(pil(4).x + pil(4).w + FP.x0) / 2, 63, -T - 0.2], 'Alcove clip', 70, -110],
@@ -815,6 +816,7 @@ const LABELS = [
   [S[11] + 31.2, S[11] + 35, () => [spec.doors[0].x, spec.hinge.tops[0] - 2, 0.4], 'Hinges set the resting position', 70, -80],
   [S[11] + 36.6, S[12] - 0.3, () => [pil(2).x - 0.15, 46, 0.3], 'Even gaps', 70, -110],
   [S[12] + 1, S[12] + 4, () => [spec.doors[0].x + spec.doors[0].w - spec.latch.fromEdge, spec.latch.y, 0.6], 'Opens from outside in an emergency', 60, -110],
+  [S[12] + 12.8, S[12] + 15.8, () => [(FP.x0 + FP.x1) / 2, 50, 0], 'Fixed front panel', -40, -130],
   [S[12] + 5.6, S[12] + 6.8, () => [SCRATCH.x0 + 0.6, SCRATCH.y0 + 0.2, -0.1], 'Small scratch', -60, -120],
   [S[12] + 7.4, S[12] + 10, () => [SCRATCH.x0 + 0.6, SCRATCH.y0 + 0.2, -0.1], 'Thin coat of matching paint', -60, -120],
 ]
