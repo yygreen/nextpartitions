@@ -467,6 +467,8 @@ const boltsAt = (p) => (p.w > 16 ? [p.x + 3.2, p.x + p.w - 3.2] : p.w > 6 ? [p.x
 const pilOf = (px) => spec.pilasters.findIndex((p) => px > p.x && px < p.x + p.w)
 const LEG_A = 1.1, PLUG_Z = -T - 0.7, BOLT_Y = 1.7, CLIP_T = 0.05, CLIP_Y = 0.01
 
+// [t, point]: a pulsing ring marks a part that has just gone on in a wider shot
+const PINGS = []
 // every fastening, in time order
 function buildOps() {
   const wallZ = -D + 0.06 // the tiles sit 0.05 in front of the wall line
@@ -483,9 +485,9 @@ function buildOps() {
     }
   }
   wallBracket(PX, 64, S[3] + 5.2, true)
-  // the rest go on along the wall in the medium shot, each glowing orange until the end of the step
+  // the rest go on along the wall in the medium shot, each marked by a pulsing ring as it goes on
   const [L1, L2, L3] = spec.panels
-  ;[[L2, 18], [L3, 64], [L3, 18], [L1, 64], [L1, 18]].forEach(([px, y], k) => wallBracket(px, y, S[3] + 19.3 + k * 0.9, false, [S[4] - 1.5, S[4]]))
+  ;[[L2, 18], [L3, 64], [L3, 18], [L1, 64], [L1, 18]].forEach(([px, y], k) => { const t = S[3] + 19.3 + k * 0.9; wallBracket(px, y, t, false); PINGS.push([t + 0.45, [px, y, -D + 1]]) })
   // --- step 4: floor plugs, a shoe clip on each, the L-bracket over it. Close-up at the third pilaster ---
   const t4 = S[4] + 4.6
   spec.pilasters.forEach((p, i) => floorAt(p).forEach((x, j) => {
@@ -761,6 +763,14 @@ const LABELS = [
   [S[10] + 40.4, S[11] - 0.3, () => [pil(2).x - 0.15, 46, 0.3], 'Even gaps', 70, -110],
   [S[11] + 2.4, S[11] + 6, () => [spec.doors[0].x + spec.doors[0].w - spec.latch.fromEdge, spec.latch.y, 0.6], 'Opens from outside in an emergency', 60, -110],
 ]
+function pings(t) {
+  return PINGS.map(([a, p]) => {
+    const u = (t - a) / 2.2
+    if (u < 0 || u > 1) return ''
+    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
+  }).join('')
+}
 function label(slot, [a, b, at, text, dx, dy, steel], t) {
   const el = document.getElementById('l' + slot)
   const r = win(t, a, b), col = steel ? STEEL_LBL : '#fe7802'
@@ -814,7 +824,7 @@ window.frameAt = function (t) {
   const fd = Math.max(...kits.cards.map((c) => Math.max(1 - Math.abs(t - c.t0 + 0.05) / 0.35, 1 - Math.abs(t - c.t1 - 0.05) / 0.35, 0)))
   flash.style.opacity = fd
   const active = kc ? [] : LABELS.filter(([a, b]) => t > a && t < b).slice(0, 3)
-  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t)
+  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t) + pings(t)
   for (let i = active.length; i < 3; i++) document.getElementById('l' + i).style.opacity = 0
   hookEl.style.opacity = clamp((S[1] - t) / 0.7)
   $('#hook .txt').style.opacity = clamp((t - 0.3) / 0.8) * clamp((S[1] - 0.2 - t) / 0.5)
