@@ -80,12 +80,8 @@ const CAM = [
   // step 3: one bracket pair in close-up, then the wall from the front (nothing stands in front of the wall yet)
   [34, [PX + 9, 67.5, -61.25 + 10], [PX + 0.8, 64, -61], 40],
   [45.5, [PX + 7, 67, -61.25 + 9], [PX + 0.4, 64, -61], 40],
-  // then a straight-on medium shot of the back wall, both bracket heights in frame: hold on this panel line, pan along
-  // the wall while the other brackets go on (a pulsing ring marks each), then back to the room
-  [S[3] + 17.5, [PX + 4, 42, -61.25 + 73], [PX - 2, 41, -61.25], 52],
-  [S[3] + 19, [PX + 4, 42, -61.25 + 73], [PX - 2, 41, -61.25], 52],
-  [S[3] + 25, [MID - 4, 42, -61.25 + 75], [MID - 10, 41, -61.25], 52],
-  [S[3] + 29.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
+  [50.5, [MID + 30, 84, 100], [MID - 6, 34, -54], 44],
+  [58.5, [MID + 18, 82, 92], [MID - 12, 34, -54], 44],
   // step 4: a floor bracket in close-up, the rest low along the front; then its ceiling bracket, the rest along the ceiling
   [64, [FXA + 10, 11, 17], [FXA + 0.6, 1, -0.6], 40],
   [72.5, [FXA + 8, 10, 15], [FXA + 0.6, 1.2, -0.6], 40],
@@ -354,8 +350,6 @@ const rods = [] // the anchors' x-ray continuation above the ceiling: shown once
 // every fastening, in time order
 const BR_Y = [18, 64]
 const fixT = [] // when each fixing point's floor bracket (and leveling bolt) and ceiling bracket are in
-// [t, point]: a pulsing ring marks a part that has just gone on in a wider shot
-const PINGS = []
 function buildOps() {
   const T = spec.pil.t, D = spec.depth, wallZ = -D + 0.06, pt = spec.panel.t, zc = -T / 2 // tiles sit 0.06 in front of the wall line
   // --- step 3: wall brackets. Close-up on the upper pair at PX, then the rest quickly ---
@@ -373,14 +367,10 @@ function buildOps() {
   const t3 = S[3] + 5.2
   wallBracket(PX, 64, 1, t3, true)
   wallBracket(PX, 64, -1, t3 + 8.6, false)
-  // the rest go on pair by pair along the wall in the medium shot; a pulsing ring marks each pair as it goes on
   let k = 0
-  // order: the centre line's lower pair, then the right line, then the left line once the camera has panned to it
-  const [L1, L2, L3] = spec.panels
-  for (const [k, [px, y]] of [[L2, 18], [L3, 64], [L3, 18], [L1, 64], [L1, 18]].entries()) {
-    const t = S[3] + 19.3 + k * 1.0
-    for (const [j, s] of [1, -1].entries()) wallBracket(px, y, s, t + j * 0.15, false)
-    PINGS.push([t + 0.5, [px, y, wallZ + 1]])
+  for (const px of spec.panels) for (const y of BR_Y) for (const s of [1, -1]) {
+    if (px === PX && y === 64) continue
+    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false)
   }
   // --- step 4: floor brackets, then ceiling brackets. Close-up at FXA for each, the rest quickly ---
   const t4 = S[4] + 5
@@ -621,7 +611,7 @@ const LABELS = [
   [S[2] + 9.4, S[3] - 0.2, () => [FXA, C, ZC], 'Same point on the ceiling', 70, 110],
   [S[3] + 6.4, S[3] + 9.2, () => [PX + 0.5 + 0.95, 64.5, -spec.depth], 'Wall plug in the backing', 90, -150],
   [S[3] + 10, S[3] + 13.2, () => [PX + 0.5 + 1.2, 65, -spec.depth + 0.2], 'Angle bracket', 120, -140],
-  [S[3] + 14, S[3] + 16.3, () => [PX - 0.5, 64, -spec.depth + 1], 'The panel slots in between', -120, -150],
+  [S[3] + 14, S[3] + 17.4, () => [PX - 0.5, 64, -spec.depth + 1], 'The panel slots in between', -120, -150],
   [S[4] + 9.4, S[4] + 12.8, () => [FXA + 1.35, 0.3, ZC], 'Anchored to the floor', 80, -130],
   [S[4] + 13.2, S[4] + 15.6, () => [FXA, BR + 0.5, ZC], 'Leveling bolt and nut', -90, -120],
   [S[4] + 23.4, S[4] + 25.6, () => [FXA + 0.8, C - BR, ZC + 0.8], 'Ceiling bracket, straight above', 90, 110],
@@ -652,14 +642,6 @@ const LABELS = [
   [S[10] + 1.6, S[10] + 6.6, () => [P2, 48, 0.6], 'Fixed at both ends, still plumb', 70, -100],
   [S[10] + 8, S[10] + 12.8, () => [spec.doors[0].x + spec.doors[0].w - spec.latch.fromEdge, spec.latch.y, 0.6], 'Opens from outside in an emergency', 60, -110],
 ]
-function pings(t) {
-  return PINGS.map(([a, p]) => {
-    const u = (t - a) / 2.2
-    if (u < 0 || u > 1) return ''
-    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
-  }).join('')
-}
 function label(slot, [a, b, at, text, dx, dy], t) {
   const el = document.getElementById('l' + slot)
   const r = win(t, a, b)
@@ -728,7 +710,7 @@ window.frameAt = function (t) {
   const fd = Math.max(...kits.cards.map((c) => Math.max(1 - Math.abs(t - c.t0 + 0.05) / 0.35, 1 - Math.abs(t - c.t1 - 0.05) / 0.35, 0)))
   flash.style.opacity = fd
   const active = kc ? [] : LABELS.filter(([a, b]) => t > a && t < b).slice(0, 3)
-  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t) + pings(t)
+  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t)
   for (let i = active.length; i < 3; i++) document.getElementById('l' + i).style.opacity = 0
   hookEl.style.opacity = clamp((S[1] - t) / 0.7)
   $('#hook .txt').style.opacity = clamp((t - 0.3) / 0.8) * clamp((S[1] - 0.2 - t) / 0.5)
