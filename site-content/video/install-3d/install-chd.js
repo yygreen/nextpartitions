@@ -77,7 +77,9 @@ const CAM = [
   // step 3: one bracket pair in close-up, then the wall from the front
   [35, [PX + 9, 67.5, -61.25 + 10], [PX + 0.8, 64, -61], 40],
   [46.5, [PX + 7, 67, -61.25 + 9], [PX + 0.4, 64, -61], 40],
-  [51.5, [MID + 30, 86, 100], [MID - 6, 34, -54], 44],
+  [49.5, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
+  [51, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
+  [56, [MID - 32, 42, 14], [MID - 38, 41, -61], 52],
   [59.5, [MID + 18, 84, 92], [MID - 12, 34, -54], 44],
   // step 4: panels drop in, then the through-bolt at a wall bracket
   [63, [RUN + 4, 66, 112], [MID, 26, -30], 40],
@@ -372,14 +374,14 @@ const BR_Y = [18, 64]
 function buildOps() {
   const T = spec.pil.t, D = spec.depth, wallZ = -D + 0.06, pt = spec.panel.t // the tiles sit 0.05 in front of the wall line
   // --- step 3: wall brackets. Close-up on the upper pair at PX, then the rest quickly ---
-  const wallBracket = (px, y, s, t, detailed) => {
+  const wallBracket = (px, y, s, t, detailed, glow) => {
     const face = px + s * pt / 2, legX = face + s * 0.95, holes = [y + 0.5, y - 0.5]
     if (detailed) {
       holes.forEach((hy, i) => HW.drillPlug(ops, V(legX, hy, wallZ), FRONT, t + i * 1.9))
       ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((hy, i) => HW.driveScrew(ops, V(legX, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach((hy) => ops.add(HW.screw(1), V(legX, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
@@ -389,7 +391,7 @@ function buildOps() {
   let k = 0
   for (const px of spec.panels) for (const y of BR_Y) for (const s of [1, -1]) {
     if (px === PX && y === 64) continue
-    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false)
+    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false, [S[3] + 28.5, S[3] + 30])
   }
   // --- step 4: through-bolts at the wall brackets ---
   const t4 = S[4] + 10.5
