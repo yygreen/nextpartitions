@@ -460,6 +460,9 @@ function addScratch() {
   if (!(SCRATCH.x0 > d.x && SCRATCH.x1 < d.x + d.w)) throw new Error('scratch is off the door')
 }
 
+// pulsing rings that mark parts going on in a medium shot (drawn in the overlay): [time, [x, y, z]]
+const PINGS = []
+
 // where things sit
 const BR_Y = [18, 64]
 const EAR = PT / 2 + 0.12 // outer face of a U-bracket's ear, from the panel centre
@@ -476,24 +479,28 @@ function buildOps() {
   const wallZ = -D + 0.06 // the tiles sit 0.05 in front of the wall line
   // --- step 3: two-ear brackets on the back wall (close-up at PX), one-ear brackets on the side walls (close-up on the
   // left wall, for the wall pilaster), then the rest quickly ---
-  const wallBracket = (px, y, t, detailed, glow) => {
+  const wallBracket = (px, y, t, detailed) => {
     const holes = [[px - HOLE, y + 0.6], [px + HOLE, y - 0.6]]
     if (detailed) {
       holes.forEach(([hx, hy], i) => HW.drillPlug(ops, V(hx, hy, wallZ), FRONT, t + i * 1.9))
       ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach(([hx, hy], i) => HW.driveScrew(ops, V(hx, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
+      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
       holes.forEach(([hx, hy]) => ops.add(HW.screw(1), V(hx, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
   wallBracket(PX, 64, S[3] + 5.2, true)
-  // the rest go on right to left, glowing, while the camera pans along the back wall straight on
+  // the rest go on right to left, each marked by a ring, while the camera pans along the back wall straight on
   let k = 0
-  for (const px of [...spec.panels].reverse()) for (const y of [64, 18]) if (!(px === PX && y === 64)) wallBracket(px, y, S[3] + 17.2 + (k++) * 0.7, false, [S[3] + 28.6, S[3] + 30])
+  for (const px of [...spec.panels].reverse()) for (const y of [64, 18]) if (!(px === PX && y === 64)) {
+    const t = S[3] + 17.2 + (k++) * 0.7
+    wallBracket(px, y, t, false)
+    PINGS.push([t + 0.45, [px, y, wallZ + 1]])
+  }
   // one-ear brackets on the side walls: the base on the wall behind the part, the ear standing out along its back face
   // (left wall: the wall pilaster; right wall: the front panel)
-  const oneEar = (side, y, t, detailed, glow) => {
+  const oneEar = (side, y, t, detailed) => {
     const n = side < 0 ? RIGHT : LEFT, x = side < 0 ? 0.06 : spec.run - 0.06
     const zEar = side < 0 ? -T : -T / 2 - PT / 2, zPlug = zEar - 0.85
     const holes = [[y + 0.6], [y - 0.6]].map(([hy]) => V(x, hy, zPlug))
@@ -502,13 +509,13 @@ function buildOps() {
       ops.add(sidedAngle(1.5, 1.5, 2.4, n, BACK), V(x, y, zEar), n, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((h, i) => HW.driveScrew(ops, h.clone().addScaledVector(n, 0.12), n, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2.4, n, BACK), V(x, y, zEar), n, t, { dist: 5, dur: 0.5, glow })
+      ops.add(sidedAngle(1.5, 1.5, 2.4, n, BACK), V(x, y, zEar), n, t, { dist: 5, dur: 0.5 })
       holes.forEach((h) => ops.add(HW.screw(1), h.clone().addScaledVector(n, 0.12), n, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
   oneEar(-1, 64, S[3] + 21.4, true)
-  oneEar(-1, 18, S[3] + 27.2, false, [S[3] + 29.6, S[3] + 31])
-  ;[64, 18].forEach((y, i) => oneEar(1, y, S[3] + 28 + i * 0.5, false, [S[3] + 29.6, S[3] + 31]))
+  oneEar(-1, 18, S[3] + 27.2, false)
+  ;[64, 18].forEach((y, i) => { oneEar(1, y, S[3] + 28 + i * 0.5, false); PINGS.push([S[3] + 28.45 + i * 0.5, [spec.run - 0.8, y, -T / 2 - PT / 2 - 0.6]]) })
   // --- step 4: a shoe clip then an L-bracket on each floor plug, screwed loosely. Close-up at the third pilaster ---
   const t4 = S[4] + 4.6
   spec.pilasters.forEach((p, i) => floorAt(p, i).forEach((x, j) => {
@@ -519,18 +526,19 @@ function buildOps() {
       ops.add(L(), pos, UP, t4 + 4.8 + j * 0.4, { dist: 3, dur: 0.6, down: RIGHT })
       HW.driveScrew(ops, V(x, 0.17, PLUG_Z), UP, t4 + 6 + j * 1.5, { down: V(0, 0, 1) })
     } else {
-      // the rest go on right to left, glowing, while the camera pans along the front line
-      const t = S[4] + { 4: 13, 3: 14, 1: 15.4, 0: 16.8 }[i] + j * 0.3, glow = [S[4] + 18, S[4] + 19.4]
-      ops.add(HW.shoeClip(3, 0.9), clip, UP, t, { dist: 3, dur: 0.4, down: RIGHT, glow })
-      ops.add(L(), pos, UP, t + 0.3, { dist: 3, dur: 0.5, down: RIGHT, glow })
+      // the rest go on right to left, each marked by a ring, while the camera pans along the front line
+      const t = S[4] + { 4: 13, 3: 14, 1: 15.4, 0: 16.8 }[i] + j * 0.3
+      ops.add(HW.shoeClip(3, 0.9), clip, UP, t, { dist: 3, dur: 0.4, down: RIGHT })
+      ops.add(L(), pos, UP, t + 0.3, { dist: 3, dur: 0.5, down: RIGHT })
+      if (j === 0) PINGS.push([t + 0.6, [p.x + p.w / 2, 1, -T - 0.6]])
       ops.add(HW.screw(1), V(x, 0.17, PLUG_Z), UP, t + 0.6, { dist: 1.2, dur: 0.4, spin: 2 })
     }
   }))
   // --- step 6: on each raised pilaster, the U-brackets on its back (pilot holes first), the leveling bolt in the foot ---
   const pilZ = -T
-  const pilBracket = (px, y, t, detailed, glow) => {
+  const pilBracket = (px, y, t, detailed) => {
     const i = pilOf(px), par = pg[i], holes = [[px - HOLE, y + 0.6], [px + HOLE, y - 0.6]]
-    ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, pilZ), BACK, t, { dist: detailed ? 3 : 4, dur: 0.5, parent: par, glow })
+    ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, pilZ), BACK, t, { dist: detailed ? 3 : 4, dur: 0.5, parent: par })
     holes.forEach(([hx, hy], j) => {
       const at = V(hx, hy, pilZ - 0.12)
       if (detailed) {
@@ -542,7 +550,7 @@ function buildOps() {
   }
   pilBracket(PX, 64, S[6] + 5.2, true)
   k = 0
-  for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) pilBracket(px, y, S[6] + 11.2 + (k++) * 0.12, false, [S[6] + 22, S[6] + 23.8])
+  for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) pilBracket(px, y, S[6] + 11.2 + (k++) * 0.12, false)
   const y0 = spec.pil.y0
   spec.pilasters.forEach((p, i) => boltsAt(p).forEach((x, j) => {
     const pos = V(x, y0, -T / 2)
@@ -832,6 +840,14 @@ const dim = (p0, p1, r, d = 1) => {
   return `<g opacity="${r}" stroke="#fe7802" stroke-width="5"><line x1="${x0}" y1="${y0}" x2="${xe}" y2="${ye}"/>` +
     `<line x1="${x0}" y1="${y0 - 22}" x2="${x0}" y2="${y0 + 22}"/>${d > 0.99 ? `<line x1="${x1}" y1="${y1 - 22}" x2="${x1}" y2="${y1 + 22}"/>` : ''}</g>`
 }
+function pings(t) {
+  return PINGS.map(([a, p]) => {
+    const u = (t - a) / 2.2
+    if (u < 0 || u > 1) return ''
+    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
+  }).join('')
+}
 function guides(t) {
   let s = ''
   const y1 = spec.pil.y1 + 0.4, pn = pil(spec.pilasters.length - 1)
@@ -875,7 +891,7 @@ window.frameAt = function (t) {
   const fd = Math.max(...kits.cards.map((c) => Math.max(1 - Math.abs(t - c.t0 + 0.05) / 0.35, 1 - Math.abs(t - c.t1 - 0.05) / 0.35, 0)))
   flash.style.opacity = fd
   const active = kc ? [] : LABELS.filter(([a, b]) => t > a && t < b).slice(0, 3)
-  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t)
+  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t) + pings(t)
   for (let i = active.length; i < 3; i++) document.getElementById('l' + i).style.opacity = 0
   hookEl.style.opacity = clamp((S[1] - t) / 0.7)
   $('#hook .txt').style.opacity = clamp((t - 0.3) / 0.8) * clamp((S[1] - 0.2 - t) / 0.5)
