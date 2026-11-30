@@ -66,7 +66,7 @@ export const CAPTIONS = [
 const KITS = [
   [S[1] + 11.6, S[1] + 18.4, 'Powder coated steel', [['Panel', () => steelSample(PT, 'closed'), 6, -0.06], ['Inside: honeycomb core', () => steelSample(PT, 'open'), 6, -0.06], ['Pilaster, reinforced inside', () => steelSample(T, 'plate'), 6, -0.06]]],
   [S[3] + 0.4, S[3] + 4.8, 'Wall bracket kit', [['Two-ear bracket', () => HW.channel(PT, 1.5, 2.4)], ['One-ear bracket', () => HW.angle(1.5, 1.5, 2.4)], ['Screws', () => HW.screw(1.1)], ['Wall plugs', () => HW.plug()]]],
-  [S[4] + 0.4, S[4] + 4.2, 'Floor fixings', [['Shoe clip', () => HW.shoeClip(), 3.6], ['L-bracket', () => HW.angle(1.1, 2.2, 2)], ['Screws', () => HW.screw(1.1)], ['Floor plugs', () => HW.plug()]]],
+  [S[4] + 0.4, S[4] + 4.2, 'Floor fixings', [['Shoe clip', () => HW.shoeClipSprung(), 3.6], ['L-bracket', () => HW.angle(1.1, 2.2, 2)], ['Screws', () => HW.screw(1.1)], ['Floor plugs', () => HW.plug()]]],
   [S[6] + 0.4, S[6] + 4.6, 'Pilaster kit', [['U-bracket', () => HW.channel(PT, 1.5, 2.4)], ['Sheet-metal screws', () => HW.screw(0.6)], ['Leveling bolt', () => HW.levelBolt(), 4.6], ['Shoe', () => HW.shoe()]]],
   [S[8] + 22.6, S[8] + 25.4, 'Alcove clips', [['Alcove clip', () => alcoveClip(), 3.6], ['Sheet-metal screws', () => HW.screw(0.6), 3.6]]],
   [S[9] + 0.4, S[9] + 4.4, 'Headrail kit', [['Headrail', () => railPiece()], ['Wall brackets', () => railWallBracket()], ['Screws', () => HW.screw(0.6)], ['Wall plugs', () => HW.plug()]]],
@@ -522,13 +522,13 @@ function buildOps() {
     const L = () => HW.angle(LEG_A, 2.2, 2), pos = V(x, LY, -T), hole = V(x, 0, PLUG_Z), clip = V(x, 0, -T - 0.6)
     if (i === 2) {
       HW.drillPlug(ops, hole, UP, t4 + j * 2, { down: V(0, 0, 1) })
-      ops.add(HW.shoeClip(3, 0.9), clip, UP, t4 + 4 + j * 0.4, { dist: 3, dur: 0.6, down: RIGHT })
+      ops.add(HW.shoeClipSprung(3, 0.9), clip, UP, t4 + 4 + j * 0.4, { dist: 3, dur: 0.6, down: RIGHT })
       ops.add(L(), pos, UP, t4 + 4.8 + j * 0.4, { dist: 3, dur: 0.6, down: RIGHT })
       HW.driveScrew(ops, V(x, 0.17, PLUG_Z), UP, t4 + 6 + j * 1.5, { down: V(0, 0, 1) })
     } else {
       // the rest go on right to left, each marked by a ring, while the camera pans along the front line
       const t = S[4] + { 4: 13, 3: 14, 1: 15.4, 0: 16.8 }[i] + j * 0.3
-      ops.add(HW.shoeClip(3, 0.9), clip, UP, t, { dist: 3, dur: 0.4, down: RIGHT })
+      ops.add(HW.shoeClipSprung(3, 0.9), clip, UP, t, { dist: 3, dur: 0.4, down: RIGHT })
       ops.add(L(), pos, UP, t + 0.3, { dist: 3, dur: 0.5, down: RIGHT })
       if (j === 0) PINGS.push([t + 0.6, [p.x + p.w / 2, 1, -T - 0.6]])
       ops.add(HW.screw(1), V(x, 0.17, PLUG_Z), UP, t + 0.6, { dist: 1.2, dur: 0.4, spin: 2 })

@@ -111,7 +111,7 @@ export function block(w = 3.5, h = 12) { return group(at(boxm(w, h, w, MAT.wood)
 
 // shoe clip (steel partitions): a spring-steel clip that sits under the floor L-bracket and catches the shoe when it is
 // lowered; base flat on the floor at the origin, two springy tabs standing up along +y
-export function shoeClip(w = 1.6, d = 1.2) {
+export function shoeClipSprung(w = 1.6, d = 1.2) {
   const t = 0.05, g = group(at(boxm(w, t, d, MAT.steel), 0, t / 2, 0))
   for (const s of [-1, 1]) g.add(at(boxm(t, 0.9, d * 0.8, MAT.steel), s * (w / 2 - t / 2), 0.45, 0), at(boxm(0.22, t, d * 0.8, MAT.steel), s * (w / 2 + 0.06), 0.88, 0))
   return g
