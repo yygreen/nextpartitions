@@ -44,7 +44,7 @@ const FP = { x0: 156.5 + AP_W + FP_GAP, x1: RUN - FP_WALL, y0: 12, y1: 70 }
 const STEPS = [
   [6, 'Check the alcove and the parts', [[0.3, 'First, check the alcove against the approved drawings.'], [4.2, 'Measure wall to wall near the top, the middle and the floor.'], [8.2, 'Brackets need solid backing in the back wall and both side walls.'], [11.8, 'Panels, pilasters and doors are steel shells over a honeycomb core.'], [15.2, 'Inside, steel plates reinforce the spots where hardware fixes.'], [18.6, 'Steel dents and scratches: keep parts wrapped and flat until they go up.']]],
   [28, 'Lay out the stalls', [[0.3, 'Mark the pilaster line from wall to wall,'], [4, 'each panel line back to the wall,'], [7.5, 'and carry the lines up the back wall and both side walls.']]],
-  [40, 'Fix the wall brackets', [[0.3, 'Wall bracket kit: two-ear and one-ear brackets, screws and wall plugs.'], [5.2, 'Drill into the backing and push in a wall plug.'], [9.5, 'Screw a two-ear bracket to the back wall on each panel line.'], [13.4, 'The panel slides in between its ears.'], [17.2, 'On the side walls, one-ear brackets hold the wall pilaster and the front panel.'], [24.4, 'Repeat at each bracket height.']]],
+  [40, 'Fix the wall brackets', [[0.3, 'Wall bracket kit: two-ear and one-ear brackets, screws and wall plugs.'], [5.2, 'Drill into the backing and push in a wall plug.'], [9.5, 'Screw a two-ear bracket to the back wall on each panel line.'], [13.4, 'The panel slides in between its ears.'], [16.8, 'Repeat at each bracket height on every panel line.'], [21.2, 'On the side walls, one-ear brackets hold the wall pilaster and the front panel.']]],
   [70, 'Set the floor fixings', [[0.3, 'Floor fixings: shoe clips, L-brackets, screws and floor plugs.'], [4.6, 'Drill and plug the floor on the pilaster line.'], [8.4, 'A shoe clip goes down first, then the L-bracket.'], [11.6, 'Screw them down loosely, so the pilaster can still be moved.'], [14.6, 'A narrow pilaster takes one bracket. At a wall, it goes on the side away from the wall.']]],
   [88, 'Set the panels in place', [[0.3, 'Rest each panel on blocks at the height on the drawings.'], [4.4, 'Carry steel parts flat and set them down gently: the faces dent.'], [8, 'Each panel slides into its wall brackets, unfastened for now. So does the front panel.']]],
   [100, 'Prepare the pilasters', [[0.3, 'Pilaster kit: U-brackets, sheet-metal screws, a leveling bolt and the shoe.'], [5.2, 'Screw the U-brackets to the back through pilot holes,'], [8.8, 'drilled through the back face only, never through both faces.'], [13.4, 'Thread the leveling bolt into the reinforced foot.'], [17.2, 'Slide the shoe on and tape it up out of the way.'], [20.6, 'The wall pilaster has no U-brackets. It fixes to the side wall.']]],
@@ -93,15 +93,17 @@ const CAM = [
   // step 3: a two-ear bracket in close-up, a one-ear bracket on the left wall, then the walls from the front
   [45, [PX + 7, 67.5, -D + 10], [PX, 64, -61], 40],
   [53, [PX + 5, 66.5, -D + 8.5], [PX, 64, -61], 40],
-  [56.6, [15, 68, -9], [0.3, 64, -2.2], 40],
-  [65, [13, 67, -8], [0.3, 64, -2.2], 40],
-  [66.4, [MID + 30, 92, 110], [MID - 6, 34, -40], 44],
-  [69.6, [MID + 18, 86, 100], [MID - 12, 34, -40], 44],
+  [56.6, [PX + 30, 44, 32], [PX + 24, 41, -61], 52],
+  [60.8, [MID - 40, 44, 32], [MID - 46, 41, -61], 52],
+  [62.2, [15, 68, -9], [0.3, 64, -2.2], 40],
+  [67.2, [13, 67, -8], [0.3, 64, -2.2], 40],
+  [68, [RUN - 72, 42, -10], [RUN, 41, -4], 52],
+  [70.2, [RUN - 70, 42, -10], [RUN, 41, -4], 52],
   // step 4: clips and L-brackets at the third pilaster, then the wall pilaster's single bracket
   [74.6, [P2 + 10, 11, 15], [P2 + 1, 0.6, -1.6], 40],
   [82.4, [P2 + 8.5, 10, 13], [P2 + 1, 0.6, -1.6], 40],
-  [83.8, [11, 9, 15], [2.4, 0.8, -1.8], 40],
-  [87.6, [10, 8.5, 13.5], [2.4, 0.8, -1.8], 40],
+  [83, [150, 22, 46], [150, 0, -1.5], 40],
+  [87.8, [24, 20, 42], [12, 0.5, -1.5], 40],
   // step 5: panels drop in
   [91, [RUN + 20, 150, 120], [MID - 6, 20, -36], 40],
   [99.5, [RUN + 8, 146, 110], [MID - 6, 20, -36], 40],
@@ -474,23 +476,24 @@ function buildOps() {
   const wallZ = -D + 0.06 // the tiles sit 0.05 in front of the wall line
   // --- step 3: two-ear brackets on the back wall (close-up at PX), one-ear brackets on the side walls (close-up on the
   // left wall, for the wall pilaster), then the rest quickly ---
-  const wallBracket = (px, y, t, detailed) => {
+  const wallBracket = (px, y, t, detailed, glow) => {
     const holes = [[px - HOLE, y + 0.6], [px + HOLE, y - 0.6]]
     if (detailed) {
       holes.forEach(([hx, hy], i) => HW.drillPlug(ops, V(hx, hy, wallZ), FRONT, t + i * 1.9))
       ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach(([hx, hy], i) => HW.driveScrew(ops, V(hx, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach(([hx, hy]) => ops.add(HW.screw(1), V(hx, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
   wallBracket(PX, 64, S[3] + 5.2, true)
+  // the rest go on right to left, glowing, while the camera pans along the back wall straight on
   let k = 0
-  for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) wallBracket(px, y, S[3] + 25.4 + (k++) * 0.25, false)
+  for (const px of [...spec.panels].reverse()) for (const y of [64, 18]) if (!(px === PX && y === 64)) wallBracket(px, y, S[3] + 17.2 + (k++) * 0.7, false, [S[3] + 28.6, S[3] + 30])
   // one-ear brackets on the side walls: the base on the wall behind the part, the ear standing out along its back face
   // (left wall: the wall pilaster; right wall: the front panel)
-  const oneEar = (side, y, t, detailed) => {
+  const oneEar = (side, y, t, detailed, glow) => {
     const n = side < 0 ? RIGHT : LEFT, x = side < 0 ? 0.06 : spec.run - 0.06
     const zEar = side < 0 ? -T : -T / 2 - PT / 2, zPlug = zEar - 0.85
     const holes = [[y + 0.6], [y - 0.6]].map(([hy]) => V(x, hy, zPlug))
@@ -499,13 +502,13 @@ function buildOps() {
       ops.add(sidedAngle(1.5, 1.5, 2.4, n, BACK), V(x, y, zEar), n, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((h, i) => HW.driveScrew(ops, h.clone().addScaledVector(n, 0.12), n, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2.4, n, BACK), V(x, y, zEar), n, t, { dist: 5, dur: 0.5 })
+      ops.add(sidedAngle(1.5, 1.5, 2.4, n, BACK), V(x, y, zEar), n, t, { dist: 5, dur: 0.5, glow })
       holes.forEach((h) => ops.add(HW.screw(1), h.clone().addScaledVector(n, 0.12), n, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
-  oneEar(-1, 64, S[3] + 17.4, true)
-  oneEar(-1, 18, S[3] + 25.4 + (k++) * 0.25, false)
-  for (const y of BR_Y) oneEar(1, y, S[3] + 25.4 + (k++) * 0.25, false)
+  oneEar(-1, 64, S[3] + 21.4, true)
+  oneEar(-1, 18, S[3] + 27.2, false, [S[3] + 29.6, S[3] + 31])
+  ;[64, 18].forEach((y, i) => oneEar(1, y, S[3] + 28 + i * 0.5, false, [S[3] + 29.6, S[3] + 31]))
   // --- step 4: a shoe clip then an L-bracket on each floor plug, screwed loosely. Close-up at the third pilaster ---
   const t4 = S[4] + 4.6
   spec.pilasters.forEach((p, i) => floorAt(p, i).forEach((x, j) => {
@@ -516,17 +519,18 @@ function buildOps() {
       ops.add(L(), pos, UP, t4 + 4.8 + j * 0.4, { dist: 3, dur: 0.6, down: RIGHT })
       HW.driveScrew(ops, V(x, 0.17, PLUG_Z), UP, t4 + 6 + j * 1.5, { down: V(0, 0, 1) })
     } else {
-      const t = i === 0 ? S[4] + 14.2 : S[4] + 12.6 + i * 0.3 + j * 0.15
-      ops.add(HW.shoeClip(3, 0.9), clip, UP, t, { dist: 3, dur: 0.4, down: RIGHT })
-      ops.add(L(), pos, UP, t + 0.3, { dist: 3, dur: 0.5, down: RIGHT })
+      // the rest go on right to left, glowing, while the camera pans along the front line
+      const t = S[4] + { 4: 13, 3: 14, 1: 15.4, 0: 16.8 }[i] + j * 0.3, glow = [S[4] + 18, S[4] + 19.4]
+      ops.add(HW.shoeClip(3, 0.9), clip, UP, t, { dist: 3, dur: 0.4, down: RIGHT, glow })
+      ops.add(L(), pos, UP, t + 0.3, { dist: 3, dur: 0.5, down: RIGHT, glow })
       ops.add(HW.screw(1), V(x, 0.17, PLUG_Z), UP, t + 0.6, { dist: 1.2, dur: 0.4, spin: 2 })
     }
   }))
   // --- step 6: on each raised pilaster, the U-brackets on its back (pilot holes first), the leveling bolt in the foot ---
   const pilZ = -T
-  const pilBracket = (px, y, t, detailed) => {
+  const pilBracket = (px, y, t, detailed, glow) => {
     const i = pilOf(px), par = pg[i], holes = [[px - HOLE, y + 0.6], [px + HOLE, y - 0.6]]
-    ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, pilZ), BACK, t, { dist: detailed ? 3 : 4, dur: 0.5, parent: par })
+    ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, pilZ), BACK, t, { dist: detailed ? 3 : 4, dur: 0.5, parent: par, glow })
     holes.forEach(([hx, hy], j) => {
       const at = V(hx, hy, pilZ - 0.12)
       if (detailed) {
@@ -538,7 +542,7 @@ function buildOps() {
   }
   pilBracket(PX, 64, S[6] + 5.2, true)
   k = 0
-  for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) pilBracket(px, y, S[6] + 11.2 + (k++) * 0.12, false)
+  for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) pilBracket(px, y, S[6] + 11.2 + (k++) * 0.12, false, [S[6] + 22, S[6] + 23.8])
   const y0 = spec.pil.y0
   spec.pilasters.forEach((p, i) => boltsAt(p).forEach((x, j) => {
     const pos = V(x, y0, -T / 2)
@@ -768,11 +772,12 @@ const LABELS = [
   [S[3] + 6.6, S[3] + 9.2, () => [PX + HOLE, 63.4, -spec.depth], 'Wall plug in the backing', 90, -150],
   [S[3] + 10.2, S[3] + 13.2, () => [PX + HOLE + 0.3, 65, -spec.depth + 0.2], 'Two-ear bracket', 120, -140],
   [S[3] + 13.6, S[3] + 16.4, () => [PX, 64.6, -spec.depth + 1.2], 'The panel goes between the ears', -120, -150],
-  [S[3] + 21.8, S[3] + 25.2, () => [0.9, 65, -T - 0.06], 'One-ear bracket for the wall pilaster', 90, -150],
+  [S[3] + 25.8, S[3] + 27.6, () => [0.9, 65, -T - 0.06], 'One-ear bracket for the wall pilaster', 90, -150],
+  [S[3] + 28.6, S[3] + 30.4, () => [spec.run - 0.9, 64, -T / 2 - PT / 2 - 0.1], 'Front panel brackets', -90, -130],
   [S[4] + 6.4, S[4] + 8.4, () => [pil(2).x + 1.4, 0.1, PLUG_Z], 'Floor plug', -70, -120],
   [S[4] + 8.8, S[4] + 11, () => [pil(2).x + pil(2).w - 1.4 + 1.5, 0.6, -T - 0.6], 'Shoe clip', 80, -120],
   [S[4] + 11.2, S[4] + 13, () => [pil(2).x + pil(2).w - 1.4, 1.8, -T - 0.06], 'L-bracket, loose for now', 70, -120],
-  [S[4] + 14.8, S[4] + 17.8, () => [pil(0).x + pil(0).w - 1.2, 1.8, -T - 0.06], 'One bracket, away from the wall', 80, -130],
+  [S[4] + 17.2, S[4] + 18.8, () => [pil(0).x + pil(0).w - 1.2, 1.8, -T - 0.06], 'One bracket, away from the wall', 80, -130],
   [S[5] + 4, S[5] + 8.5, () => [spec.panels[1], spec.panel.y0 * 0.5, -spec.panel.front - 6], 'Block holds the height', 90, -120],
   [S[5] + 7.2, S[5] + 11.4, () => [(FP.x0 + FP.x1) / 2, FP.y1, -T / 2], 'Front panel, in line', -60, -110],
   [S[6] + 6.4, S[6] + 8.6, () => [PX + HOLE, 64.6 + DROP, -T - 0.12], 'U-bracket', 80, -140],
