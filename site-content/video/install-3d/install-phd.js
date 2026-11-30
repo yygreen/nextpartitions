@@ -79,12 +79,12 @@ const CAM = [
   // step 3: one U-bracket in close-up, then the wall from the front
   [41, [PX + 7, 67.5, -D + 10], [PX, 64, -61], 40],
   [52, [PX + 5, 66.5, -D + 8.5], [PX, 64, -61], 40],
-  // then along the top row to the right, down, back along the bottom row and up: each bracket goes on as the camera reaches it
-  [54.6, [PX + 16, 67, -D + 25], [PX + 18, 64, -D], 40],
-  [56.4, [131.75 + 8, 67, -D + 25], [131.75, 63.5, -D], 40],
-  [57.7, [131.75 + 8, 27, -D + 28], [131.75, 18.5, -D], 40],
-  [61.2, [59.75 + 8, 27, -D + 28], [59.75, 18.5, -D], 40],
-  [63.6, [59.75 + 8, 67, -D + 25], [59.75, 63.5, -D], 40],
+  // then a straight-on medium shot of the back wall, both bracket heights in frame: hold on this panel line, pan along
+  // the wall while the other brackets go on (each glows orange until the end of the step), then back to the room
+  [53.5, [PX + 4, 42, -D + 73], [PX - 2, 41, -D], 52],
+  [55, [PX + 4, 42, -D + 73], [PX - 2, 41, -D], 52],
+  [61, [MID - 4, 42, -D + 75], [MID - 10, 41, -D], 52],
+  [63.6, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
   // step 4: the floor brackets at the third pilaster, then low along the front line
   [68.8, [P2 + 10, 11, 15], [P2 + 1, 0.6, -1.3], 40],
   [76, [P2 + 8.5, 10, 13], [P2 + 1, 0.6, -1.3], 40],
@@ -328,21 +328,21 @@ const LEG_A = 1.1, PLUG_Z = -T - 0.7, BOLT_Y = 1.7
 function buildOps() {
   const wallZ = -D + 0.06 // the tiles sit 0.05 in front of the wall line
   // --- step 3: wall U-brackets. Close-up on the upper one at PX, then the rest quickly ---
-  const wallBracket = (px, y, t, detailed) => {
+  const wallBracket = (px, y, t, detailed, glow) => {
     const holes = [[px - HOLE, y + 0.6], [px + HOLE, y - 0.6]]
     if (detailed) {
       holes.forEach(([hx, hy], i) => HW.drillPlug(ops, V(hx, hy, wallZ), FRONT, t + i * 1.9))
       ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach(([hx, hy], i) => HW.driveScrew(ops, V(hx, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach(([hx, hy]) => ops.add(HW.screw(1), V(hx, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
   wallBracket(PX, 64, S[3] + 5.2, true)
-  // the rest in the order the camera passes them (see the step 3 camera keys)
+  // the rest go on along the wall in the medium shot, each glowing orange until the end of the step
   const [L1, L2, L3] = spec.panels
-  ;[[L3, 64, 55.5], [L3, 18, 57.3], [L2, 18, 59.1], [L1, 18, 60.9], [L1, 64, 62.9]].forEach(([px, y, t]) => wallBracket(px, y, t, false))
+  ;[[L2, 18], [L3, 64], [L3, 18], [L1, 64], [L1, 18]].forEach(([px, y], k) => wallBracket(px, y, S[3] + 19.3 + k * 0.9, false, [S[4] - 1.5, S[4]]))
   // --- step 4: floor L-brackets on plugs. Close-up at the third pilaster ---
   const t4 = S[4] + 4.6
   spec.pilasters.forEach((p, i) => floorAt(p).forEach((x, j) => {
@@ -568,7 +568,7 @@ const LABELS = [
   [S[2] + 8.5, S[3] - 0.2, () => [spec.panels[1], 60, -spec.depth], 'Panel line carried up the wall', 70, -110],
   [S[3] + 6.6, S[3] + 9.2, () => [PX + HOLE, 63.4, -spec.depth], 'Wall plug in the backing', 90, -150],
   [S[3] + 10.2, S[3] + 13.6, () => [PX + HOLE + 0.3, 65, -spec.depth + 0.2], 'U-bracket', 120, -140],
-  [S[3] + 14.2, S[3] + 18, () => [PX, 64.6, -spec.depth + 1.2], 'Opening sized to the panel', -120, -150],
+  [S[3] + 14.2, S[3] + 16.2, () => [PX, 64.6, -spec.depth + 1.2], 'Opening sized to the panel', -120, -150],
   [S[4] + 6.4, S[4] + 9.4, () => [pil(2).x + 1.4, 0.1, PLUG_Z], 'Floor plug', -70, -120],
   [S[4] + 10.2, S[4] + 13, () => [pil(2).x + pil(2).w - 1.4, 1.8, -T - 0.06], 'L-bracket on the pilaster line', 70, -120],
   [S[5] + 4, S[5] + 8.5, () => [spec.panels[1], spec.panel.y0 * 0.5, -spec.panel.front - 6], 'Block holds the height', 90, -120],
