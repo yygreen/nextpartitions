@@ -53,7 +53,8 @@ export const CAPTIONS = [
 ]
 // kit cards: [start, end, title, items]
 const KITS = [
-  [S[1] + 8.4, S[1] + 15.6, 'Solid phenolic', [['Panel', () => sample(PT)], ['Pilaster', () => sample(T)], ['Door', () => sample(T)], ['Laminate, to compare', () => laminateSample()]]],
+  [S[1] + 8.4, S[1] + 12.6, 'Solid phenolic', [['Solid all the way through, dark core at every edge', () => sample(T), 6.4]]],
+  [S[1] + 13, S[1] + 16.6, 'Panels are the thinner part', [['Panel', () => flatSample(PT)], ['Pilaster', () => flatSample(T)], ['Door', () => flatSample(T)]]],
   [S[3] + 0.4, S[3] + 4.8, 'Wall bracket kit', [['U-bracket', () => HW.channel(PT, 1.5, 2.4)], ['Screws', () => HW.screw(1.1)], ['Wall plugs', () => HW.plug()]]],
   [S[4] + 0.4, S[4] + 4.2, 'Floor brackets', [['L-bracket', () => HW.angle(1.1, 2.2, 2)], ['Screws', () => HW.screw(1.1)], ['Floor plugs', () => HW.plug()]]],
   [S[6] + 0.4, S[6] + 4.6, 'Pilaster kit', [['U-bracket', () => HW.channel(PT, 1.5, 2.4)], ['Screws', () => HW.screw(0.5)], ['Leveling bolt', () => HW.levelBolt(), 4.6], ['Shoe', () => HW.shoe()]]],
@@ -189,12 +190,15 @@ const slabMats = (thinAxis, core = CORE) => {
   return thinAxis === 'x' ? [f, f, c, c, c, c] : [c, c, c, c, f, f]
 }
 // a cut sample for the material card: w x h, thickness t along z, edges barely eased
-function sample(t, core = CORE, face) {
-  const m = new THREE.Mesh(new RoundedBoxGeometry(5, 7, t, 2, 0.03), slabMats('z', core))
+function sample(t, core = CORE, face, w = 5, h = 7) {
+  const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, t, 2, 0.03), slabMats('z', core))
   if (face) m.material[4] = m.material[5] = face
   m.castShadow = true
   return m
 }
+// the same, lying flat, so its edge (and its thickness) stays in view as the card turns
+// a small square-ish piece, so the real thicknesses read large on the card
+function flatSample(t) { const g = new THREE.Group(), m = sample(t, CORE, undefined, 3.2, 2.6); m.rotation.x = -Math.PI / 2; g.add(m); return g }
 // plastic laminate for comparison: thicker, a particleboard core under a thin face sheet
 const laminateSample = () => sample(1, '#a9875c', new THREE.MeshPhysicalMaterial({ color: '#e6dcb6', roughness: 0.42, clearcoat: 0.3 }))
 
