@@ -259,3 +259,41 @@ export class Kits {
     })
   }
 }
+
+// ---------- steel partitions (additions for the powder-coated steel video) ----------
+// shoe clip: a spring-steel strip that sits on the floor plug under an L-bracket and runs forward under the pilaster's
+// foot, ending in a sprung tab the shoe snaps down over. Built like angle(): flat on the fixing surface (y = 0), the
+// strip along +x behind the origin (`back`) and -x in front of it (`front`), the tab rising at the front end.
+export function shoeClip(front = 1.5, back = 1.05, w = 0.8, tab = 0.85, t = 0.05) {
+  const g = group(at(boxm(front + back, t, w, MAT.zinc), (back - front) / 2, t / 2, 0), at(boxm(t, tab, w, MAT.zinc), -front + t / 2, tab / 2, 0))
+  // the sprung lip at the top of the tab, and the screw hole
+  g.add(at(cyl(0.05, w, MAT.zinc, 10).rotateX(Math.PI / 2), -front - 0.02, tab - 0.08, 0))
+  g.add(at(cyl(0.11, 0.012, MAT.toolDark, 14), back - 0.35, t + 0.006, 0))
+  return g
+}
+// gravity hinge, pilaster half: a wrap-around bracket. Drawn upright facing +z as seen on the pilaster (the origin at
+// the pilaster's front edge corner, at the door's bottom edge), and turned like the door hardware so +z becomes the
+// model's out axis. `side` = 1 for the bottom bracket (ear under the door, pin up), -1 for the top one (ear over the
+// door, a hole for the top pin). `axis` is the hinge line from the corner (x along the door, z into the pilaster).
+export function gravityBracket(side = 1, axis = [0.85, -0.625], depth = 1.25) {
+  const s = side, [ax, az] = axis, ear = 0.15, gap = 0.5
+  const g = group(
+    at(boxm(1.6, 2.5, 0.1, MAT.chrome), -0.8, -s * 1.55, 0.06),                      // plate on the pilaster face
+    at(boxm(0.1, 2.5, depth + 0.1, MAT.chrome), 0.05, -s * 1.55, -depth / 2 + 0.06),  // wrap round the pilaster edge
+    at(boxm(ax + 0.7, ear, 0.9, MAT.chrome), (ax + 0.7) / 2, -s * (gap + ear / 2), az), // ear under or over the door
+  )
+  if (s > 0) g.add(at(cyl(0.17, gap, MAT.steel, 16), ax, -gap / 2, az))               // the pin the cam sits on
+  else g.add(at(cyl(0.19, 0.01, MAT.toolDark, 16), ax, gap + ear + 0.006, az))        // the hole for the top pin
+  for (const y of [1.0, 2.2]) g.add(at(cyl(0.12, 0.02, MAT.toolDark, 12).rotateX(Math.PI / 2), -0.8, -s * y, 0.12))
+  return zout(g)
+}
+// gravity hinge cam: a short sleeve split on a slope, which lifts the door as it opens and lets it fall back closed
+export function hingeCam(h = 0.9, r = 0.3) {
+  const g = group(at(cyl(r, h, MAT.chrome, 24), 0, 0, 0))
+  const cut = at(boxm(r * 2.15, 0.035, r * 2.15, MAT.toolDark), 0, 0, 0); cut.rotation.z = 0.5; g.add(cut)
+  return g
+}
+// gravity hinge top pin: a round head at the origin, pin down -y
+export function hingePin(len = 1.4, r = 0.15) {
+  return group(at(cyl(r * 2, 0.1, MAT.chrome, 20), 0, 0.05, 0), at(cyl(r, len, MAT.chrome, 14), 0, -len / 2, 0))
+}
