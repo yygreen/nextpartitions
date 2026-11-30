@@ -149,6 +149,7 @@ export function orient(obj, n, down = new THREE.Vector3(0, -1, 0)) {
 // Ops: every timed move. Each op shows `obj` at its seated pose from t0 + dur on, sliding in along its own +y over
 // [t0, t0 + dur] (and spinning if `spin` turns are given). Kinds:
 //   'in'   a part going in (default), stays;  'tool' a tool that comes in, holds and backs out;  'show' fade only
+const GLOW = new THREE.Color('#fe7802')
 export class Ops {
   constructor(scene) { this.scene = scene; this.list = [] }
   add(obj, pos, n, t0, o = {}) {
@@ -160,6 +161,8 @@ export class Ops {
     if (o.parent) { op.pos.sub(o.parent.position); o.parent.add(obj) } else this.scene.add(obj)
     this.list.push(op)
     obj.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.userData.part = 'op' } })
+    // glow: [t1, t2] tints the part orange from when it appears until t1, fading out by t2 (to find it in a wide shot)
+    if (o.glow) obj.traverse((m) => { if (m.isMesh && m.material.emissive) { m.material = m.material.clone(); m.material.emissive.set('#fe7802'); m.userData.c0 = m.material.color.clone(); m.userData.mt0 = m.material.metalness } })
     return op
   }
   // a hole in a surface: a dark disc that appears at t
@@ -185,6 +188,15 @@ export class Ops {
         if (obj.userData.spinPart) obj.userData.spinPart.rotation.y = t * 40
         if (op.swing) turn = op.swing * Math.sin(clamp((t - t0 - dur) / hold) * Math.PI * 2)
         moving = true
+      }
+      if (op.glow) {
+        const [g1, g2] = op.glow, g = t < g1 ? 1 : clamp(1 - (t - g1) / (g2 - g1))
+        obj.traverse((m) => {
+          if (!m.isMesh || !m.userData.c0) return
+          m.material.emissiveIntensity = 0.6 * g
+          m.material.color.copy(m.userData.c0).lerp(GLOW, g)
+          m.material.metalness = m.userData.mt0 * (1 - g)
+        })
       }
       obj.position.copy(pos).addScaledVector(n, off)
       obj.quaternion.copy(op.q0)

@@ -68,7 +68,9 @@ const CAM = [
   // step 3: one bracket pair in close-up, then the wall from the front
   [33, [PX + 9, 67.5, -61.25 + 10], [PX + 0.8, 64, -61], 40],
   [44.5, [PX + 7, 67, -61.25 + 9], [PX + 0.4, 64, -61], 40],
-  [49.5, [MID + 30, 92, 100], [MID - 6, 34, -54], 44],
+  [47.5, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
+  [49, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
+  [54, [MID - 32, 42, 14], [MID - 38, 41, -61], 52],
   [57.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
   // step 4: the studs at one pilaster, then low along the front line
   [63, [P2 + 9, 11, 15], [P2 + 1, 1, -0.6], 40],
@@ -110,9 +112,9 @@ const CAM = [
   [179.5, [RUN * 0.6, 46, 170], [RUN * 0.55, 20, -4], 40],
   // step 10: hinge halves on the pilaster, the door, its halves, latch and keeper from inside, the pull, the swing
   [186, [16, 66, 26], [3.6, 60, 0], 40],
-  [190, [15, 64, 30], [4.6, 54, 0], 40],
-  [192, [22, 60, 46], [8, 50, 0], 40],
-  [196.5, [20, 60, 42], [8, 50, 0], 40],
+  [190, [20, 64, 48], [6, 56, 0], 40],
+  [192, [26, 66, 64], [8, 58, 0], 40],
+  [196.5, [24, 66, 60], [8, 58, 0], 40],
   [198, [RUN * 0.3, 70, 120], [RUN * 0.2, 50, -2], 40],
   [199.2, [24, 93, 6], [32, 52, -12], 40],
   [200.4, [30, 47, -13], [37.5, 42, -1.2], 40],
@@ -286,7 +288,7 @@ function buildOps() {
     g.traverse((m) => { if (m.isMesh) { m.userData.part = 'pilaster'; m.userData.idx = idx; m.material = m.material.clone(); m.material.transparent = true; m.userData.p0 = m.position.clone(); tagged.push(m) } })
   })
   // --- step 3: wall brackets. Close-up on the upper pair at PX, then the rest quickly ---
-  const wallBracket = (px, y, s, t, detailed) => {
+  const wallBracket = (px, y, s, t, detailed, glow) => {
     const face = px + s * pt / 2
     const legX = face + s * 0.95
     const holes = [y + 0.5, y - 0.5]
@@ -295,7 +297,7 @@ function buildOps() {
       ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((hy, i) => HW.driveScrew(ops, V(legX, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach((hy) => ops.add(HW.screw(1), V(legX, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
@@ -305,7 +307,7 @@ function buildOps() {
   let k = 0
   for (const px of spec.panels) for (const y of BR_Y) for (const s of [1, -1]) {
     if (px === PX && y === 64) continue
-    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false)
+    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false, [S[3] + 28.5, S[3] + 30])
   }
   // --- step 4: floor studs, nuts and washers. Close-up at the third pilaster ---
   const studsAt = (p) => (p.w > 4 ? [p.x + 1.4, p.x + p.w - 1.4] : [p.x + p.w / 2])
