@@ -179,15 +179,16 @@ function tilePlane(scene, x0, x1, y0, y1, z, rotY = 0) {
   m.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); m.rotation.y = rotY
   m.receiveShadow = true
   scene.add(m)
+  return m
 }
 
 // ---------- the room ----------
-// angle view: a restroom with the row in an alcove (side walls at x = 0 and x = run, returning ROOM.ret" in front of
-// the pilaster faces) and a finished 8' ceiling with downlights.
-function room(scene, spec, M) {
+// angle view: a restroom with the row in an alcove (side walls at x = 0 and x = run, returning `ret`" in front of
+// the pilaster faces, ROOM.ret unless the caller asks for a deeper alcove) and a finished 8' ceiling with downlights.
+function room(scene, spec, M, ret = ROOM.ret) {
   const { run, depth } = spec
   const ceiling = spec.ceiling ?? 96
-  const F = ROOM.front, O = ROOM.out, A = ROOM.ret
+  const F = ROOM.front, O = ROOM.out, A = ret
   floorPlane(scene, -O, run + O, -depth, F)
   const wallBox = (x0, x1, y0, y1, z0, z1, mat = M.wall) => { const b = box(mat, x0, x1, y0, y1, z0, z1); scene.add(b); return b }
   const top = ceiling + 30
@@ -201,6 +202,11 @@ function room(scene, spec, M) {
   tilePlane(scene, -O, run + O, 0, ceiling, -depth + 0.05)
   tilePlane(scene, -O, 0, 0, ceiling, A + 0.05)
   tilePlane(scene, run, run + O, 0, ceiling, A + 0.05)
+  // a deeper alcove (videos that show it): tile its side walls too, so the recess reads as three tiled walls
+  if (A > ROOM.ret) {
+    tilePlane(scene, -depth, A, 0, ceiling, 0, Math.PI / 2).position.set(0.05, ceiling / 2, (A - depth) / 2)
+    tilePlane(scene, -depth, A, 0, ceiling, 0, -Math.PI / 2).position.set(run - 0.05, ceiling / 2, (A - depth) / 2)
+  }
   const ceil = box(M.ceiling, -O - 6, run + O + 6, ceiling, ceiling + 2, -depth - 6, F + 6)
   ceil.castShadow = false
   ceil.userData.part = 'ceiling'
@@ -492,14 +498,15 @@ function lights(scene, spec, renderer) {
 }
 
 // ---------- public ----------
-// view 'front' builds the drawing-like section; 'angle' the finished restroom.
-export function buildScene({ spec, finish = 'cream', renderer, view = 'front' }) {
+// view 'front' builds the drawing-like section; 'angle' the finished restroom. `ret` (angle view only): how far the
+// alcove's side walls return in front of the pilaster faces (default ROOM.ret).
+export function buildScene({ spec, finish = 'cream', renderer, view = 'front', ret }) {
   seed = 7
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(view === 'front' ? '#ffffff' : '#e9ebe7')
   const M = materials(finish)
   if (view === 'front') sectionRoom(scene, spec, M)
-  else room(scene, spec, M)
+  else room(scene, spec, M, ret)
   partitions(scene, spec, M)
   for (const cx of spec.toilets) toilet(scene, M, cx, spec.depth)
   lights(scene, spec, renderer)

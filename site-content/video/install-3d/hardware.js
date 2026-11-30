@@ -109,6 +109,35 @@ export function bumper() { return zout(group(at(cyl(0.6, 0.2, MAT.chrome, 20).ro
 export function endCap() { return group(at(boxm(0.2, 2.4, 2.1, MAT.zinc), 0, 0, 0)) }
 export function block(w = 3.5, h = 12) { return group(at(boxm(w, h, w, MAT.wood), 0, h / 2, 0)) }
 
+// shoe clip (steel partitions): a spring-steel clip that sits under the floor L-bracket and catches the shoe when it is
+// lowered; base flat on the floor at the origin, two springy tabs standing up along +y
+export function shoeClip(w = 1.6, d = 1.2) {
+  const t = 0.05, g = group(at(boxm(w, t, d, MAT.steel), 0, t / 2, 0))
+  for (const s of [-1, 1]) g.add(at(boxm(t, 0.9, d * 0.8, MAT.steel), s * (w / 2 - t / 2), 0.45, 0), at(boxm(0.22, t, d * 0.8, MAT.steel), s * (w / 2 + 0.06), 0.88, 0))
+  return g
+}
+// wrap-around hinge, door half: a formed channel that wraps the door's hinge edge. Origin at the middle of the edge,
+// +y out of the edge (the way it slides on), cheeks of width w running back along -y on both faces (gap t, across
+// local x), height h along local z (orient() turns local z to world down)
+export function wrapLeaf(t = 1, w = 1.8, h = 4.4) {
+  const k = 0.12, g = group(at(boxm(t + 2 * k, k, h, MAT.chrome), 0, k / 2, 0))
+  for (const s of [-1, 1]) {
+    g.add(at(boxm(k, w, h, MAT.chrome), s * (t / 2 + k / 2), -w / 2 + k, 0))
+    for (const z of [-h / 3, 0, h / 3]) g.add(at(cyl(0.12, 0.03, MAT.toolDark, 12), s * (t / 2 + k + 0.01), -w * 0.55, z).rotateZ(Math.PI / 2))
+  }
+  return g
+}
+// touch-up paint pen: a small brush tip at the origin pointing -y, a ferrule, then a body in the paint colour
+export function touchUp(color = '#64788c') {
+  const paint = new THREE.MeshStandardMaterial({ color, roughness: 0.45 })
+  return group(
+    at(cyl(0.16, 0.5, paint, 12, 0.03), 0, 0.25, 0),
+    at(cyl(0.2, 0.5, MAT.chrome, 16), 0, 0.75, 0),
+    at(cyl(0.38, 4.2, paint, 24), 0, 3.1, 0),
+    at(cyl(0.4, 1.2, MAT.toolDark, 24), 0, 5.8, 0),
+  )
+}
+
 // ---------- tools ----------
 // cordless drill in brand orange: bit tip at the origin pointing -y; the body behind it along +y, the grip along +z
 export function drill(bit = 2.6) {
@@ -224,7 +253,7 @@ export class Kits {
     const pm = new THREE.PMREMGenerator(renderer)
     this.scene.environment = pm.fromScene(new RoomEnvironment(renderer), 0.04).texture
   }
-  // items: [{ name, make: () => Object3D, size? (largest dimension on the card, default 5.2) }]
+  // items: [{ name, make: () => Object3D, size? (largest dimension on the card, default 6), spin? (turn rate, default 0.5) }]
   card(t0, t1, title, items) {
     const g = new THREE.Group(), n = items.length, gap = Math.min(10.5, 44 / n)
     const placed = items.map((it, i) => {
@@ -233,7 +262,7 @@ export class Kits {
       const holder = new THREE.Group(), inner = new THREE.Group()
       inner.add(o); o.position.sub(c); inner.scale.setScalar(k); inner.rotation.set(0.5, 0.6, 0.2)
       holder.add(inner); holder.position.set((i - (n - 1) / 2) * gap, 0.6, 0); g.add(holder)
-      return { holder, inner, name: it.name }
+      return { holder, inner, name: it.name, spin: it.spin ?? 0.5 }
     })
     g.visible = false; this.scene.add(g)
     this.cards.push({ t0, t1, title, g, placed })
@@ -246,7 +275,7 @@ export class Kits {
     c.placed.forEach((p, i) => {
       const a = easeOut((t - c.t0 - 0.15 - i * 0.12) / 0.5)
       p.holder.position.y = 0.6 - (1 - a) * 3; p.holder.scale.setScalar(Math.max(0.001, a))
-      p.inner.rotation.y = 0.6 + (t - c.t0) * 0.5
+      p.inner.rotation.y = 0.6 + (t - c.t0) * p.spin
     })
     return c
   }
