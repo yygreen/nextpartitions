@@ -80,7 +80,9 @@ const CAM = [
   // step 3: one bracket pair in close-up, then the wall from the front (nothing stands in front of the wall yet)
   [34, [PX + 9, 67.5, -61.25 + 10], [PX + 0.8, 64, -61], 40],
   [45.5, [PX + 7, 67, -61.25 + 9], [PX + 0.4, 64, -61], 40],
-  [50.5, [MID + 30, 84, 100], [MID - 6, 34, -54], 44],
+  [48.5, [PX + 4, 43, 20], [PX - 2, 42, -61], 52],
+  [50, [PX + 4, 43, 20], [PX - 2, 42, -61], 52],
+  [55, [MID - 32, 43, 22], [MID - 38, 42, -61], 52],
   [58.5, [MID + 18, 82, 92], [MID - 12, 34, -54], 44],
   // step 4: a floor bracket in close-up, the rest low along the front; then its ceiling bracket, the rest along the ceiling
   [64, [FXA + 10, 11, 17], [FXA + 0.6, 1, -0.6], 40],
@@ -353,14 +355,14 @@ const fixT = [] // when each fixing point's floor bracket (and leveling bolt) an
 function buildOps() {
   const T = spec.pil.t, D = spec.depth, wallZ = -D + 0.06, pt = spec.panel.t, zc = -T / 2 // tiles sit 0.06 in front of the wall line
   // --- step 3: wall brackets. Close-up on the upper pair at PX, then the rest quickly ---
-  const wallBracket = (px, y, s, t, detailed) => {
+  const wallBracket = (px, y, s, t, detailed, glow) => {
     const face = px + s * pt / 2, legX = face + s * 0.95, holes = [y + 0.5, y - 0.5]
     if (detailed) {
       holes.forEach((hy, i) => HW.drillPlug(ops, V(legX, hy, wallZ), FRONT, t + i * 1.9))
       ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((hy, i) => HW.driveScrew(ops, V(legX, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach((hy) => ops.add(HW.screw(1), V(legX, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
@@ -370,7 +372,7 @@ function buildOps() {
   let k = 0
   for (const px of spec.panels) for (const y of BR_Y) for (const s of [1, -1]) {
     if (px === PX && y === 64) continue
-    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false)
+    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false, [S[3] + 28.5, S[3] + 30])
   }
   // --- step 4: floor brackets, then ceiling brackets. Close-up at FXA for each, the rest quickly ---
   const t4 = S[4] + 5
