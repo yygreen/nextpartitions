@@ -225,7 +225,10 @@ const BRUSH = canvasTex(512, 512, (g, w, h) => {
 // powder coat: one flat colour, a satin sheen, a little orange peel; low clearcoat so it reads as coated metal
 const coatMat = (color = COAT) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.58, metalness: 0.1, clearcoat: 0.06, clearcoatRoughness: 0.6, bumpMap: PEEL, bumpScale: 1.2, envMapIntensity: 0.95 })
 const stainlessMat = () => new THREE.MeshPhysicalMaterial({ color: '#cfd3d7', metalness: 1, roughness: 0.3, roughnessMap: BRUSH, envMapIntensity: 1.4 })
-const paperMat = new THREE.MeshStandardMaterial({ color: '#c9ad7a', roughness: 0.92 })
+// the core: fine paper cell walls only slightly darker than the core seen through them
+const paperMat = new THREE.MeshStandardMaterial({ color: '#c8b38c', roughness: 0.95 }), coreMat = new THREE.MeshStandardMaterial({ color: '#d6c6a4', roughness: 0.95 })
+// a face sheet's cut edge: bare steel with a faint highlight
+const cutMat = new THREE.MeshPhysicalMaterial({ color: '#c4c7ca', metalness: 0.85, roughness: 0.3, envMapIntensity: 1.3 })
 // planar UVs in inches (one texture repeat per 3"), so the orange peel has the same grain on every part, whatever its size
 function inchUV(geo, per = 3) {
   const p = geo.attributes.position, n = geo.attributes.normal, uv = geo.attributes.uv
@@ -241,9 +244,9 @@ function inchUV(geo, per = 3) {
 const steelGeo = (w, h, d, r = EDGE) => inchUV(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, d / 2 - 0.01)))
 const steelBox = (w, h, d, mat = coatMat(), r = EDGE) => { const m = new THREE.Mesh(steelGeo(w, h, d, r), mat); m.castShadow = m.receiveShadow = true; return m }
 
-// honeycomb core: hexagonal paper cells, their axes through the thickness (z); walls whose middle falls outside the
-// w x h rectangle are left out, so a cut edge shows open half-cells
-function honeycomb(w, h, d, r = 0.24, wall = 0.024) {
+// honeycomb core: small hexagonal paper cells, their axes through the thickness (z), on a core-coloured backing; only
+// walls lying wholly inside the w x h rectangle are kept, so nothing reaches past the steel faces
+function honeycomb(w, h, d, r = 0.13, wall = 0.01) {
   const geos = [], seen = new Set(), dx = Math.sqrt(3) * r, dy = 1.5 * r
   for (let j = -1; j * dy < h + dy; j++) for (let i = -1; i * dx < w + dx; i++) {
     const cx = -w / 2 + i * dx + (j % 2 ? dx / 2 : 0), cy = -h / 2 + j * dy
@@ -251,7 +254,8 @@ function honeycomb(w, h, d, r = 0.24, wall = 0.024) {
       const a0 = Math.PI / 6 + (k * Math.PI) / 3, a1 = a0 + Math.PI / 3
       const mx = cx + (r * (Math.cos(a0) + Math.cos(a1))) / 2, my = cy + (r * (Math.sin(a0) + Math.sin(a1))) / 2
       const key = `${mx.toFixed(3)},${my.toFixed(3)}`
-      if (seen.has(key) || Math.abs(mx) > w / 2 || Math.abs(my) > h / 2) continue
+      const ex = Math.abs(mx) + (r / 2) * Math.abs(Math.sin((a0 + a1) / 2)), ey = Math.abs(my) + (r / 2) * Math.abs(Math.cos((a0 + a1) / 2))
+      if (seen.has(key) || ex > w / 2 - wall || ey > h / 2 - wall) continue
       seen.add(key)
       const b = new THREE.BoxGeometry(r, wall, d)
       b.rotateZ((a0 + a1) / 2 + Math.PI / 2); b.translate(mx, my, 0)
@@ -259,18 +263,22 @@ function honeycomb(w, h, d, r = 0.24, wall = 0.024) {
     }
   }
   const m = new THREE.Mesh(mergeGeometries(geos), paperMat); m.castShadow = m.receiveShadow = true
-  return m
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), coreMat); back.position.z = -d / 2 + 0.004
+  const g = new THREE.Group(); g.add(back, m)
+  return g
 }
+// a thin steel face sheet: the coat on its two faces, bare steel along its cut edges
+function skin(w, h, t) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, t), [cutMat, cutMat, cutMat, cutMat, coatMat(), coatMat()]); m.castShadow = m.receiveShadow = true; return m }
 const place = (o, x, y, z) => { o.position.set(x, y, z); return o }
 // the material card's cut-away door: the back face whole, the front face cut away above halfway, the honeycomb between,
 // formed edges down both sides and along the bottom; the top is cut open
-function cutaway(W = 5, H = 6.5, t = 1, skin = 0.05) {
-  const g = new THREE.Group(), e = 0.32
-  g.add(place(steelBox(W, H, skin, coatMat(), 0.02), 0, 0, -t / 2 + skin / 2))
-  g.add(place(steelBox(W - 2 * e + 0.02, H * 0.5, skin, coatMat(), 0.02), 0, -H * 0.25, t / 2 - skin / 2))
-  g.add(place(honeycomb(W - 2 * e, H - e, t - 2 * skin), 0, e / 2, 0))
-  for (const s of [-1, 1]) g.add(place(steelBox(e, H, t, coatMat(), 0.15), s * (W / 2 - e / 2), 0, 0))
-  g.add(place(steelBox(W, e, t, coatMat(), 0.15), 0, -H / 2 + e / 2, 0))
+function cutaway(W = 5, H = 6.5, t = 1, sk = 0.03) {
+  const g = new THREE.Group(), e = 0.2
+  g.add(place(skin(W - 2 * e, H - e, sk), 0, e / 2, -t / 2 + sk / 2))
+  g.add(place(skin(W - 2 * e, H * 0.5, sk), 0, -H * 0.25 + e / 2, t / 2 - sk / 2))
+  g.add(place(honeycomb(W - 2 * e, H - e, t - 2 * sk - 0.004), 0, e / 2, 0))
+  for (const s of [-1, 1]) g.add(place(steelBox(e, H, t, coatMat(), 0.05), s * (W / 2 - e / 2), 0, 0))
+  g.add(place(steelBox(W, e, t, coatMat(), 0.05), 0, -H / 2 + e / 2, 0))
   return g
 }
 // four powder-coated samples, fanned
@@ -284,10 +292,10 @@ const stainlessSample = () => steelBox(3.6, 5, 1, stainlessMat())
 const sample = (t) => steelBox(5, 7, t)
 // the screws card: a short length of panel cut open along the top, a bracket ear on the near face and a sheet-metal
 // screw through the ear and that face only, its tip in the honeycomb
-function section(W = 4.4, H = 2.6, t = 1, skin = 0.05) {
+function section(W = 4.4, H = 2.6, t = 1, sk = 0.03) {
   const g = new THREE.Group()
-  for (const s of [-1, 1]) g.add(place(steelBox(W, H, skin, coatMat(), 0.02), 0, 0, s * (t / 2 - skin / 2)))
-  g.add(place(honeycomb(W, H, t - 2 * skin), 0, 0, 0))
+  for (const s of [-1, 1]) g.add(place(skin(W, H, sk), 0, 0, s * (t / 2 - sk / 2)))
+  g.add(place(honeycomb(W, H, t - 2 * sk - 0.004), 0, 0, 0))
   const ear = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.2, 0.12), HW.MAT.chrome); ear.castShadow = true
   g.add(place(ear, 0.6, 0.2, t / 2 + 0.06))
   const sc = HW.screw(0.42); sc.rotation.x = Math.PI / 2; g.add(place(sc, 0.6, H / 2 - 0.14, t / 2 + 0.12))
@@ -789,7 +797,7 @@ window.frameAt = function (t) {
     // the cut-open samples rock gently instead of turning round, so their honeycomb stays in view
     if (kc.opt.close) for (const p of kc.placed) {
       if (/honeycomb/.test(p.name)) p.inner.rotation.set(0.3, -0.3 + 0.12 * Math.sin((t - kc.t0) * 0.8), 0.02)
-      if (/near face/.test(p.name)) p.inner.rotation.set(0.8, -0.45 + 0.15 * Math.sin((t - kc.t0) * 0.8), 0.02) // tipped to show the cut top
+      if (/near face/.test(p.name)) p.inner.rotation.set(0.55, -0.25 + 0.12 * Math.sin((t - kc.t0) * 0.8), 0) // tipped to show the cut top
     }
     renderPass.scene = kits.scene; renderPass.camera = kits.camera; ao.enabled = false
     composer.render()
