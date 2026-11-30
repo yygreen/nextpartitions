@@ -79,8 +79,12 @@ const CAM = [
   // step 3: one U-bracket in close-up, then the wall from the front
   [41, [PX + 7, 67.5, -D + 10], [PX, 64, -61], 40],
   [52, [PX + 5, 66.5, -D + 8.5], [PX, 64, -61], 40],
-  [55, [MID + 30, 92, 100], [MID - 6, 34, -54], 44],
-  [63.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
+  // then a straight-on medium shot of the back wall, both bracket heights in frame: hold on this panel line, pan along
+  // the wall while the other brackets go on (each glows orange until the end of the step), then back to the room
+  [53.5, [PX + 4, 42, -D + 73], [PX - 2, 41, -D], 52],
+  [55, [PX + 4, 42, -D + 73], [PX - 2, 41, -D], 52],
+  [61, [MID - 4, 42, -D + 75], [MID - 10, 41, -D], 52],
+  [63.6, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
   // step 4: the floor brackets at the third pilaster, then low along the front line
   [68.8, [P2 + 10, 11, 15], [P2 + 1, 0.6, -1.3], 40],
   [76, [P2 + 8.5, 10, 13], [P2 + 1, 0.6, -1.3], 40],
@@ -320,30 +324,33 @@ const boltsAt = (p) => (p.w > 16 ? [p.x + 2, p.x + p.w - 2] : [p.x + p.w / 2])
 const pilOf = (px) => spec.pilasters.findIndex((p) => px > p.x && px < p.x + p.w)
 const LEG_A = 1.1, PLUG_Z = -T - 0.7, BOLT_Y = 1.7
 
+// [t, point]: a pulsing ring marks a part that has just gone on in a wider shot
+const PINGS = []
 // every fastening, in time order
 function buildOps() {
   const wallZ = -D + 0.06 // the tiles sit 0.05 in front of the wall line
   // --- step 3: wall U-brackets. Close-up on the upper one at PX, then the rest quickly ---
-  const wallBracket = (px, y, t, detailed) => {
+  const wallBracket = (px, y, t, detailed, glow) => {
     const holes = [[px - HOLE, y + 0.6], [px + HOLE, y - 0.6]]
     if (detailed) {
       holes.forEach(([hx, hy], i) => HW.drillPlug(ops, V(hx, hy, wallZ), FRONT, t + i * 1.9))
       ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach(([hx, hy], i) => HW.driveScrew(ops, V(hx, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(HW.channel(PT, 1.5, 2.4), V(px, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach(([hx, hy]) => ops.add(HW.screw(1), V(hx, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
   wallBracket(PX, 64, S[3] + 5.2, true)
-  let k = 0
-  for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) wallBracket(px, y, S[3] + 18.5 + (k++) * 0.3, false)
+  // the rest go on along the wall in the medium shot, each marked by a pulsing ring as it goes on
+  const [L1, L2, L3] = spec.panels
+  ;[[L2, 18], [L3, 64], [L3, 18], [L1, 64], [L1, 18]].forEach(([px, y], k) => { const t = S[3] + 19.3 + k * 0.9; wallBracket(px, y, t, false); PINGS.push([t + 0.45, [px, y, -D + 1]]) })
   // --- step 4: floor L-brackets on plugs. Close-up at the third pilaster ---
   const t4 = S[4] + 4.6
   spec.pilasters.forEach((p, i) => floorAt(p).forEach((x, j) => {
     const L = () => HW.angle(LEG_A, 2.2, 2), pos = V(x, 0, -T), hole = V(x, 0, PLUG_Z)
     if (i === 2) {
-      HW.drillPlug(ops, hole, UP, t4 + j * 2, { down: V(0, 0, 1) })
+      HW.drillPlug(ops, hole, UP, t4 + j * 2, { down: V(0, 0, 1), lift: 0.02 })
       ops.add(L(), pos, UP, t4 + 4.4 + j * 0.4, { dist: 3, dur: 0.6, down: RIGHT })
       HW.driveScrew(ops, V(x, 0.12, PLUG_Z), UP, t4 + 5.4 + j * 1.5, { down: V(0, 0, 1) })
     } else {
@@ -373,7 +380,7 @@ function buildOps() {
     })
   }
   pilBracket(PX, 64, S[6] + 12.6, true)
-  k = 0
+  let k = 0
   for (const px of spec.panels) for (const y of BR_Y) if (!(px === PX && y === 64)) pilBracket(px, y, S[6] + 17.6 + (k++) * 0.12, false)
   // --- step 7: through-bolts. Close-up at PX: drilled through from stall 2, barrel nut in, screw from stall 3 ---
   const bz = pilZ - 1.1, tb = S[7] + 16
@@ -563,7 +570,7 @@ const LABELS = [
   [S[2] + 8.5, S[3] - 0.2, () => [spec.panels[1], 60, -spec.depth], 'Panel line carried up the wall', 70, -110],
   [S[3] + 6.6, S[3] + 9.2, () => [PX + HOLE, 63.4, -spec.depth], 'Wall plug in the backing', 90, -150],
   [S[3] + 10.2, S[3] + 13.6, () => [PX + HOLE + 0.3, 65, -spec.depth + 0.2], 'U-bracket', 120, -140],
-  [S[3] + 14.2, S[3] + 18, () => [PX, 64.6, -spec.depth + 1.2], 'Opening sized to the panel', -120, -150],
+  [S[3] + 14.2, S[3] + 16.2, () => [PX, 64.6, -spec.depth + 1.2], 'Opening sized to the panel', -120, -150],
   [S[4] + 6.4, S[4] + 9.4, () => [pil(2).x + 1.4, 0.1, PLUG_Z], 'Floor plug', -70, -120],
   [S[4] + 10.2, S[4] + 13, () => [pil(2).x + pil(2).w - 1.4, 1.8, -T - 0.06], 'L-bracket on the pilaster line', 70, -120],
   [S[5] + 4, S[5] + 8.5, () => [spec.panels[1], spec.panel.y0 * 0.5, -spec.panel.front - 6], 'Block holds the height', 90, -120],
@@ -591,6 +598,14 @@ const LABELS = [
   [S[10] + 36.6, S[11] - 0.3, () => [pil(2).x - 0.15, 46, 0.3], 'Even gaps', 70, -110],
   [S[11] + 2.4, S[11] + 6, () => [spec.doors[0].x + spec.doors[0].w - spec.latch.fromEdge, spec.latch.y, 0.6], 'Opens from outside in an emergency', 60, -110],
 ]
+function pings(t) {
+  return PINGS.map(([a, p]) => {
+    const u = (t - a) / 2.2
+    if (u < 0 || u > 1) return ''
+    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
+  }).join('')
+}
 function label(slot, [a, b, at, text, dx, dy], t) {
   const el = document.getElementById('l' + slot)
   const r = win(t, a, b)
@@ -639,7 +654,7 @@ window.frameAt = function (t) {
   const fd = Math.max(...kits.cards.map((c) => Math.max(1 - Math.abs(t - c.t0 + 0.05) / 0.35, 1 - Math.abs(t - c.t1 - 0.05) / 0.35, 0)))
   flash.style.opacity = fd
   const active = kc ? [] : LABELS.filter(([a, b]) => t > a && t < b).slice(0, 3)
-  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t)
+  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t) + pings(t)
   for (let i = active.length; i < 3; i++) document.getElementById('l' + i).style.opacity = 0
   hookEl.style.opacity = clamp((S[1] - t) / 0.7)
   $('#hook .txt').style.opacity = clamp((t - 0.3) / 0.8) * clamp((S[1] - 0.2 - t) / 0.5)

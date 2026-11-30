@@ -68,10 +68,12 @@ const CAM = [
   // step 3: one bracket pair in close-up, then the wall from the front
   [33, [PX + 9, 67.5, -61.25 + 10], [PX + 0.8, 64, -61], 40],
   [44.5, [PX + 7, 67, -61.25 + 9], [PX + 0.4, 64, -61], 40],
-  [47.5, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
-  [49, [PX + 4, 42, 12], [PX - 2, 41, -61], 52],
-  [54, [MID - 32, 42, 14], [MID - 38, 41, -61], 52],
-  [57.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
+  // then a straight-on medium shot of the back wall, both bracket heights in frame: hold on this panel line, pan along
+  // the wall while the other brackets go on (a pulsing ring marks each), then back to the room
+  [S[3] + 17.5, [PX + 4, 42, -61.25 + 73], [PX - 2, 41, -61.25], 52],
+  [S[3] + 19, [PX + 4, 42, -61.25 + 73], [PX - 2, 41, -61.25], 52],
+  [S[3] + 25, [MID - 4, 42, -61.25 + 75], [MID - 10, 41, -61.25], 52],
+  [S[3] + 29.5, [MID + 18, 86, 92], [MID - 12, 34, -54], 44],
   // step 4: the studs at one pilaster, then low along the front line
   [63, [P2 + 9, 11, 15], [P2 + 1, 1, -0.6], 40],
   [70.5, [P2 + 7, 10, 13], [P2 + 1, 1, -0.6], 40],
@@ -279,9 +281,9 @@ function addBacking() {
 
 // every fastening, in time order
 const BR_Y = [18, 64]
-// pulsing rings that mark each wall bracket as it goes on in the medium shot (drawn in the overlay)
-const PINGS = []
 let firstPilBracket = null
+// [t, point]: a pulsing ring marks a part that has just gone on in a wider shot
+const PINGS = []
 function buildOps() {
   const T = spec.pil.t, D = spec.depth, wallZ = -D + 0.06, pt = spec.panel.t // the tiles sit 0.05 in front of the wall line
   // leveling brackets ride on each pilaster's foot (tagged as pilaster parts, so they come down with it)
@@ -290,7 +292,7 @@ function buildOps() {
     g.traverse((m) => { if (m.isMesh) { m.userData.part = 'pilaster'; m.userData.idx = idx; m.material = m.material.clone(); m.material.transparent = true; m.userData.p0 = m.position.clone(); tagged.push(m) } })
   })
   // --- step 3: wall brackets. Close-up on the upper pair at PX, then the rest quickly ---
-  const wallBracket = (px, y, s, t, detailed) => {
+  const wallBracket = (px, y, s, t, detailed, glow) => {
     const face = px + s * pt / 2
     const legX = face + s * 0.95
     const holes = [y + 0.5, y - 0.5]
@@ -299,20 +301,21 @@ function buildOps() {
       ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((hy, i) => HW.driveScrew(ops, V(legX, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
+      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
       holes.forEach((hy) => ops.add(HW.screw(1), V(legX, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
   const t3 = S[3] + 5.2
   wallBracket(PX, 64, 1, t3, true)
   wallBracket(PX, 64, -1, t3 + 8.6, false)
-  // the rest go on pair by pair, right to left, as the camera pans along the wall
+  // the rest go on pair by pair along the wall in the medium shot; a pulsing ring marks each pair as it goes on
   let k = 0
-  for (const px of [...spec.panels].sort((a, b) => b - a)) for (const y of BR_Y) {
-    if (px === PX && y === 64) continue
-    const t = S[3] + 21 + (k++) * 0.85
-    for (const s of [1, -1]) wallBracket(px, y, s, t, false)
-    PINGS.push([t + 0.45, [px, y, wallZ + 1]])
+  // order: the centre line's lower pair, then the right line, then the left line once the camera has panned to it
+  const [L1, L2, L3] = spec.panels
+  for (const [k, [px, y]] of [[L2, 18], [L3, 64], [L3, 18], [L1, 64], [L1, 18]].entries()) {
+    const t = S[3] + 19.3 + k * 1.0
+    for (const [j, s] of [1, -1].entries()) wallBracket(px, y, s, t + j * 0.15, false)
+    PINGS.push([t + 0.5, [px, y, wallZ + 1]])
   }
   // --- step 4: floor studs, nuts and washers. Close-up at the third pilaster ---
   const studsAt = (p) => (p.w > 4 ? [p.x + 1.4, p.x + p.w - 1.4] : [p.x + p.w / 2])
@@ -511,7 +514,7 @@ const LABELS = [
   [S[2] + 8.5, S[3] - 0.2, () => [spec.panels[1], 60, -spec.depth], 'Panel line carried up the wall', 70, -110],
   [S[3] + 6.4, S[3] + 9.2, () => [PX + 0.5 + 0.95, 64.5, -spec.depth], 'Wall plug in the backing', 90, -150],
   [S[3] + 10, S[3] + 13.2, () => [PX + 0.5 + 1.2, 65, -spec.depth + 0.2], 'Angle bracket', 120, -140],
-  [S[3] + 14, S[3] + 17.4, () => [PX - 0.5, 64, -spec.depth + 1], 'The panel slots in between', -120, -150],
+  [S[3] + 14, S[3] + 16.3, () => [PX - 0.5, 64, -spec.depth + 1], 'The panel slots in between', -120, -150],
   [S[4] + 6.8, S[4] + 9.4, () => [pil(2).x + 1.4, 1.9, -spec.pil.t / 2], 'Threaded stud in the floor', 70, -120],
   [S[4] + 10, S[4] + 12.4, () => [pil(2).x + pil(2).w - 1.4, 0.5, -spec.pil.t / 2], 'Nut and washer', 70, -110],
   [S[5] + 4, S[5] + 8.5, () => [spec.panels[1], spec.panel.y0 * 0.5, -spec.panel.front - 6], 'Block holds the height', 90, -120],
@@ -537,6 +540,14 @@ const LABELS = [
   [S[10] + 36.6, S[11] - 0.3, () => [pil(2).x - 0.15, 46, 0.3], 'Even gaps', 70, -110],
   [S[11] + 2.4, S[11] + 6, () => [spec.doors[0].x + spec.doors[0].w - spec.latch.fromEdge, spec.latch.y, 0.6], 'Opens from outside in an emergency', 60, -110],
 ]
+function pings(t) {
+  return PINGS.map(([a, p]) => {
+    const u = (t - a) / 2.2
+    if (u < 0 || u > 1) return ''
+    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
+  }).join('')
+}
 function label(slot, [a, b, at, text, dx, dy], t) {
   const el = document.getElementById('l' + slot)
   const r = win(t, a, b)
@@ -551,14 +562,6 @@ function label(slot, [a, b, at, text, dx, dy], t) {
 const dashed = (p0, p1, r, d = 1) => {
   const [x0, y0] = project(p0), [x1, y1] = project(p1)
   return `<line x1="${x0}" y1="${y0}" x2="${x0 + (x1 - x0) * d}" y2="${y0 + (y1 - y0) * d}" stroke="#fe7802" stroke-width="5" stroke-dasharray="18 12" opacity="${r}"/>`
-}
-function pings(t) {
-  return PINGS.map(([a, p]) => {
-    const u = (t - a) / 2.2
-    if (u < 0 || u > 1) return ''
-    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
-  }).join('')
 }
 function guides(t) {
   let s = ''
