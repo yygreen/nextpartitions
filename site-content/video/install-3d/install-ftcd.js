@@ -351,28 +351,33 @@ const rods = [] // the anchors' x-ray continuation above the ceiling: shown once
 
 // every fastening, in time order
 const BR_Y = [18, 64]
+// pulsing rings that mark each wall bracket as it goes on in the medium shot (drawn in the overlay)
+const PINGS = []
 const fixT = [] // when each fixing point's floor bracket (and leveling bolt) and ceiling bracket are in
 function buildOps() {
   const T = spec.pil.t, D = spec.depth, wallZ = -D + 0.06, pt = spec.panel.t, zc = -T / 2 // tiles sit 0.06 in front of the wall line
   // --- step 3: wall brackets. Close-up on the upper pair at PX, then the rest quickly ---
-  const wallBracket = (px, y, s, t, detailed, glow) => {
+  const wallBracket = (px, y, s, t, detailed) => {
     const face = px + s * pt / 2, legX = face + s * 0.95, holes = [y + 0.5, y - 0.5]
     if (detailed) {
       holes.forEach((hy, i) => HW.drillPlug(ops, V(legX, hy, wallZ), FRONT, t + i * 1.9))
       ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t + 4, { dist: 4, dur: 0.6 })
       holes.forEach((hy, i) => HW.driveScrew(ops, V(legX, hy, wallZ + 0.12), FRONT, t + 4.9 + i * 1.6))
     } else {
-      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5, glow })
+      ops.add(sidedAngle(1.5, 1.5, 2, FRONT, V(s, 0, 0)), V(face, y, wallZ), FRONT, t, { dist: 5, dur: 0.5 })
       holes.forEach((hy) => ops.add(HW.screw(1), V(legX, hy, wallZ + 0.12), FRONT, t + 0.3, { dist: 1.2, dur: 0.4, spin: 2 }))
     }
   }
   const t3 = S[3] + 5.2
   wallBracket(PX, 64, 1, t3, true)
   wallBracket(PX, 64, -1, t3 + 8.6, false)
+  // the rest go on pair by pair, right to left, as the camera pans along the wall
   let k = 0
-  for (const px of spec.panels) for (const y of BR_Y) for (const s of [1, -1]) {
+  for (const px of [...spec.panels].sort((a, b) => b - a)) for (const y of BR_Y) {
     if (px === PX && y === 64) continue
-    wallBracket(px, y, s, S[3] + 20.5 + (k++) * 0.28, false, [S[3] + 28.5, S[3] + 30])
+    const t = S[3] + 21 + (k++) * 0.85
+    for (const s of [1, -1]) wallBracket(px, y, s, t, false)
+    PINGS.push([t + 0.45, [px, y, wallZ + 1]])
   }
   // --- step 4: floor brackets, then ceiling brackets. Close-up at FXA for each, the rest quickly ---
   const t4 = S[4] + 5
@@ -662,6 +667,14 @@ const dashed = (p0, p1, r, d = 1) => {
 const arrowHead = (x, y, ang) => `<path d="M${x} ${y} l${Math.cos(ang + 2.7) * 26} ${Math.sin(ang + 2.7) * 26} l${Math.cos(ang - 2.7) * 26 - Math.cos(ang + 2.7) * 26} ${Math.sin(ang - 2.7) * 26 - Math.sin(ang + 2.7) * 26} z"/>`
 // step 1: a floor-to-ceiling height arrow; step 2: plumb lines from each floor cross up to the ceiling; step 7: a plumb
 // line down a pilaster and a door opening's width; step 10: a push arrow at a pilaster's middle
+function pings(t) {
+  return PINGS.map(([a, p]) => {
+    const u = (t - a) / 2.2
+    if (u < 0 || u > 1) return ''
+    const [x, y] = project(p), r = 16 + 46 * easeOut(u * 1.6), o = clamp(1 - u * 1.6), h = clamp(u * 8) * clamp((1 - u) * 4)
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fe7802" stroke-width="4" opacity="${o}"/><circle cx="${x}" cy="${y}" r="20" fill="none" stroke="#fe7802" stroke-width="5" opacity="${h}"/>`
+  }).join('')
+}
 function guides(t) {
   let s = ''
   const z = ZC
@@ -712,7 +725,7 @@ window.frameAt = function (t) {
   const fd = Math.max(...kits.cards.map((c) => Math.max(1 - Math.abs(t - c.t0 + 0.05) / 0.35, 1 - Math.abs(t - c.t1 - 0.05) / 0.35, 0)))
   flash.style.opacity = fd
   const active = kc ? [] : LABELS.filter(([a, b]) => t > a && t < b).slice(0, 3)
-  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t)
+  ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t) + pings(t)
   for (let i = active.length; i < 3; i++) document.getElementById('l' + i).style.opacity = 0
   hookEl.style.opacity = clamp((S[1] - t) / 0.7)
   $('#hook .txt').style.opacity = clamp((t - 0.3) / 0.8) * clamp((S[1] - 0.2 - t) / 0.5)
