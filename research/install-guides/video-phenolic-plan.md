@@ -4,7 +4,7 @@ Detailed installation overview, 4:23 (263 s), 1440p, same style as the detailed 
 
 ## What makes it a phenolic video
 
-- **Material on screen:** thin solid parts, pale finish on the faces and a dark core on every edge (visible in every close-up), panels thinner than pilasters and doors. A material card at the start shows a panel, a pilaster and a door sample next to a thicker laminate sample with its particleboard core. No thickness figures on screen.
+- **Material on screen:** thin solid parts, pale finish on the faces and a dark core on every edge (visible in every close-up), panels thinner than pilasters and doors. Two material cards at the start: one large sample (solid, dark core at every edge), then a panel, a pilaster and a door lying flat side by side so the thinner panel edge shows. No thickness figures on screen.
 - **Hardware:** U-brackets whose opening fits the panel (wall and pilaster), floor L-brackets on plugs, a leveling bolt in the pilaster foot, through-bolts (barrel nut one side, screw the other) drilled on site through the panel with the bracket as a guide, screws into pilot holes that stop short of the far face, through-bolted hinges and keeper (barrel nuts visible on the far face), latch screwed into pilot holes.
 - **Order:** pilasters are prepared (shoe on and held up, leveling bolt, brackets) before they stand, then bolted through once plumb, level and the openings are set.
 
@@ -12,8 +12,8 @@ Detailed installation overview, 4:23 (263 s), 1440p, same style as the detailed 
 
 | # | Start | Step title | Kit card | Close-ups and what's shown |
 |---|---|---|---|---|
-| – | 0:00 | Hook: "Phenolic partitions / Overhead braced: how they go together" + overview note | | Room wide |
-| 1 | 0:06 | Check the room and the parts | Solid phenolic (panel, pilaster, door, laminate to compare) | Backing in the wall |
+| – | 0:00 | Hook: "Phenolic partitions / Overhead braced: how they go together / A step-by-step overview of the toilet partition installation process." | | Room wide |
+| 1 | 0:06 | Check the room and the parts | Solid phenolic (one large sample); Panels are the thinner part (panel, pilaster, door lying flat) | Backing in the wall |
 | 2 | 0:24 | Lay out the stalls | | Chalk lines on floor and up the wall |
 | 3 | 0:36 | Fix the wall brackets | Wall bracket kit (U-bracket, screws, wall plugs) | Two holes drilled and plugged, U-bracket on, two screws; label "Opening sized to the panel"; the rest quickly |
 | 4 | 1:04 | Fix the floor brackets | Floor brackets (L-bracket, screws, floor plugs) | Two floor holes plugged, two L-brackets on the pilaster line, screwed down |
