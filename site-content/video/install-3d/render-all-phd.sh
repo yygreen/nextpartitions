@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Renders the detailed phenolic (overhead braced) video at 1440p (2560 x 1440, drawn at 1.5x and scaled down so the thin dark core edges stay unbroken) in 5-second chunks (out/chunks/phd-*), skipping
+# Renders the detailed phenolic (overhead braced) video at 1440p (2560 x 1440, drawn at 1x, the same as the other detailed videos, so it renders overnight) in 5-second chunks (out/chunks/phd-*), skipping
 # finished chunks, then joins them. Safe to rerun after an interruption: it picks up where it stopped.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -13,7 +13,7 @@ for ((s = 0; s < DUR; s += STEP)); do
   for try in 1 2 3; do
     [ -f out/chunks/$f ] && break
     rm -f out/chunks/$f.part
-    Q=ao=8 node render.mjs h --page install-phd.html --dpr 1.3333334 --gl 1.5 --from $s --to $e --name chunks/$f || echo "chunk $f failed (try $try)"
+    Q=ao=8 node render.mjs h --page install-phd.html --dpr 1.3333334 --gl 1 --from $s --to $e --name chunks/$f || echo "chunk $f failed (try $try)"
   done
   [ -f out/chunks/$f ]
   echo "file '$f'" >> "$list"
