@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{ "imports": { "three": "/design/render3d/node_modules/three/build/three.module.js", "three/addons/": "/design/render3d/node_modules/three/examples/jsm/" } }</script>
+<style>body{margin:0;background:#f4f1ec;font:600 22px Inter,Arial} .l{position:absolute;top:18px;font-size:26px} </style></head><body>
+<div class="l" style="left:40px">Now</div><div class="l" style="left:990px">Detailed</div>
+<canvas id="c" width="1920" height="720"></canvas>
+<script type="module">
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+import * as HW from './hardware.js'
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true })
+r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.9
+r.shadowMap.enabled = true
+const sc = new THREE.Scene(); sc.background = new THREE.Color('#f4f1ec')
+sc.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r), 0.04).texture
+const cam = new THREE.PerspectiveCamera(26, 1920 / 720, 1, 500); cam.position.set(0, 3, 60); cam.lookAt(0, 0, 0)
+sc.add(new THREE.HemisphereLight('#fff', '#cfc6ba', 1.2)); const d = new THREE.DirectionalLight('#fff', 2.4); d.position.set(10, 20, 30); d.castShadow = true; sc.add(d)
+const chrome = new THREE.MeshStandardMaterial({ color: '#e4e7ea', metalness: 1, roughness: 0.12 })
+const zinc = new THREE.MeshStandardMaterial({ color: '#cfd3d6', metalness: 0.95, roughness: 0.3 })
+// detailed screw: lathe pan head with phillips recess, helical thread, pointed tip
+function dScrew(len = 1.6, r0 = 0.1) {
+  const g = new THREE.Group()
+  const hp = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI / 2; hp.push(new THREE.Vector2(r0 * 2.3 * Math.cos(a) + 0.001, 0.14 * Math.sin(a))) }
+  hp.unshift(new THREE.Vector2(0.001, 0)); hp.push(new THREE.Vector2(0.001, 0.14))
+  const head = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(r0 * 2.3, 0), ...hp.slice(1, -1), new THREE.Vector2(0, 0.14)], 48), chrome)
+  g.add(head)
+  for (const rot of [0, Math.PI / 2]) { const s = new THREE.Mesh(new THREE.BoxGeometry(r0 * 2.6, 0.06, 0.05), new THREE.MeshStandardMaterial({ color: '#555', metalness: 1, roughness: 0.4 })); s.position.y = 0.125; s.rotation.y = rot; g.add(s) }
+  const core = new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(0, -len - 0.18), new THREE.Vector2(r0 * 0.62, -len + 0.15), new THREE.Vector2(r0 * 0.62, 0)], 32), chrome); g.add(core)
+  const pts = [], turns = len / 0.09; for (let i = 0; i <= turns * 24; i++) { const t = i / 24, a = t * Math.PI * 2, y = -0.08 - t * 0.09, k = y < -len + 0.15 ? Math.max(0.1, 1 - (-len + 0.15 - y) / 0.3) : 1; pts.push(new THREE.Vector3(Math.cos(a) * r0 * 0.75 * k, y, Math.sin(a) * r0 * 0.75 * k)) }
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length, r0 * 0.28, 6), chrome))
+  return g
+}
+// detailed angle bracket: two legs with rounded corners and real holes, joined by a bend
+function dAngle(a = 1.5, b = 1.5, h = 2, t = 0.12, rb = 0.14) {
+  const leg = (len) => { const s = new THREE.Shape(); const w = h, L = len - rb, c = 0.18; s.moveTo(0, 0); s.lineTo(w, 0); s.lineTo(w, L - c); s.quadraticCurveTo(w, L, w - c, L); s.lineTo(c, L); s.quadraticCurveTo(0, L, 0, L - c); s.lineTo(0, 0)
+    for (const y of [L * 0.62]) { const hle = new THREE.Path(); hle.absarc(w * 0.3, y, 0.13, 0, Math.PI * 2, true); s.holes.push(hle); const h2 = new THREE.Path(); h2.absarc(w * 0.7, y, 0.13, 0, Math.PI * 2, true); s.holes.push(h2) }
+    return new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2, curveSegments: 24 }) }
+  const g = new THREE.Group()
+  const A = new THREE.Mesh(leg(a), zinc); A.rotation.x = -Math.PI / 2; A.position.set(-h / 2, 0, rb + 0.0); A.rotation.z = 0; g.add(A); A.rotation.set(-Math.PI / 2, 0, 0); A.position.set(-h / 2, t, -rb); A.geometry.rotateX(0)
+  const B = new THREE.Mesh(leg(b), zinc); B.position.set(-h / 2, rb, -rb - t); g.add(B)
+  const bend = new THREE.Mesh(new THREE.CylinderGeometry(rb + t, rb + t, h, 24, 1, true, Math.PI, Math.PI / 2), zinc); bend.rotation.z = Math.PI / 2; bend.position.set(0, rb, -rb); bend.material = zinc; g.add(bend)
+  return g
+}
+function dNut(r0 = 0.5, hh = 0.4) {
+  const s = new THREE.Shape(); for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; i ? s.lineTo(Math.cos(a) * r0, Math.sin(a) * r0) : s.moveTo(r0, 0) }
+  const hl = new THREE.Path(); hl.absarc(0, 0, r0 * 0.45, 0, Math.PI * 2, true); s.holes.push(hl)
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: hh, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 3, curveSegments: 32 }), zinc); m.rotation.x = -Math.PI / 2; return m
+}
+function dWasher(r0 = 0.75, hh = 0.08) { return new THREE.Mesh(new THREE.LatheGeometry([new THREE.Vector2(r0 * 0.42, 0), new THREE.Vector2(r0 - 0.03, 0), new THREE.Vector2(r0, 0.03), new THREE.Vector2(r0, hh - 0.03), new THREE.Vector2(r0 - 0.03, hh), new THREE.Vector2(r0 * 0.42, hh)], 64), zinc) }
+function dStud(len = 3, r0 = 0.25) { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.CylinderGeometry(r0 * 0.82, r0 * 0.82, len, 32), zinc)); const pts = []; const n = len / 0.08; for (let i = 0; i <= n * 24; i++) { const t = i / 24, a = t * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r0 * 0.85, -len / 2 + t * 0.08, Math.sin(a) * r0 * 0.85)) } g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length, r0 * 0.17, 6), zinc)); return g }
+const place = (o, x, size, rot = [0.5, 0.6, 0.2]) => { const b = new THREE.Box3().setFromObject(o), s = new THREE.Vector3(), c = new THREE.Vector3(); b.getSize(s); b.getCenter(c); const h = new THREE.Group(), i = new THREE.Group(); i.add(o); o.position.sub(c); i.scale.setScalar(size / Math.max(s.x, s.y, s.z)); i.rotation.set(...rot); h.add(i); h.position.set(x, 0, 0); sc.add(h) }
+const old = [HW.angle(), HW.screw(1.6), HW.stud(3), HW.nut()], neu = [dAngle(), dScrew(1.6), dStud(3), dNut()]
+old.forEach((o, i) => place(o, -32 + i * 8.5, i == 2 ? 6.5 : 5.5))
+neu.forEach((o, i) => place(o, 6.5 + i * 8.5, i == 2 ? 6.5 : 5.5))
+const div = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 30), new THREE.MeshBasicMaterial({ color: '#c9c0b5' })); div.position.set(0, 0, -5); sc.add(div)
+r.render(sc, cam); window.done = true
+</script></body></html>
