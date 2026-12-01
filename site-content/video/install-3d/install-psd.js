@@ -59,9 +59,9 @@ export const CAPTIONS = [
 // kit cards: [start, end, title, items, options: xs (x positions, to spread wide samples), dy (names lower, px), close
 // (the sample filmed nearly straight on instead of turning)]
 const KITS = [
-  [S[1] + 8.2, S[1] + 12.2, 'Inside a steel door', [['Two thin steel faces, honeycomb between', () => cutaway(), 13]], { xs: [4], dy: 150, close: true }],
-  [S[1] + 13, S[1] + 16.6, 'Powder-coated steel', [['Powder-coated steel, in a range of colours', () => swatches(), 7.6], ['Stainless steel: same build, metal finish', () => stainlessSample(), 6.6]], { xs: [-8, 8] }],
-  [S[1] + 17.4, S[1] + 21.4, 'Doors, panels and pilasters', [['Door', () => sample(PT)], ['Panel', () => sample(PT)], ['Pilaster', () => sample(T)]]],
+  [S[1] + 8.2, S[1] + 12.25, 'Inside a steel door', [['Steel face, honeycomb core, steel face', () => cutaway(), 12]], { xs: [2], dy: 120, close: true }],
+  [S[1] + 12.95, S[1] + 16.6, 'Powder-coated steel', [['Powder-coated steel, in a range of colours', () => swatches(), 12], ['Stainless steel: same build, metal finish', () => stainlessSample(), 6.6]], { xs: [-9, 10], close: true }],
+  [S[1] + 17.3, S[1] + 21.4, 'Doors, panels and pilasters', [['Door', () => sample(3.2, 7, PT), 7], ['Panel', () => sample(6.6, 7, PT), 7], ['Pilaster', () => sample(1.3, 9.6, T), 9.6]]],
   [S[4] + 0.4, S[4] + 4.2, 'Floor kit', [['L-bracket', () => HW.angle(1.1, 2.2, 2)], ['Shoe clip', () => HW.shoeClip(T + 0.24, 1.05)], ['Screws', () => HW.screw(1.1)], ['Floor plugs', () => HW.plug()]]],
   [S[3] + 0.4, S[3] + 4.8, 'Wall bracket kit', [['U-bracket', () => HW.channel(PT, 1.5, 2.4)], ['Screws', () => HW.screw(1.1)], ['Wall plugs', () => HW.plug()]]],
   [S[6] + 0.4, S[6] + 4.6, 'Pilaster kit', [['U-bracket', () => HW.channel(PT, 1.5, 2.4)], ['Sheet-metal screws', () => HW.screw(0.45)], ['Leveling bolt', () => HW.levelBolt(), 4.6], ['Shoe', () => HW.shoe()]]],
@@ -271,26 +271,25 @@ function honeycomb(w, h, d, r = 0.13, wall = 0.01) {
 // a thin steel face sheet: the coat on its two faces, bare steel along its cut edges
 function skin(w, h, t) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, t), [cutMat, cutMat, cutMat, cutMat, coatMat(), coatMat()]); m.castShadow = m.receiveShadow = true; return m }
 const place = (o, x, y, z) => { o.position.set(x, y, z); return o }
-// the material card's cut-away door: the back face whole, the front face cut away above halfway, the honeycomb between,
-// formed edges down both sides and along the bottom; the top is cut open
-function cutaway(W = 5, H = 6.5, t = 1, sk = 0.03) {
-  const g = new THREE.Group(), e = 0.2
-  g.add(place(skin(W - 2 * e, H - e, sk), 0, e / 2, -t / 2 + sk / 2))
-  g.add(place(skin(W - 2 * e, H * 0.5, sk), 0, -H * 0.25 + e / 2, t / 2 - sk / 2))
-  g.add(place(honeycomb(W - 2 * e, H - e, t - 2 * sk - 0.004), 0, e / 2, 0))
-  for (const s of [-1, 1]) g.add(place(steelBox(e, H, t, coatMat(), 0.05), s * (W / 2 - e / 2), 0, 0))
-  g.add(place(steelBox(W, e, t, coatMat(), 0.05), 0, -H / 2 + e / 2, 0))
+// the material card's door, pulled apart in three layers so each reads on its own: the back steel face, the honeycomb
+// core, the front steel face, spaced out front to back and each a step lower, like a fanned deck
+function cutaway(W = 5, H = 6.5, t = 1, sk = 0.06, gap = 2.2) {
+  const g = new THREE.Group()
+  g.add(place(skin(W, H, sk), 0, 0.8, -gap))
+  g.add(place(honeycomb(W, H, t), 0, 0, 0))
+  g.add(place(skin(W, H, sk), 0, -0.8, gap))
   return g
 }
-// four powder-coated samples, fanned
+// four powder-coated samples, side by side with clear gaps
 function swatches() {
   const g = new THREE.Group()
-  SWATCHES.forEach((c, i) => { const m = steelBox(2.6, 3.8, 1, coatMat(c)); m.position.set((i - 1.5) * 1.15, (1.5 - i) * 0.35, -i * 0.6); m.rotation.z = (i - 1.5) * 0.12; g.add(m) })
+  SWATCHES.forEach((c, i) => { const m = steelBox(2.6, 3.8, 1, coatMat(c)); m.position.set((i - 1.5) * 3.3, 0, 0); g.add(m) })
   return g
 }
 const stainlessSample = () => steelBox(3.6, 5, 1, stainlessMat())
-// a part sample for the parts card: a formed steel piece in this video's colour
-const sample = (t) => steelBox(5, 7, t)
+// a part sample for the parts card: a formed steel piece in this video's colour, in the part's own proportions (a door
+// narrower than a panel, a pilaster tall and narrow; thicknesses exaggerated so the difference shows)
+const sample = (w, h, t) => steelBox(w, h, t)
 // the screws card: a short length of panel cut open along the top, a bracket ear on the near face and a sheet-metal
 // screw through the ear and that face only, its tip in the honeycomb
 function section(W = 4.4, H = 2.6, t = 1, sk = 0.03) {
@@ -420,7 +419,7 @@ function addHousings() {
 const d0x = () => spec.doors[0].x
 // orange chalk lines: the pilaster line, each panel line to the back wall, each pilaster's footprint; panel lines up the wall
 function addMarks() {
-  const m = new THREE.MeshBasicMaterial({ color: '#fe7802', transparent: true, polygonOffset: true, polygonOffsetFactor: -4 })
+  const m = new THREE.MeshBasicMaterial({ color: '#fe7802', transparent: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 })
   const w = 0.6
   const strip = (x0, x1, z0, z1, along, order) => {
     const s = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); s.rotation.x = -Math.PI / 2; s.renderOrder = 4
@@ -516,8 +515,9 @@ function buildOps() {
       const at = V(hx, hy, pilZ - 0.12)
       if (detailed) {
         // a pilot hole through the near face only: the drill goes in a short way, slowly; then the screw
-        ops.add(HW.drill(), at, BACK, t + 0.8 + j * 3, { kind: 'tool', dur: 0.35, hold: 1.1, dist: 3.5, depth: 0.16, parent: par })
-        HW.driveScrew(ops, at, BACK, t + 2.2 + j * 3, { len: 0.45, parent: par })
+        // (spaced so only one drill is ever in the shot)
+        ops.add(HW.drill(), at, BACK, t + 0.8 + j * 3.15, { kind: 'tool', dur: 0.35, hold: 1.1, dist: 3.5, depth: 0.16, parent: par })
+        HW.driveScrew(ops, at, BACK, t + 2.65 + j * 3.15, { len: 0.45, parent: par })
       } else ops.add(HW.screw(0.45), at, BACK, t + 0.3, { dist: 1, dur: 0.4, spin: 2, parent: par })
     })
   }
@@ -555,7 +555,9 @@ function buildOps() {
   })
   const railTop = spec.rail + 2 / spec.frame.S, railFront = (1.75 - T) / 2
   spec.pilasters.forEach((p, i) => {
-    const cx = p.x + p.w / 2, pos = V(cx, railTop - 1, railFront)
+    // through the rail's front wall (it hangs down over the pilaster top), the bracket ear and into the pilaster's near
+    // face; set beside the bracket's own screw, not on top of it
+    const cx = p.x + p.w / 2 + 0.6, pos = V(cx, railTop - 1, railFront)
     if (i === 2) HW.driveScrew(ops, pos, FRONT, S[8] + 16.5, { len: 0.9 })
     else ops.add(HW.screw(0.9), pos, FRONT, S[8] + 18.2 + i * 0.2, { dist: 1.2, dur: 0.4, spin: 2 })
   })
@@ -674,7 +676,7 @@ function pose(t) {
     const X1 = along === 'x' ? x0 + (x1 - x0) * r : x1, Z1 = along === 'z' ? z0 + (z1 - z0) * r : z1
     s.visible = r > 0.001 && mo > 0.01; s.material.opacity = mo
     s.scale.set(Math.max(0.01, Math.abs(X1 - x0)), Math.max(0.01, Math.abs(Z1 - z0)), 1)
-    s.position.set((x0 + X1) / 2, 0.06, (z0 + Z1) / 2)
+    s.position.set((x0 + X1) / 2, 0.012, (z0 + Z1) / 2) // just above the floor, below the 0.05" shoe clip strip
   }
   // panel lines carried up the wall: they grow upwards, and fade once the panels are in
   const wm = 1 - clamp((t - S[5] - 8) / 1.5)
@@ -740,7 +742,7 @@ const LABELS = [
   [S[7] + 22.6, S[7] + 24.6, () => [PX + EAR + 0.1, 64, -T - 1.1], 'Same on the other face', 60, -140],
   [S[7] + 25.8, S[7] + 28.2, () => [pil(2).x + 1.4, BOLT_Y, -T - 0.2], 'Screwed to the L-bracket', -60, -110],
   [S[8] + 5.6, S[8] + 9.6, () => [P2, spec.pil.y1, 0.1], 'Headrail bracket', 70, -110],
-  [S[8] + 16.8, S[8] + 19.6, () => [P2, spec.rail, 0.5], 'Screwed to every pilaster', 60, -110],
+  [S[8] + 16.8, S[8] + 19.6, () => [P2 + 0.6, spec.rail - 0.375, (1.75 - T) / 2], 'Through the rail into each pilaster', 60, -110],
   [S[8] + 25.4, S[9] - 0.3, () => [RUN - 0.3, spec.rail, 1.5], 'and to the wall', -300, -110],
   [S[9] + 2.2, S[9] + 4.6, () => [pil(2).x + pil(2).w - 1.4, 0.4, 0.3], 'Clip under the shoe', 80, -90],
   [S[9] + 5, S[10] - 0.4, () => [pil(2).x + 3, 3, spec.shoeOver], 'Shoe snaps onto its clips', 70, -120, 1],
@@ -803,14 +805,16 @@ window.frameAt = function (t) {
   if (kc) {
     // the cut-open samples rock gently instead of turning round, so their honeycomb stays in view
     if (kc.opt.close) for (const p of kc.placed) {
-      if (/honeycomb/.test(p.name)) p.inner.rotation.set(0.3, -0.3 + 0.12 * Math.sin((t - kc.t0) * 0.8), 0.02)
+      if (/honeycomb/.test(p.name)) p.inner.rotation.set(0.2, -0.75 + 0.12 * Math.sin((t - kc.t0) * 0.8), 0)
+      if (/range of colours/.test(p.name)) p.inner.rotation.set(0.15, -0.3 + 0.1 * Math.sin((t - kc.t0) * 0.8), 0)
+      if (/metal finish/.test(p.name)) p.inner.rotation.y = 0.6 + (t - kc.t0) * 0.5
       if (/near face/.test(p.name)) p.inner.rotation.set(0.55, -0.25 + 0.12 * Math.sin((t - kc.t0) * 0.8), 0) // tipped to show the cut top
     }
     renderPass.scene = kits.scene; renderPass.camera = kits.camera; ao.enabled = false
     composer.render()
     renderPass.scene = scene; renderPass.camera = camera; ao.enabled = true
   } else { aim(t); pose(t); composer.render() }
-  // kit card overlay: title and part names; a short white dip hides the cut in and out
+  // kit card overlay: title and part names; straight cuts in and out
   if (kc) {
     kitEl.style.opacity = 1
     kitEl.querySelector('h2').textContent = kc.title
@@ -818,7 +822,7 @@ window.frameAt = function (t) {
       `<b style="left:${l.x}px;top:${l.y + (kc.opt.dy ?? 0)}px;opacity:${easeOut((t - kc.t0 - 0.4 - i * 0.12) / 0.5)}">${l.name}</b>`).join('')
   } else kitEl.style.opacity = 0
   const fd = Math.max(...kits.cards.map((c) => Math.max(1 - Math.abs(t - c.t0 + 0.05) / 0.35, 1 - Math.abs(t - c.t1 - 0.05) / 0.35, 0)))
-  flash.style.opacity = fd
+  flash.style.opacity = 0 * fd // the white dip at cuts is off: it read as a blink
   const active = kc ? [] : LABELS.filter(([a, b]) => t > a && t < b).slice(0, 3)
   ov.innerHTML = kc ? '' : active.map((l, i) => label(i, l, t)).join('') + guides(t) + pings(t)
   for (let i = active.length; i < 3; i++) document.getElementById('l' + i).style.opacity = 0
