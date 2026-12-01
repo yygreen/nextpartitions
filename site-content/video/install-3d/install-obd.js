@@ -166,20 +166,14 @@ function spline(keys, t) {
 
 // ---------- extra models for this style ----------
 function levelBracket(w) {
-  const g = new THREE.Group(), T = 1.25
-  const base = new THREE.Mesh(new THREE.BoxGeometry(w, 0.14, T + 0.5), HW.MAT.zinc); base.castShadow = true
-  const tab = new THREE.Mesh(new THREE.BoxGeometry(w, 1.4, 0.12), HW.MAT.zinc); tab.position.set(0, 0.7, (T + 0.5) / 2 - 0.06); tab.castShadow = true
-  g.add(base, tab)
-  for (const x of [-w / 2 + 1.2, w / 2 - 1.2]) { const s = HW.screw(0.6); s.rotation.x = Math.PI / 2; s.position.set(x, 0.9, (T + 0.5) / 2); g.add(s) }
+  // a formed angle: base under the pilaster's foot (slots for the floor studs), tab up its front face (two screws)
+  const T = 1.25, g = HW.levelBracket(w, T, { tab: 1.4, side: 1, t: 0.12, tabZ: T / 2 + 0.06, far: T / 2 + 0.25, holeY: 0.9 })
+  for (const x of [-w / 2 + 1.2, w / 2 - 1.2]) { const s = HW.screw(0.6); s.rotation.x = Math.PI / 2; s.position.set(x, 0.9, T / 2 + 0.12); g.add(s) }
   return g
 }
 function railBracket() {
-  const T = 1.25, g = new THREE.Group()
-  const top = new THREE.Mesh(new THREE.BoxGeometry(2, 0.12, T + 0.26), HW.MAT.zinc)
-  top.position.y = 0.06; g.add(top)
-  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(2, 1.3, 0.12), HW.MAT.zinc); e.position.set(0, -0.6, s * (T / 2 + 0.07)); g.add(e) }
-  g.traverse((m) => { if (m.isMesh) m.castShadow = true })
-  return g
+  // a formed saddle over the pilaster top: ears down both faces, a screw hole in each
+  return HW.saddle({ gap: 1.25, w: 2, drop: 1.25, t: 0.12, axis: 'x' })
 }
 function hingeSet() { const g = new THREE.Group(), a = HW.hingeLeaf(1.4), b = HW.hingeLeaf(1.8), k = HW.knuckle(); a.position.x = -1.65; b.position.x = 0.25; k.rotation.x = Math.PI / 2; g.add(a, b, k); return g }
 // an angle bracket mirrored so its outward leg points along world `side` once placed with normal n

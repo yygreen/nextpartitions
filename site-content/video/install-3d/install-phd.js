@@ -200,12 +200,8 @@ const laminateSample = () => sample(1, '#a9875c', new THREE.MeshPhysicalMaterial
 
 // ---------- extra models for this build ----------
 function railBracket() {
-  const g = new THREE.Group()
-  const top = new THREE.Mesh(new THREE.BoxGeometry(2, 0.12, T + 0.26), HW.MAT.zinc)
-  top.position.y = 0.06; g.add(top)
-  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(2, 1.3, 0.12), HW.MAT.zinc); e.position.set(0, -0.6, s * (T / 2 + 0.07)); g.add(e) }
-  g.traverse((m) => { if (m.isMesh) m.castShadow = true })
-  return g
+  // a formed saddle over the pilaster top: ears down both faces, a screw hole in each
+  return HW.saddle({ gap: T, w: 2, drop: 1.25, t: 0.12, axis: 'x' })
 }
 function hingeSet() { const g = new THREE.Group(), a = HW.hingeLeaf(1.4), b = HW.hingeLeaf(1.8), k = HW.knuckle(); a.position.x = -1.65; b.position.x = 0.25; k.rotation.x = Math.PI / 2; g.add(a, b, k); return g }
 // an angle bracket mirrored so its outward leg points along world `side` once placed with normal n

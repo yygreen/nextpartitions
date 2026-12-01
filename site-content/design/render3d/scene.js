@@ -458,9 +458,12 @@ function partitions(scene0, spec, M) {
     // headrail: extruded aluminum with a sloping top and a raised grip-resistant face edge, clamped over the stile
     // tops; drawn in front() from rail + 2 px down 2"
     const top = spec.rail + 2 / spec.frame.S, bot = top - 2, w = 1.75
-    const s = new THREE.Shape()
-    s.moveTo(0, bot); s.lineTo(w, bot); s.lineTo(w, top - 0.35); s.lineTo(0.22, top - 0.1); s.lineTo(0.18, top); s.lineTo(0, top); s.closePath()
-    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: run, bevelEnabled: false }), M.alu)
+    // the extrusion is an open channel underneath (walls k thick) with eased outer corners
+    const s = new THREE.Shape(), k = 0.09, e = 0.05
+    s.moveTo(0, bot); s.lineTo(k, bot); s.lineTo(k, top - 0.38); s.lineTo(w - k, top - 0.55); s.lineTo(w - k, bot); s.lineTo(w, bot)
+    s.lineTo(w, top - 0.35 - e); s.quadraticCurveTo(w, top - 0.35, w - e, top - 0.34); s.lineTo(0.22, top - 0.1)
+    s.quadraticCurveTo(0.18, top - 0.09, 0.18, top - 0.05); s.quadraticCurveTo(0.17, top, 0.13, top); s.lineTo(e, top); s.quadraticCurveTo(0, top, 0, top - e); s.closePath()
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: run, bevelEnabled: false, curveSegments: 6 }), M.alu)
     m.rotation.y = Math.PI / 2
     m.position.set(0, 0, (w - T) / 2)
     m.castShadow = m.receiveShadow = true

@@ -16,6 +16,7 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js'
 import * as HW from './hardware.js'
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z)
@@ -202,20 +203,16 @@ const mesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = 
 // floor or ceiling bracket: a base plate on the fixing surface (+y out of it) with two anchor holes, side plates and a
 // stop plate across the top. The ceiling one's side plates reach below the stop, so the pilaster's top sits between them.
 function fixBracket(ceiling, T = T_PIL) {
+  // a welded box bracket: a base plate with two anchor holes, side plates either side of the pilaster, a stop plate
   const g = new THREE.Group(), M = HW.MAT.zinc, side = ceiling ? BR + CHEEK : BR
-  const add = (m, x, y, z) => { m.position.set(x, y, z); g.add(m); return m }
-  add(mesh(new THREE.BoxGeometry(3.4, 0.15, T + 0.8), M), 0, 0.075, 0)
-  for (const s of [-1, 1]) add(mesh(new THREE.BoxGeometry(2.2, side - 0.15, 0.15), M), 0, (side + 0.15) / 2, s * (T / 2 + 0.075))
-  add(mesh(new THREE.BoxGeometry(2.2, 0.15, T + 0.3), M), 0, BR + 0.075, 0)
-  for (const s of [-1, 1]) add(mesh(new THREE.CircleGeometry(0.17, 16), HW.MAT.hole), s * 1.35, 0.152, 0).rotation.x = -Math.PI / 2
+  const add = (m, x, y, z) => { m.position.set(x, y, z); m.castShadow = true; g.add(m); return m }
+  add(new THREE.Mesh(HW.plate(-1.7, 1.7, -(T + 0.8) / 2, (T + 0.8) / 2, 0.15, 0.2, [[-1.35, 0, 0.17], [1.35, 0, 0.17]]), M), 0, 0, 0)
+  for (const s of [-1, 1]) add(new THREE.Mesh(new RoundedBoxGeometry(2.2, side - 0.15, 0.15, 2, 0.03), M), 0, (side + 0.15) / 2, s * (T / 2 + 0.075))
+  add(new THREE.Mesh(new RoundedBoxGeometry(2.2, 0.15, T + 0.3, 2, 0.03), M), 0, BR + 0.075, 0)
   return g
 }
-function levelSet() { const g = new THREE.Group(), b = mesh(new THREE.CylinderGeometry(0.26, 0.26, 3, 16), HW.MAT.zinc), n = HW.nut(0.5, 0.32); b.position.y = 1.5; n.position.y = 1.4; g.add(b, n); return g }
-function shoeModel(h) {
-  const g = new THREE.Group(), w = 12.4, d = 1.75, t = 0.1, M = HW.MAT.chrome
-  for (const s of [-1, 1]) { const a = mesh(new THREE.BoxGeometry(w, h, t), M); a.position.z = s * d / 2; g.add(a); const b = mesh(new THREE.BoxGeometry(t, h, d), M); b.position.x = s * w / 2; g.add(b) }
-  return g
-}
+function levelSet() { const g = new THREE.Group(), b = HW.stud(3, 0.26), n = HW.nut(0.5, 0.32); n.position.y = 1.4; g.add(b, n); return g }
+function shoeModel(h) { return HW.shoe(12.4, 1.75, h) }
 function hingeSet() { const g = new THREE.Group(), a = HW.hingeLeaf(1.4), b = HW.hingeLeaf(1.8), k = HW.knuckle(); a.position.x = -1.65; b.position.x = 0.25; k.rotation.x = Math.PI / 2; g.add(a, b, k); return g }
 // an angle bracket mirrored so its outward leg points along world `side` once placed with normal n
 function sidedAngle(a, b, h, n, side) {

@@ -297,10 +297,14 @@ function railPiece() {
 // under it). Origin on the wall at the rail's middle height and centre line; +y out of the wall, local z = world down.
 const RAIL_W = 1.75, RAIL_ZC = -T / 2 // the rail is centred on the pilaster
 function railWallBracket() {
-  const g = new THREE.Group(), m = HW.MAT.zinc, k = 0.12, half = RAIL_W / 2
-  g.add(mesh(new THREE.BoxGeometry(RAIL_W + 2 * k + 0.6, k, 2.2), m, 0, k / 2, 0.15))
-  g.add(mesh(new THREE.BoxGeometry(RAIL_W + 2 * k, 1.6, k), m, 0, 0.8, 1 + k / 2))
-  for (const s of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(k, 1.6, 1.4), m, s * (half + k / 2), 0.8, 0.35))
+  // a plate on the wall (two screw holes) with a formed saddle standing out from it: a seat under the rail, cheeks
+  // either side
+  const m = HW.MAT.zinc, k = 0.12, half = RAIL_W / 2, x = half + k / 2
+  const wall = new THREE.Mesh(HW.plate(-(RAIL_W + 2 * k + 0.6) / 2, (RAIL_W + 2 * k + 0.6) / 2, -0.95, 1.25, k, 0.18, [[-(half + 0.3 + k / 2), 0.15, 0.1], [half + 0.3 + k / 2, 0.15, 0.1]]), m)
+  const sg = HW.formed([[-x, -0.35], [-x, 1 + k / 2], [x, 1 + k / 2], [x, -0.35]], { t: k, w: 1.6, r: 0.08 })
+  sg.rotateX(Math.PI / 2); sg.translate(0, 0.8 + k, 0)
+  const g = new THREE.Group(), u = new THREE.Mesh(sg, m)
+  for (const o of [wall, u]) { o.castShadow = true; g.add(o) }
   return g
 }
 function hingeSet() { const g = new THREE.Group(), a = HW.hingeLeaf(1.4), b = HW.wrapLeaf(1, 1.8), k = HW.knuckle(); a.position.x = -1.65; b.rotation.z = -Math.PI / 2; b.position.set(0.4, 0, 0.5); k.rotation.x = Math.PI / 2; g.add(a, b, k); return g }
