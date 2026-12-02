@@ -159,6 +159,8 @@ These rules apply to the building project. You don't need a permit or a registra
 
 :::expert
 What's the one ADA thing buyers get wrong on their partition order, and how do you catch it before you quote?
+> Most buyers get the accessible stall itself wrong. If it isn't 60" by 60", I point that out before anything else. The other mistake I see most is the toilet centerline, which has to be 16" to 18" from the side wall. Some cities' inspectors check that strictly, so I always raise it before we quote.
+— Abe Gold, CEO, Next Partitions
 :::
 
 ## Get a quote

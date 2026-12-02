@@ -95,6 +95,8 @@ Every door needs floor to swing over.
 
 :::expert
 When you review a restroom layout before quoting, what do you check first, and what should every drawing show?
+> When I get a layout, I make sure the measurements add up and the layout makes sense. I check the finished wall-to-wall dimensions and the toilet centerlines, and if every stall shows exactly the same width, I ask, because real rooms rarely work out that way. Customers sign off on door widths and swing directions, I have them confirm the ceiling height, especially for floor-to-ceiling, and I check that no pipes, outlets or vents are in the way.
+— Abe Gold, CEO, Next Partitions
 :::
 
 ## Step 5: The accessible route and turning space

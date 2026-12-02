@@ -76,6 +76,8 @@ Set out the job from the approved shop drawings, not from memory or from the old
 
 :::expert
 Before an installer starts, what should already be in place: the wall backing, the floor, the drawings, or something else?
+> Everything except the plumbing fixtures should be done: tile, floor, walls, all finished. Rough-in is enough; you don't have to wait for the toilets to go in. Put solid blocking in the walls, and for ceiling-hung partitions make sure the right support is above the ceiling. Nothing gets made until the customer has signed off on the drawings.
+— Abe Gold, CEO, Next Partitions
 :::
 
 ## The general sequence for overhead-braced and floor-mounted
