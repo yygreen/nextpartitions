@@ -2,7 +2,7 @@
 // one line per caption with its start time, the time it has before the next line, and a speaking-time estimate
 // (about 2.8 words a second, a steady narration pace), flagging lines that won't fit. Run: node voiceover/extract.mjs
 import { readFileSync, writeFileSync } from 'node:fs'
-const VIDEOS = { obd: 'Overhead braced', fmd: 'Floor mounted', chd: 'Ceiling hung', ftcd: 'Floor to ceiling', phd: 'Phenolic (overhead braced)', psd: 'Powder coated steel (overhead braced)', sad: 'Powder coated steel in an alcove' }
+const VIDEOS = { obd: 'Overhead braced', fmd: 'Floor mounted', chd: 'Ceiling hung', ftcd: 'Floor to ceiling', phd: 'Phenolic (overhead braced)', psd: 'Powder coated steel (overhead braced)', sad: 'Powder coated steel in an alcove', hpd: 'Solid plastic (overhead braced)' }
 const WPS = 2.8
 const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`
 let summary = '| Video | Lines | Words | Characters | Lines that run long |\n|---|---|---|---|---|\n'

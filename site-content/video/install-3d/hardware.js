@@ -905,3 +905,59 @@ export function hingePin(len = 1.4, r = 0.15) {
   const g = cached(`pin|${len}|${r}`, () => lathe([[0, -len], [r * 0.7, -len, 1], [r, -len + 0.05], [r, 0, 1], [r * 1.9, 0, 1], [r * 2, 0.025], [r * 1.85, 0.08], [r * 1.3, 0.11], [0, 0.12]], 28))
   return group(mk(g, MAT.chrome))
 }
+
+// ---------- solid plastic partitions (additions for the solid plastic (HDPE) video) ----------
+// satin aluminium (continuous brackets, continuous hinges, the strip on a solid plastic part's bottom edge)
+MAT.alu = new THREE.MeshPhysicalMaterial({ color: '#d3d8dc', metalness: 1, roughness: 0.3, roughnessMap: BR.rough, normalMap: BR.normal, normalScale: new THREE.Vector2(0.2, 0.2), envMapIntensity: 1.3 })
+// continuous (full-height) U-channel: like channel(), but `len` long, with screw holes through both flanges at each
+// local z in `screws` and a bolt hole through both ears at each local z in `bolts` (local z runs down the bracket once
+// placed: orient() turns it to world down)
+export function contChannel(w = 1, d = 1.5, len = 56, { screws = [], bolts = [], t = 0.12, mat = MAT.alu } = {}) {
+  const g = cached(`cchan|${w}|${d}|${len}|${screws.join()}|${bolts.join()}|${t}`, () => {
+    const geos = [], xe = w / 2 + t / 2, xf = w / 2 + t + 0.8
+    for (const s of [-1, 1]) {
+      geos.push(formed([[s * xf, t / 2], [s * xe, t / 2], [s * xe, d]], {
+        t, w: len, round: 0.3, holes: [...screws.map((z) => ({ seg: 0, s: 0.4, z, r: 0.1 })), ...bolts.map((z) => ({ seg: 1, s: d - 0.4 - t / 2, z, r: 0.12 }))],
+      }))
+    }
+    const web = new RoundedBoxGeometry(2 * xe, t, len - 0.02, 1, 0.02); web.translate(0, t / 2, 0); geos.push(web)
+    return merge(geos)
+  })
+  return group(mk(g, mat, true))
+}
+// floor-fixed pilaster shoe: the open stainless sleeve of shoe() with a tab inside each end, flat on the floor, each
+// with a screw hole at x = +-(w / 2 - 0.6). Origin on the floor at the shoe's centre, up +y, w along x, d along z.
+export function floorShoe(w = 6, d = 1.4, h = 4) {
+  const g = cached(`fshoe|${w}|${d}`, () => {
+    const t = 0.06, x = w / 2 - 0.06, z = d / 2 - 0.06
+    return merge([plate(-x, -x + 1.1, -z, z, t, 0.08, [[-(w / 2 - 0.6), 0, 0.1]]), plate(x - 1.1, x, -z, z, t, 0.08, [[w / 2 - 0.6, 0, 0.1]])])
+  })
+  const s = shoe(w, d, h)
+  s.add(mk(g, MAT.stainless, true))
+  return s
+}
+// continuous (piano) hinge leaf: a long plate drawn facing +z like the door hardware, from x = 0 to w, centred on y,
+// with countersunk holes at local heights `holes` (y up)
+export function pianoLeaf(w = 1.4, len = 56, holes = [], t = 0.08) {
+  const g = cached(`pleaf|${w}|${len}|${holes.join()}|${t}`, () => facePlate(0, w, -len / 2, len / 2, t, 0.1, holes.map((y) => [w * 0.55, y]), 0.09))
+  return zout(group(mk(g, MAT.alu, true)))
+}
+// continuous hinge knuckle: short aluminium barrels end to end on one pin (a hairline between them), along y, centred
+export function pianoKnuckle(len = 56, r = 0.2, seg = 2) {
+  const g = cached(`pknuck|${len}|${r}|${seg}`, () => {
+    const n = Math.max(2, Math.round(len / seg)), L = len / n, e = 0.02, gap = 0.025, parts = []
+    for (let i = 0; i < n; i++) {
+      const y0 = -len / 2 + i * L + gap / 2, y1 = y0 + L - gap
+      parts.push(lathe([[0, y0], [r - e, y0], [r, y0 + e], [r, y1 - e], [r - e, y1], [0, y1]], 20))
+    }
+    return merge(parts)
+  })
+  return group(mk(g, MAT.alu))
+}
+// a short length of continuous hinge, both leaves and the knuckle (for the kit card)
+export function pianoSet(len = 10) {
+  const g = new THREE.Group(), holes = [-len / 3, 0, len / 3], a = pianoLeaf(1.3, len, holes), b = pianoLeaf(1.3, len, holes), k = pianoKnuckle(len)
+  // the leaves (after zout) face +y with their length along z; the knuckle is turned to lie along z too
+  a.rotation.y = Math.PI; a.position.x = -0.1; b.position.x = 0.1; k.rotation.x = Math.PI / 2; k.position.y = 0.2
+  g.add(a, b, k); return g
+}
