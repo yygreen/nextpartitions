@@ -1,0 +1,13 @@
+# Voice-over scripts for the detailed installation videos
+
+Generated from each video's captions by `node voiceover/extract.mjs` (rerun after any caption change). One file per video.
+
+| Video | Lines | Words | Characters | Lines that run long |
+|---|---|---|---|---|
+| Overhead braced | 47 | 352 | 1974 | 2 |
+| Floor mounted | 52 | 403 | 2209 | 3 |
+| Ceiling hung | 54 | 451 | 2433 | 7 |
+| Floor to ceiling | 54 | 407 | 2278 | 11 |
+| Phenolic (overhead braced) | 56 | 443 | 2463 | 7 |
+| Powder coated steel (overhead braced) | 66 | 558 | 3082 | 21 |
+| Powder coated steel in an alcove | 66 | 671 | 3696 | 28 |
