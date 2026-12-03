@@ -90,7 +90,7 @@ Floor mounted is the thinnest style: Bradley's floor-anchored Series 500 guides,
 - **Whole run vs. compartment by compartment.** Bobrick and Global set every panel and pilaster, then do all doors. Hadrian does one compartment at a time, door included; Bobrick's composite booklet also goes stile by stile from the wall.
 - **Pre-leveling the anchors.** Bobrick sets all anchor nuts to one level line before any pilaster goes up; Global and AMPCO level each pilaster on its own nuts as they go.
 - **Shoes.** Global drops them as each pilaster is tightened; Bobrick and AMPCO leave them to the end.
-- **Extra support.** Bobrick adds a wall support bracket at the foot of very wide end stiles.
+- **Extra support.** Bobrick adds a wall support bracket on very wide end stiles: at the top of the stile for floor anchored (corrected 2026-12-03, see floor-mounted-alcove-check.md; earlier notes said "at the foot").
 
 ### Advice specific to floor mounted
 

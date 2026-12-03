@@ -11,3 +11,4 @@ Generated from each video's captions by `node voiceover/extract.mjs` (rerun afte
 | Phenolic (overhead braced) | 56 | 443 | 2463 | 7 |
 | Powder coated steel (overhead braced) | 66 | 558 | 3082 | 21 |
 | Powder coated steel in an alcove | 66 | 671 | 3696 | 28 |
+| Floor mounted steel in an alcove | 64 | 577 | 3197 | 0 |
