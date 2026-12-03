@@ -185,7 +185,8 @@ function tilePlane(scene, x0, x1, y0, y1, z, rotY = 0) {
 // ---------- the room ----------
 // angle view: a restroom with the row in an alcove (side walls at x = 0 and x = run, returning `ret`" in front of
 // the pilaster faces, ROOM.ret unless the caller asks for a deeper alcove) and a finished 8' ceiling with downlights.
-function room(scene, spec, M, ret = ROOM.ret) {
+function room(scene, spec, M, ret = ROOM.ret, layout = 'between') {
+  if (layout === 'corner') return cornerRoom(scene, spec, M)
   const { run, depth } = spec
   const ceiling = spec.ceiling ?? 96
   const F = ROOM.front, O = ROOM.out, A = ret
@@ -231,6 +232,41 @@ function room(scene, spec, M, ret = ROOM.ret) {
   for (let x = -60; x <= run + 60; x += 42) downlight(scene, M, x, 22, ceiling)
   for (const x of spec.toilets) downlight(scene, M, x, -depth / 2, ceiling)
   for (let x = -40; x <= run + 40; x += 64) downlight(scene, M, x, 110, ceiling)
+}
+
+// angle view, in-corner layout: the row starts at the room's left side wall (x = 0, running forward to the front of the
+// room) and ends free-standing on the right, where the back wall and the floor carry on past the end of the run
+function cornerRoom(scene, spec, M) {
+  const { run, depth } = spec
+  const ceiling = spec.ceiling ?? 96
+  const F = ROOM.front, O = ROOM.out + 96 // more room past the free end, so it reads as open
+  floorPlane(scene, -6, run + O, -depth, F)
+  const wallBox = (x0, x1, y0, y1, z0, z1, mat = M.wall) => { const b = box(mat, x0, x1, y0, y1, z0, z1); scene.add(b); return b }
+  const top = ceiling + 30
+  wallBox(-6, run + O + 6, -1, top, -depth - 6, -depth) // back wall
+  wallBox(-6, 0, -1, top, -depth, F)                     // left side wall: the corner
+  wallBox(run + O, run + O + 6, -1, top, -depth, F)      // the restroom's far wall, well past the free end
+  wallBox(-6, run + O + 6, -1, top, F, F + 6)            // behind the camera
+  tilePlane(scene, 0, run + O, 0, ceiling, -depth + 0.05)
+  tilePlane(scene, -depth, F, 0, ceiling, 0, Math.PI / 2).position.set(0.05, ceiling / 2, (F - depth) / 2)
+  tilePlane(scene, -depth, F, 0, ceiling, 0, -Math.PI / 2).position.set(run + O - 0.05, ceiling / 2, (F - depth) / 2)
+  const ceil = box(M.ceiling, -6, run + O + 6, ceiling, ceiling + 2, -depth - 6, F + 6)
+  ceil.castShadow = false
+  ceil.userData.part = 'ceiling'
+  scene.add(ceil)
+  const base = new THREE.MeshStandardMaterial({ color: '#97a399', roughness: 0.8 })
+  wallBox(0, run + O, 0, 4, -depth, -depth + 0.4, base)
+  wallBox(0, 0.4, 0, 4, -depth, F, base)
+  const S = occlusion(scene)
+  S.floorAlong(0, run + O, -depth); S.wallAlong(0, run + O, -depth)
+  S.strip(run + O, 8, new THREE.Vector3((run + O) / 2, ceiling - 4, -depth + 0.02), new THREE.Euler(0, 0, Math.PI), 0.3)
+  S.strip(depth + F, 10, new THREE.Vector3(0.45, 5, (F - depth) / 2), new THREE.Euler(0, Math.PI / 2, 0))
+  S.strip(depth + F, 8, new THREE.Vector3(0.45, ceiling - 4, (F - depth) / 2), new THREE.Euler(0, Math.PI / 2, Math.PI), 0.3)
+  S.strip(10, depth + F, new THREE.Vector3(5, 0.02, (F - depth) / 2), new THREE.Euler(-Math.PI / 2, 0, 0), 1, rampH(true))
+  S.strip(run, 26, new THREE.Vector3(run / 2, 0.025, -6), new THREE.Euler(-Math.PI / 2, 0, 0), 0.22, blobTex())
+  for (let x = 6; x <= run + O - 20; x += 42) downlight(scene, M, x, 22, ceiling)
+  for (const x of spec.toilets) downlight(scene, M, x, -depth / 2, ceiling)
+  for (let x = 24; x <= run + O - 20; x += 64) downlight(scene, M, x, 110, ceiling)
 }
 
 // front view: a section like the drawing. The building is cut on a plane ZC" in front of the pilasters: side walls
@@ -473,16 +509,18 @@ function partitions(scene0, spec, M) {
 }
 
 // ---------- lights ----------
-function lights(scene, spec, renderer) {
+function lights(scene, spec, renderer, layout = 'between') {
   const { run, depth } = spec
   const ceiling = spec.ceiling ?? 96
   const pmrem = new THREE.PMREMGenerator(renderer)
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture
   scene.add(new THREE.HemisphereLight('#fffdf6', '#d8cdb8', 0.22))
   const spots = []
-  for (let x = -60; x <= run + 60; x += 42) spots.push([x, 22, 1300])
+  // the spots sit under the downlights (in a corner room, only those inside the room)
+  const corner = layout === 'corner', xEnd = run + ROOM.out + 96 - 20
+  for (let x = corner ? 6 : -60; x <= (corner ? xEnd : run + 60); x += 42) spots.push([x, 22, 1300])
   for (const x of spec.toilets) spots.push([x, -depth / 2, 450])
-  for (let x = -40; x <= run + 40; x += 64) spots.push([x, 110, 1100])
+  for (let x = corner ? 24 : -40; x <= (corner ? xEnd : run + 40); x += 64) spots.push([x, 110, 1100])
   for (const [x, z, I] of spots) {
     const L = new THREE.SpotLight('#fff4e2', I, 0, Math.PI / 3, 1, 1.6)
     L.position.set(x, ceiling - 0.5, z); L.target.position.set(x, 0, z)
@@ -502,17 +540,18 @@ function lights(scene, spec, renderer) {
 
 // ---------- public ----------
 // view 'front' builds the drawing-like section; 'angle' the finished restroom. `ret` (angle view only): how far the
-// alcove's side walls return in front of the pilaster faces (default ROOM.ret).
-export function buildScene({ spec, finish = 'cream', renderer, view = 'front', ret }) {
+// alcove's side walls return in front of the pilaster faces (default ROOM.ret). `layout` (angle view only): 'between'
+// (default: side walls at both ends of the row) or 'corner' (a side wall at x = 0 only; the row ends free-standing).
+export function buildScene({ spec, finish = 'cream', renderer, view = 'front', ret, layout }) {
   seed = 7
   const scene = new THREE.Scene()
   scene.background = new THREE.Color(view === 'front' ? '#ffffff' : '#e9ebe7')
   const M = materials(finish)
   if (view === 'front') sectionRoom(scene, spec, M)
-  else room(scene, spec, M, ret)
+  else room(scene, spec, M, ret, layout)
   partitions(scene, spec, M)
   for (const cx of spec.toilets) toilet(scene, M, cx, spec.depth)
-  lights(scene, spec, renderer)
+  lights(scene, spec, renderer, layout)
   return scene
 }
 
