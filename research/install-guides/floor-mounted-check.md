@@ -44,7 +44,7 @@ Start point: from the wall (wall pilaster first): Bradley, Hadrian, Bobrick comp
 - **Shoe fixing**: snaps onto clips on the anchor (ASI, Bobrick "clipped over the anchor"); screwed to the pilaster (Bradley).
 - **Whole run vs compartment**: whole run then all doors: Bradley, ASI, Bobrick. Compartment by compartment with its door: Hadrian.
 - **Order of anchors vs wall brackets**: Bobrick anchors first; ASI both in one step; Bradley wall and pilaster brackets before drilling the floor.
-- **Wall-end stile support**: only Bobrick (a support bracket at the foot of very wide end stiles). Bradley instead offers short wall-hung pilasters (no floor anchor) as an option. Not in ASI or Hadrian.
+- **Wall-end stile support**: only Bobrick (a support bracket on very wide end stiles, at the top of the stile for floor anchored; corrected 2026-12-03, it is not at the foot). Bradley instead offers short wall-hung pilasters (no floor anchor) as an option. Not in ASI or Hadrian.
 - **Stiffeners**: no floor-mounted source mentions them. The stiffener in our files is Scranton's, on its overhead-braced and ceiling-hung plastic system. Leave stiffeners out of the floor-mounted video.
 
 ## 4. Hardware, generically (for the 3D model)
