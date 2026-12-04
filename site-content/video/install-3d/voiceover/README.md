@@ -1,4 +1,4 @@
-# Voice-over scripts for the detailed installation videos
+# Voice-over scripts for the detailed videos
 
 Generated from each video's captions by `node voiceover/extract.mjs` (rerun after any caption change). One file per video.
 
@@ -17,3 +17,4 @@ Generated from each video's captions by `node voiceover/extract.mjs` (rerun afte
 | Ceiling hung steel in an alcove | 64 | 588 | 3255 | 0 |
 | Floor to ceiling steel in an alcove | 65 | 574 | 3206 | 0 |
 | Phenolic in an alcove (overhead braced) | 64 | 547 | 3032 | 0 |
+| How to measure your restroom | 44 | 457 | 2474 | 0 |
