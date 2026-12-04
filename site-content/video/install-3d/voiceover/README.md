@@ -15,3 +15,4 @@ Generated from each video's captions by `node voiceover/extract.mjs` (rerun afte
 | Floor mounted steel in an alcove | 64 | 577 | 3197 | 0 |
 | Plastic laminate, in-corner (overhead braced) | 62 | 598 | 3254 | 0 |
 | Ceiling hung steel in an alcove | 64 | 588 | 3255 | 0 |
+| Floor to ceiling steel in an alcove | 65 | 574 | 3206 | 0 |
