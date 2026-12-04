@@ -19,3 +19,4 @@ Generated from each video's captions by `node voiceover/extract.mjs` (rerun afte
 | Phenolic in an alcove (overhead braced) | 64 | 547 | 3032 | 0 |
 | How to measure your restroom | 44 | 457 | 2474 | 0 |
 | Powder coated steel, ceiling hung, in-corner | 63 | 582 | 3159 | 0 |
+| Stainless steel, in-corner, floor mounted | 62 | 587 | 3254 | 0 |
