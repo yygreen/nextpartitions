@@ -14,3 +14,4 @@ Generated from each video's captions by `node voiceover/extract.mjs` (rerun afte
 | Solid plastic (overhead braced) | 59 | 500 | 2758 | 0 |
 | Floor mounted steel in an alcove | 64 | 577 | 3197 | 0 |
 | Plastic laminate, in-corner (overhead braced) | 62 | 598 | 3254 | 0 |
+| Stainless steel, in-corner, floor mounted | 62 | 587 | 3254 | 0 |
