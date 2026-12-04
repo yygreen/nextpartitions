@@ -16,3 +16,4 @@ Generated from each video's captions by `node voiceover/extract.mjs` (rerun afte
 | Plastic laminate, in-corner (overhead braced) | 62 | 598 | 3254 | 0 |
 | Ceiling hung steel in an alcove | 64 | 588 | 3255 | 0 |
 | Floor to ceiling steel in an alcove | 65 | 574 | 3206 | 0 |
+| Phenolic in an alcove (overhead braced) | 64 | 547 | 3032 | 0 |
