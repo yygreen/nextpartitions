@@ -961,3 +961,116 @@ export function pianoSet(len = 10) {
   a.rotation.y = Math.PI; a.position.x = -0.1; b.position.x = 0.1; k.rotation.x = Math.PI / 2; k.position.y = 0.2
   g.add(a, b, k); return g
 }
+
+// ---------- measuring (additions for the how-to-measure video) ----------
+// A generic 25-foot tape measure: yellow blade with inch numbers and 1/8" ticks (a red tint on every foot), a hook tab
+// at the blade's end, and an orange case with a dark grip. tapeMeasure() returns a group with setLength(L): the hook
+// sits at the local origin and the blade runs along +x, face up (+y), 1" wide across z; the case's front face sits at
+// x = L - CASE (the blade enters it there) and its back at x = L, so L is the whole reading, case included.
+// place(p0, p1, n) puts the hook at p0, the case's back at p1, with the blade face towards n.
+const BLADE = { w: 1, px: 48, seg: 48 } // blade width, texture pixels per inch, inches per blade segment
+const CASE = 3.1
+const BT = new Map() // blade textures, shared by every tape (each mesh clones its own so it can crop)
+function bladeTex(i0) {
+  // one segment's markings, inches i0 .. i0 + BLADE.seg
+  const { px, seg } = BLADE
+  return canvasTex(seg * px, px, (g, w, h) => {
+    g.fillStyle = '#f1c232'; g.fillRect(0, 0, w, h)
+    for (let k = 0; k < seg; k++) {
+      const inch = i0 + k, x0 = k * px
+      if (inch > 0 && inch % 12 === 0) { g.fillStyle = 'rgba(200,40,30,0.22)'; g.fillRect(x0 - px * 0.5, 0, px, h) }
+      for (let e = 0; e < 8; e++) {
+        const x = x0 + (e / 8) * px, len = e === 0 ? 0.42 : e === 4 ? 0.3 : e % 2 === 0 ? 0.22 : 0.14
+        g.fillStyle = '#1b1712'; g.fillRect(x - (e === 0 ? 1.5 : 1), 0, e === 0 ? 3 : 2, h * len)
+      }
+      if (inch > 0) {
+        g.fillStyle = inch % 12 === 0 ? '#c8281e' : '#1b1712'
+        g.font = `700 ${Math.round(px * 0.42)}px Inter, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'
+        g.fillText(String(inch), x0, h * 0.93)
+      }
+    }
+  }, true)
+}
+export function tapeMeasure(maxLen = 312) {
+  const g = new THREE.Group(), blade = new THREE.Group(); g.add(blade)
+  const segs = []
+  for (let i0 = 0; i0 < maxLen; i0 += BLADE.seg) {
+    if (!BT.has(i0)) BT.set(i0, bladeTex(i0))
+    const tex = BT.get(i0).clone(); tex.needsUpdate = true; tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, BLADE.w), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.38, metalness: 0.1, side: THREE.DoubleSide }))
+    m.rotation.x = -Math.PI / 2; m.receiveShadow = true; m.castShadow = true
+    m.userData.i0 = i0; blade.add(m); segs.push(m)
+  }
+  blade.position.y = 0.04
+  // hook: a small formed tab standing up at the blade's end, two rivets
+  const hookMat = MAT.steel
+  const tab = boxm(0.05, 0.38, BLADE.w + 0.08, hookMat); tab.position.set(-0.025, 0.19, 0)
+  const lip = boxm(0.5, 0.04, BLADE.w * 0.86, hookMat); lip.position.set(0.25, 0.07, 0)
+  g.add(tab, lip)
+  for (const z of [-0.22, 0.22]) g.add(at(cyl(0.05, 0.03, hookMat, 10), 0.32, 0.1, z))
+  // the case: a rounded block, front face at x = L - CASE, sitting on y = 0
+  const body = new THREE.Group()
+  const shell = mk(new RoundedBoxGeometry(CASE, 3.1, 1.75, 4, 0.55), MAT.tool, true); shell.position.set(CASE / 2, 1.55, 0)
+  const grip = mk(new RoundedBoxGeometry(CASE * 0.78, 2.4, 1.82, 3, 0.4), MAT.rubber); grip.position.set(CASE / 2 + 0.15, 1.75, 0)
+  const lock = mk(new RoundedBoxGeometry(0.5, 0.3, 0.6, 2, 0.1), MAT.toolDark); lock.position.set(0.55, 3.15, 0)
+  const mouth = boxm(0.1, 0.22, BLADE.w + 0.1, MAT.toolDark); mouth.position.set(0, 0.16, 0)
+  const clip = boxm(0.12, 2.2, 0.9, MAT.steel); clip.position.set(CASE / 2, 1.6, -0.95)
+  body.add(shell, grip, lock, mouth, clip); g.add(body)
+  g.userData.setLength = (L) => {
+    const vis = Math.max(0.01, L - CASE)
+    for (const m of segs) {
+      const a = m.userData.i0, len = Math.min(BLADE.seg, vis - a)
+      m.visible = len > 0.005
+      if (!m.visible) continue
+      m.scale.x = len; m.position.x = a + len / 2
+      m.material.map.repeat.x = len / BLADE.seg
+    }
+    body.position.x = vis
+  }
+  g.userData.setLength(CASE + 0.01)
+  // hook at p0, case back at p1, blade face towards n
+  g.userData.place = (p0, p1, n) => {
+    const x = p1.clone().sub(p0), L = x.length(); x.normalize()
+    const y = n.clone().sub(x.clone().multiplyScalar(n.dot(x))).normalize(), z = new THREE.Vector3().crossVectors(x, y)
+    g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z)); g.position.copy(p0)
+    return L
+  }
+  return g
+}
+export const TAPE_CASE = CASE
+// a phone, screen towards +z, standing upright (for the kit card)
+export function phone() {
+  const body = mk(new RoundedBoxGeometry(2.9, 6, 0.32, 4, 0.3), MAT.toolDark, true)
+  const glass = mk(new RoundedBoxGeometry(2.7, 5.8, 0.02, 2, 0.008), new THREE.MeshPhysicalMaterial({ color: '#1f2c38', roughness: 0.08, clearcoat: 1, emissive: '#16222c' }))
+  glass.position.z = 0.17
+  const lens = at(cyl(0.22, 0.08, MAT.toolDark, 24), -0.8, 2.3, -0.2); lens.rotation.x = Math.PI / 2
+  const ring = at(cyl(0.28, 0.06, MAT.chrome, 24), -0.8, 2.3, -0.17); ring.rotation.x = Math.PI / 2
+  return group(body, glass, lens, ring)
+}
+// a notepad with a pencil sketch of a restroom plan on its top sheet (for the kit card), lying flat, top towards +y
+export function notepad() {
+  const tex = canvasTex(512, 640, (g, w, h) => {
+    g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h)
+    g.strokeStyle = 'rgba(70,110,170,0.25)'; g.lineWidth = 2
+    for (let y = 70; y < h; y += 34) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke() }
+    g.strokeStyle = '#4a4744'; g.lineWidth = 5; g.lineJoin = 'round'
+    g.strokeRect(70, 150, 372, 220)
+    for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(70 + i * 93, 150); g.lineTo(70 + i * 93, 300); g.stroke() }
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(116 + i * 93, 200, 16, 22, 0, 0, 7); g.stroke() }
+    g.beginPath(); g.moveTo(70, 440); g.lineTo(442, 440); g.stroke()
+    g.fillStyle = '#4a4744'; g.font = 'italic 600 34px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('168 1/2', 256, 485)
+  }, true)
+  const pad = mk(new RoundedBoxGeometry(6, 0.4, 7.5, 2, 0.08), new THREE.MeshStandardMaterial({ color: '#d9d3c8', roughness: 0.9 }), true)
+  const top = new THREE.Mesh(new THREE.PlaneGeometry(5.9, 7.4), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.9 }))
+  top.rotation.x = -Math.PI / 2; top.position.y = 0.205
+  return group(pad, top)
+}
+// a pencil along +x, point at the origin
+export function pencil(len = 6.5) {
+  const wood = new THREE.MeshStandardMaterial({ color: '#e2b46a', roughness: 0.7 }), paint = new THREE.MeshStandardMaterial({ color: '#f0c430', roughness: 0.45 })
+  const tip = cyl(0.08, 0.25, MAT.toolDark, 12, 0.03), cone = cyl(0.16, 0.7, wood, 6, 0.08), shaft = cyl(0.16, len - 1.6, paint, 6)
+  const fer = cyl(0.165, 0.35, MAT.alu, 16), rub = cyl(0.15, 0.3, new THREE.MeshStandardMaterial({ color: '#e58c8c', roughness: 0.8 }), 16)
+  tip.position.y = 0.125; cone.position.y = 0.6; shaft.position.y = 0.95 + (len - 1.6) / 2; fer.position.y = len - 0.475; rub.position.y = len - 0.15
+  const g = group(tip, cone, shaft, fer, rub); g.rotation.z = -Math.PI / 2
+  return group(g)
+}
