@@ -2,7 +2,7 @@
 // one line per caption with its start time, the time it has before the next line, and a speaking-time estimate
 // (about 2.8 words a second, a steady narration pace), flagging lines that won't fit. Run: node voiceover/extract.mjs
 import { readFileSync, writeFileSync } from 'node:fs'
-const VIDEOS = { obd: 'Overhead braced', fmd: 'Floor mounted', chd: 'Ceiling hung', ftcd: 'Floor to ceiling', phd: 'Phenolic (overhead braced)', psd: 'Powder coated steel (overhead braced)', sad: 'Powder coated steel in an alcove', hpd: 'Solid plastic (overhead braced)', fma: 'Floor mounted steel in an alcove', lcd: 'Plastic laminate, in-corner (overhead braced)', cha: 'Ceiling hung steel in an alcove', fca: 'Floor to ceiling steel in an alcove', pha: 'Phenolic in an alcove (overhead braced)', measure: 'How to measure your restroom' }
+const VIDEOS = { obd: 'Overhead braced', fmd: 'Floor mounted', chd: 'Ceiling hung', ftcd: 'Floor to ceiling', phd: 'Phenolic (overhead braced)', psd: 'Powder coated steel (overhead braced)', sad: 'Powder coated steel in an alcove', hpd: 'Solid plastic (overhead braced)', fma: 'Floor mounted steel in an alcove', lcd: 'Plastic laminate, in-corner (overhead braced)', cha: 'Ceiling hung steel in an alcove', fca: 'Floor to ceiling steel in an alcove', pha: 'Phenolic in an alcove (overhead braced)', measure: 'How to measure your restroom', chc: 'Powder coated steel, ceiling hung, in-corner' }
 // scenes not named install-<key>.js
 const FILES = { measure: 'measure.js' }
 const WPS = 2.8

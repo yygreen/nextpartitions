@@ -18,3 +18,4 @@ Generated from each video's captions by `node voiceover/extract.mjs` (rerun afte
 | Floor to ceiling steel in an alcove | 65 | 574 | 3206 | 0 |
 | Phenolic in an alcove (overhead braced) | 64 | 547 | 3032 | 0 |
 | How to measure your restroom | 44 | 457 | 2474 | 0 |
+| Powder coated steel, ceiling hung, in-corner | 63 | 582 | 3159 | 0 |
