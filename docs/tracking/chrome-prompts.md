@@ -4,7 +4,7 @@ Paste one prompt at a time into Claude in Chrome while signed in to the account 
 
 ## 1. Shopify: add the GA4 checkout pixel
 
-Needs: Shopify admin for the Next Partitions store (shop.nextpartitions.com), with permission to manage Customer events.
+Needs: Shopify admin for the Next Partitions store (shop.nextpartitions.com), with permission to manage Customer events. **We don't have Shopify admin access (2026-12-07):** Marc or Abe runs this prompt, or pastes the code from shopify-checkout-pixel.js by hand. Until then, online purchases aren't recorded in GA4 (view_item, add_to_cart and begin_checkout still are).
 
 ```
 Open the Shopify admin for the Next Partitions store. Go to Settings > Customer events.
@@ -101,7 +101,7 @@ Back in GA4, report which of these events appeared in the last 30 minutes: view_
 
 ## 4. Google Ads: auto-tagging and the GA4 link
 
-Needs: the Google Ads account for Next Partitions (if there is one).
+Needs: the Google Ads account for Next Partitions. **Not needed yet: no ads are running (2026-12-07).** Run this before the first campaign starts, so every ad click carries its gclid from day one.
 
 ```
 Open Google Ads for the Next Partitions account.

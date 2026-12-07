@@ -33,4 +33,6 @@ Shopify admin > Settings > Customer events > Add custom pixel. Sends add_shippin
 
 Every visit's UTM tags, ad click ids (gclid, gbraid, wbraid, msclkid, fbclid), referring site and landing page are kept for the first visit and the latest campaign or referral visit (90 days, browser storage only). They are sent with each quote, contact and parts request (stored in form_submissions.payload.attribution, shown as a Source column in admin submissions and a Source line in Abe's notification emails) and with the Shopify cart as hidden attributes (_first_*, _last_*, _ga_cid). Tested in a browser: a Google Ads arrival stays the first touch through internal pages, a later Bing visit becomes the last touch, the contact form and cart carry both. Tagging rules for our own links: utm-tagging.md.
 
+Status 2026-12-07: we have no Shopify admin access, so the checkout pixel goes to Marc or Abe; no Google Ads campaigns are running, so auto-tagging and conversion import wait for the first campaign.
+
 Not done yet: Google Ads offline conversion upload (needs the Ads account and closed-deal data from Abe), Tag Manager. A cookie notice isn't needed: the site serves US buyers, and storing click ids needs a notice only for EU visitors (agreed 2026-12-07). Revisit if the site ever targets the EU.
