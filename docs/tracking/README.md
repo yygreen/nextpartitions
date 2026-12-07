@@ -29,4 +29,8 @@ Shopify admin > Settings > Customer events > Add custom pixel. Sends add_shippin
 3. Admin > Data streams > List unwanted referrals: add shop.nextpartitions.com, checkout.shopify.com, shop.app, paypal.com, so returns from payment don't start a new session.
 4. Check DebugView with a test order (Shopify test mode or a 100% discount code).
 
-Not done yet: Google Ads conversion import and Tag Manager (only needed if ads or more tags come later).
+## Attribution (added December 7, 2026, same PR)
+
+Every visit's UTM tags, ad click ids (gclid, gbraid, wbraid, msclkid, fbclid), referring site and landing page are kept for the first visit and the latest campaign or referral visit (90 days, browser storage only). They are sent with each quote, contact and parts request (stored in form_submissions.payload.attribution, shown as a Source column in admin submissions and a Source line in Abe's notification emails) and with the Shopify cart as hidden attributes (_first_*, _last_*, _ga_cid). Tested in a browser: a Google Ads arrival stays the first touch through internal pages, a later Bing visit becomes the last touch, the contact form and cart carry both. Tagging rules for our own links: utm-tagging.md.
+
+Not done yet: Google Ads offline conversion upload (needs the Ads account and closed-deal data from Abe), Tag Manager, and a cookie notice if the lawyer says one is needed for storing click ids.
