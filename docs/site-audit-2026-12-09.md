@@ -139,6 +139,6 @@ On material pages the swatches are 100 px tiles with 9 px names; nothing happens
 2. **Recolour the drawing.** The isometric drawings use one flat orange for panels and doors. Tinting that area with the chosen colour (or its texture) is a small change and gives the buyer the stall in their colour.
 3. **Show the name in text,** under the swatches, as soon as one is picked ("Colour: Hunter Green"), and group the swatches (solids, speckles, textures, wood looks).
 4. **One real photo per colour family** where the manufacturer provides one. A rendering sells the layout; a photo sells the surface.
-5. **"Colours on screens differ from the real panel. Ask for a free sample chip."** A sample request is the standard answer for this product and it is also a lead. Needs Abe's yes: does he send samples, and for which materials?
+5. **A line that colours on screens differ from the real panel.** No sample chips for now (decided 2026-12-09), so no sample offer on the page; revisit if Abe starts sending samples.
 6. **Make the swatches on material pages clickable:** click opens the large preview and "See stall kits in this colour" carries the colour into the product page.
 7. Say which colours are in the Quick Ship programme and which add lead time, once Abe gives the list.
