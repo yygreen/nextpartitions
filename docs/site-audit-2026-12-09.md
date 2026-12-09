@@ -113,3 +113,32 @@ To improve:
 4. E1, E4, E5, E6: colour hint, measurements, honest button label, lead time.
 5. D1 to D6: shop sorting, names, phone filters.
 6. C and F: titles, sitemap dates, duplicate breadcrumbs, image weight.
+
+## H. Material and mounting pages: gallery, card size, colours (added after a second look)
+
+**Stray photo gallery on all five material pages.** Between the stall-kit grid and the colours there is a photo gallery (previous / next arrows) that is 712 px wide and sits against the left edge of a 1,290 px column. It has no heading and no caption, and the right half of the row is empty. It reads as a leftover from the layout before the kit grid was added. Either give it a heading ("Solid plastic in real restrooms") and the full width with 2 or 3 photos side by side, or move it into the hero and remove it here.
+
+**Text and cards too small.**
+
+| Element | Size now | Suggested |
+|---|---|---|
+| Colour names under the swatches (material pages) | 9 px, 8 px on powder coated | 13 px, two lines allowed |
+| Feature cards ("100% Waterproof", "25-Year Warranty" …) | 11 px body text | 14 to 15 px |
+| Kit card description | 13 px, light grey, cut after two lines | 14 to 15 px, darker, or replace with two facts |
+| Kit card title | 15 px, four cards in a row | three in a row, or 16 to 17 px |
+| Shop page: 22,700 of 30,600 characters are 13 px | | 15 px base |
+| Table cells on phones | 12 px | 14 px |
+
+The body text on the same pages is 18 px, so the cards and swatches look like a different site next to it. Four kit cards in a row at 1,366 px leaves each card about 310 px, which is why the names break after "Right" and the differences get cut.
+
+**Colours for a physical product.**
+
+On material pages the swatches are 100 px tiles with 9 px names; nothing happens on click. On product pages they are 52 px buttons with the name only as a tooltip, which never shows on a phone, and the product picture stays orange whichever colour is picked.
+
+1. **Large preview of the chosen colour.** On click, show the swatch at 400 px or more next to the picture, with name, manufacturer code and finish (smooth, orange peel, hammered). The textures on HDPE (speckle, hammered, bark) can't be judged at 52 px.
+2. **Recolour the drawing.** The isometric drawings use one flat orange for panels and doors. Tinting that area with the chosen colour (or its texture) is a small change and gives the buyer the stall in their colour.
+3. **Show the name in text,** under the swatches, as soon as one is picked ("Colour: Hunter Green"), and group the swatches (solids, speckles, textures, wood looks).
+4. **One real photo per colour family** where the manufacturer provides one. A rendering sells the layout; a photo sells the surface.
+5. **"Colours on screens differ from the real panel. Ask for a free sample chip."** A sample request is the standard answer for this product and it is also a lead. Needs Abe's yes: does he send samples, and for which materials?
+6. **Make the swatches on material pages clickable:** click opens the large preview and "See stall kits in this colour" carries the colour into the product page.
+7. Say which colours are in the Quick Ship programme and which add lead time, once Abe gives the list.
