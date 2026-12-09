@@ -189,3 +189,20 @@ Abe should set one answer for each (quote time, freight, lead time, warranty by 
 1. The gallery photo on the material pages is a 540 px file stretched to 712 px, so it is blurry as well as misplaced (section H).
 2. On phones, long tables on guide and material pages leave empty bands of 260 to 320 px while scrolling sideways.
 3. Headings skip levels on `/contact` and `/about` (H1 straight to H3).
+
+## J. Main navigation (desktop): why it feels jumpy
+
+Measured on the four menus (Partitions, Mounting Styles, Hardware & Parts, Resources):
+
+1. **Opens the instant the mouse touches a menu word** (about 10 ms, no delay, no fade). The panel is the full width of the screen and 360 to 500 px tall. Moving the mouse from the top of the browser down to the page crosses the menu words, so a panel covering half the screen flashes open and stays for about 0.2 s. Tested: a quick pass through the header leaves the menu open over the page.
+2. **Each menu has a different height:** 497, 431, 497 and 364 px. Sliding along the four words makes the panel's bottom edge jump up and down by as much as 133 px, with the content swapped at once. This is the "jumping".
+3. **Clicking does the opposite of what you expect.** Hovering opens the menu; the click that follows closes it. A second click opens it again. Anyone who points and clicks, as most people do, sees the menu flash and vanish.
+4. **The menu words aren't links.** Clicking "Partitions" never goes to `/partitions`; the overview is only reachable through "All Partitions" inside the panel.
+5. **Escape doesn't close the menu** when it was opened with the keyboard.
+6. The box on the right of the Partitions panel is mostly empty and says "Compare all 6 materials" (there are five).
+
+Fix, in this order:
+- Open on hover only after the mouse rests on the word for about 150 ms; keep the short close delay. A quick pass no longer triggers it.
+- Make the click consistent: click opens and keeps open (and hover never closes on click), or the word is a link to its overview page.
+- Give all four panels the same height, or use small dropdowns under each word instead of a full-width panel. Fade in over about 120 ms.
+- Close on Escape and on click outside.
