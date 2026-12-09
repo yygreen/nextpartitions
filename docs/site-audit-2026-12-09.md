@@ -15,7 +15,7 @@ Not checked: Search Console data, the Shopify storefront (it sits behind a passw
 | 5 | **The price on the card isn't the price on the page.** The shop card shows $877.55 (powder coated); the product page opens on Solid Plastic at $1,981.50. A visitor who clicks sees the price more than double. | shop cards → product pages | Open on the material the card price belongs to, or write "From $877.55" on the card. |
 | 6 | **"Request final price" is cut off on phones** ("Request final price" loses its last letter at the screen edge). | cart, phone | Let the two buttons stack or shorten the label. |
 | 7 | **`/shop` and `/cart` return 404**, and the 404 page has a generic title and no "noindex". "Back to Products" suggests a `/shop` page exists. | `/shop`, `/cart` | Redirect `/shop` to `/shop/toilet-partitions`; add noindex to the 404 page. |
-| 8 | **Internal links still point to `/configurator?…`**, which redirects (307, temporary) to `/get-a-quote?…`. `/configurator` is also in the sitemap and has no H1. | material and mounting pages, sitemap | Link straight to `/get-a-quote`, make the redirect permanent (301), drop `/configurator` from the sitemap. |
+| 8 | **Links with choices lose them.** Opened directly, `/configurator?material=phenolic` and `/get-a-quote?material=phenolic` are redirected (307) to the same address without the choice. Clicking inside the site works (the homepage widget carries "3 stalls, phenolic" over), but a link in an email, an ad or a bookmark opens the configurator empty. `/configurator` also has no H1. (Corrected 9 Dec: `/configurator` is the real configurator now and `/get-a-quote` is a page with four ways to get a price.) | `/configurator`, `/get-a-quote` | Keep the parameters on first load. |
 | 9 | **The link preview image is the same Lovable screenshot on 55 of 56 pages** (and on product pages). Shared links on LinkedIn, WhatsApp or Slack all look alike. | `og:image` | Use the page's own main image; product pages use the product drawing. |
 
 ## B. Tracking: one thing changed under our pull request
@@ -142,3 +142,50 @@ On material pages the swatches are 100 px tiles with 9 px names; nothing happens
 5. **A line that colours on screens differ from the real panel.** No sample chips for now (decided 2026-12-09), so no sample offer on the page; revisit if Abe starts sending samples.
 6. **Make the swatches on material pages clickable:** click opens the large preview and "See stall kits in this colour" carries the colour into the product page.
 7. Say which colours are in the Quick Ship programme and which add lead time, once Abe gives the list.
+
+## I. Second pass: homepage, quote paths, service area, forms (9 December)
+
+**Promises that contradict each other.** A buyer who reads two pages gets two answers.
+
+| Topic | What the site says | Where |
+|---|---|---|
+| How fast a quote comes | "Instant pricing" and "Instant quote" | homepage |
+| | "within 2 business hours" for standard setups | sidebar box on material, mounting, guide pages |
+| | "24–48 hours" | 36 pages |
+| | "1–2 day quote turnaround", "within one business day" | `/service-area`, `/send-plans`, cart |
+| | "within 24 hours" | `/contact` |
+| Freight | "Standard curbside freight included" | `/service-area` |
+| | "Freight is priced for your delivery address", added after the order request | cart, product pages |
+| | "No hidden fees or markups", "Real pricing" | homepage |
+| Number of materials | "6 Material Options" | homepage counter |
+| | five materials everywhere else, and five on the same homepage | |
+| HDPE warranty | "25-Year Warranty" in the feature card and "5-year warranty" in the text | `/partitions/solid-plastic-hdpe` |
+| Lead time | "2–4 weeks" on five industry pages, "3–5 weeks" on public restrooms, nothing on product pages | |
+
+Abe should set one answer for each (quote time, freight, lead time, warranty by brand) and the site should say it once, the same way. "Freight included" next to a freight charge is the one to fix first.
+
+**Homepage**
+1. "Trusted by Commercial Projects Nationwide" shows three counters (5+ brands, 50 states, 6 materials) and no proof: no customer names, project photos, reviews or numbers of orders.
+2. The "Configure Your Partitions" box: the "How many stalls?" card is half empty next to the material card. Add the layout question there or make the two cards equal.
+3. No button leads to the shop. "Browse Materials" goes to the material overview; the 96 priced kits are two clicks away. The quote page lists "Shop ready-made kits" as option 1, so the homepage should too.
+4. The brand logos (ASI, Scranton) are 2,064 px wide files shown at 171 px. Same on other pages: a 2,400 px photo shown at 357 px in the sidebar box of nearly every page. This is most of the image weight from section F.
+5. Five material cards sit in rows of three and two; the phone menu has no phone number or shop link inside it.
+
+**Quote page and configurator**
+1. `/get-a-quote` now offers four ways (shop kits, configurator, send plans, call). Clear and short. Good.
+2. Configurator on phones: the seven steps are numbers only, with no names, so nobody knows what steps 3, 4 and 7 are. The orange preview button floats over the text ("Recommended for h…" is covered).
+3. The step is called "Select Bracing"; every other page calls it "mounting style". Use one word.
+
+**Service area page**
+1. The 51 state tiles look like buttons and aren't links. Until the city pages go live they should look like a plain list; afterwards they link to the state pages.
+2. Seven states are dark on the map (CA, UT, TX, IL, PA, GA, DC) and the legend only explains orange. If they are warehouse states, say so; the text says "6 regional warehouses" and seven are marked.
+3. "Every zip code is serviceable", including Alaska and Hawaii: confirm with Abe.
+
+**Forms**
+1. The contact form has no labels, only grey placeholder text that disappears when typing. Screen readers get nothing, and people lose track of which field they are in. The order request form in the cart does this correctly.
+2. External links in guides and FAQ (access-board.gov, ada.gov, bobrick.com …) open in the same tab and take the reader off the site.
+
+**Other**
+1. The gallery photo on the material pages is a 540 px file stretched to 712 px, so it is blurry as well as misplaced (section H).
+2. On phones, long tables on guide and material pages leave empty bands of 260 to 320 px while scrolling sideways.
+3. Headings skip levels on `/contact` and `/about` (H1 straight to H3).
