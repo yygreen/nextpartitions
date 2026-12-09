@@ -206,3 +206,47 @@ Fix, in this order:
 - Make the click consistent: click opens and keeps open (and hover never closes on click), or the word is a link to its overview page.
 - Give all four panels the same height, or use small dropdowns under each word instead of a full-width panel. Fade in over about 120 ms.
 - Close on Escape and on click outside.
+
+## K. Search Console (read in the browser, 9 December; data to 7 December)
+
+**The main finding: Google knows 27 pages of the site and none of the pages that sell.**
+
+- 24 pages indexed, 3 not. Indexed are guides, brand, hardware, industry and mounting pages. "Unknown to Google": all five material pages (`/partitions/…`), `/get-a-quote`, `/configurator`, the shop and every product.
+- **The sitemap was last read on 13 July 2026**, with 46 pages. It now lists 56. Inspected pages show "Temporary processing error" under sitemap discovery. Only 4% of Google's crawling is looking for new pages.
+- Checked from our side: the sitemap answers correctly to Googlebot (valid XML, 56 addresses), and the homepage's raw HTML links to all five material pages. Nothing on the site blocks them. Google has simply not come back for new addresses: the site has **zero external links**, so it has no reason to crawl deeper.
+- So the robots.txt block on the shop (A1) is real but not what holds things back today: even pages that are open aren't found.
+
+**Numbers**
+
+| | Last 28 days | Previous 28 days | Last 3 months |
+|---|---|---|---|
+| Clicks | 18 | 26 | 57 |
+| Impressions | 5,080 | 2,600 | 8,330 |
+| Click rate | 0.4% | 1% | 0.7% |
+| Average position | 29.3 | 32.4 | 30.4 |
+
+- Impressions doubled; clicks didn't, because nearly everything ranks on page 3 to 5.
+- Three guides carry 77% of impressions: stall dimensions (1,638, position 21), ADA compliance (1,468, position 39), standard sizes (810, position 25). `/hardware` has 608 at position 38.
+- The homepage gets a third of all clicks (6 of 18) from 56 impressions: people searching the name.
+- Closest to page 1: "how many stalls does a commercial restroom need" (position 6, 21 impressions, 0 clicks), `/industries/community-centers` (position 15), "church restroom partitions" (21), "metpar partitions" (22), `/brands/metpar` (21).
+- 68% of impressions are on desktop. 80% from the United States.
+
+**Problems**
+
+1. `/industries/restaurants` is marked "Soft 404" (15 November) and lost most of its impressions (79 → 22). The page answers normally today with 900 words, so it was probably caught while broken. Needs a fresh inspection and "Request indexing".
+2. Core Web Vitals: no data (too few visitors).
+3. Structured data: only Breadcrumbs is recognised (19 valid). No FAQ or Product reports, because those pages aren't indexed or carry no markup.
+4. Google Analytics isn't linked to Search Console.
+5. Our login is not a verified owner, so users and ownership can't be seen.
+6. 59% of Google's requests are for script files, 22% for pages.
+7. No manual action, no security issue.
+
+**What to do**
+
+1. Resubmit `sitemap.xml` in Search Console (needs full or owner rights).
+2. Request indexing by hand for the pages that sell, about 10 a day: `/partitions`, the five material pages, `/get-a-quote`, `/mounting-styles/overhead-braced`, `/guides`, `/contact`; then the rest of the sitemap.
+3. Inspect `/industries/restaurants` again and request indexing.
+4. Have Abe or Marc add our login as an owner, and link the GA4 property.
+5. External links: the manufacturer dealer listings Abe asked for, and the trade directories (ours, not started). This is what makes Google come back on its own.
+6. Open the shop to Google (A1 to A3) only after the product titles and 404 are fixed, then add the products to the sitemap.
+7. Content: the three guides already have the demand. Moving stall dimensions from position 21 and standard sizes from 25 to page 1 is worth more than any new page.
