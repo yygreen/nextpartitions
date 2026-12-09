@@ -137,3 +137,60 @@ Needs: an admin login for nextpartitions.com/admin.
 ```
 Open https://nextpartitions.com/admin and go to Submissions. Find the newest quote or contact submission. Report the value in the "Source" column (if the column isn't shown, add it with the column picker), and open the row to check that the details include an "attribution" section. Don't edit or delete any submission.
 ```
+
+## 8. Search Console inspection (read only)
+
+```
+Open Google Search Console (https://search.google.com/search-console) and select the property for nextpartitions.com. If there is both a Domain property and a URL-prefix property, use the Domain property and tell me which ones exist.
+
+This is a read-only inspection. Do not change any setting, do not submit or remove sitemaps, do not request indexing, do not validate fixes, do not add or remove users. If a step would change something, skip it and tell me.
+
+Collect the following and report it back as plain text with the exact numbers and dates you see. Where a list is long, give the first 25 rows.
+
+1. Overview: the date the property started collecting data, and any message or warning shown at the top.
+
+2. Performance > Search results, last 28 days, and again for the last 3 months:
+   - total clicks, impressions, average CTR, average position
+   - top 25 queries by impressions, with clicks, impressions, CTR and position
+   - top 25 pages by impressions, with the same four numbers
+   - the split by device (desktop, mobile, tablet)
+   - the split by country, top 5
+   - compare the last 28 days with the previous 28 days: clicks and impressions, up or down, and the 10 pages that lost the most impressions
+
+3. In Performance, filter Page by "/products/" and then by "/shop/": are there any impressions or clicks at all? List the pages if yes.
+
+4. Indexing > Pages:
+   - number of indexed pages and number not indexed
+   - every reason listed under "Why pages aren't indexed" with its page count
+   - open each of these reasons if present and list up to 25 example URLs: "Blocked by robots.txt", "Soft 404", "Not found (404)", "Crawled - currently not indexed", "Discovered - currently not indexed", "Duplicate without user-selected canonical", "Alternate page with proper canonical tag", "Page with redirect", "Excluded by 'noindex' tag"
+   - under "Indexed, though blocked by robots.txt" (it may appear lower on the page as a warning), list the URLs
+
+5. Indexing > Sitemaps: every submitted sitemap with status, last read date and discovered pages. Open the sitemap and note how many of its pages are indexed.
+
+6. URL Inspection (inspect only, do not press "Request indexing") for each of these, and report: is it on Google, the Google-selected canonical, the user-declared canonical, last crawl date, crawled as (mobile or desktop), and whether crawling was allowed:
+   - https://nextpartitions.com/
+   - https://nextpartitions.com/partitions/solid-plastic-hdpe
+   - https://nextpartitions.com/shop/toilet-partitions
+   - https://nextpartitions.com/products/bathroom-partitions-2-stalls-between-walls-left-hand-standard
+   - https://nextpartitions.com/configurator
+   - https://nextpartitions.com/get-a-quote
+   - https://nextpartitions.com/blog/news
+   - https://nextpartitions.com/service-area
+   For the product page, also open "View crawled page" and tell me the text of the <title> tag Google saw.
+
+7. Experience > Core Web Vitals: number of good, needs-improvement and poor URLs for mobile and for desktop, and the issue names with example URLs. If it says "Not enough data", say so.
+
+8. Enhancements (left menu, under "Shopping" and "Enhancements"): for each report that exists (Breadcrumbs, FAQ, Product snippets, Merchant listings, Review snippets, Videos, and any other), give valid items, invalid items, and each error or warning name with its count and up to 5 example URLs.
+
+9. Security & Manual actions: open both "Manual actions" and "Security issues" and report what each says.
+
+10. Links: total external links, top 10 linked pages, top 10 linking sites, top 10 linking texts.
+
+11. Settings: 
+    - Crawl stats: total crawl requests in the period, average response time, the "By response" split (200, 301, 302, 404, 5xx with percentages), and any host status problem
+    - robots.txt report: the fetched files, status and date
+    - Users and permissions: how many users and with which roles (no email addresses, only the count per role)
+    - Associations: which Google Analytics or other properties are linked
+
+End with a short list of anything that looked wrong or surprising to you, and a list of anything you could not open.
+```
