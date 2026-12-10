@@ -1,0 +1,253 @@
+From fcd3fcd3a1e07502f4abab5df96d7cd2a5612a61 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 09:26:50 +0000
+Subject: [PATCH] GA4 events: product views, add to cart, checkout start,
+ quote, contact and parts leads, configurator steps, phone/email/PDF clicks;
+ GA client id on the Shopify cart for checkout attribution
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_012CfoYT9oBt4kAqpLCcnrit
+---
+ src/components/CartDrawer.tsx                |  7 +++
+ src/components/PartsRequestForm.tsx          |  2 +
+ src/components/configurator/Configurator.tsx |  8 +++
+ src/lib/analytics.ts                         | 54 ++++++++++++++++++++
+ src/routes/__root.tsx                        |  4 ++
+ src/routes/contact.tsx                       |  2 +
+ src/routes/products.$handle.tsx              | 12 +++++
+ src/stores/cartStore.ts                      |  7 ++-
+ 8 files changed, 95 insertions(+), 1 deletion(-)
+ create mode 100644 src/lib/analytics.ts
+
+diff --git a/src/components/CartDrawer.tsx b/src/components/CartDrawer.tsx
+index d602a65..8a37756 100644
+--- a/src/components/CartDrawer.tsx
++++ b/src/components/CartDrawer.tsx
+@@ -1,4 +1,5 @@
+ import { useEffect, useState } from "react";
++import { track } from "@/lib/analytics";
+ import { Link, useHydrated } from "@tanstack/react-router";
+ import { Button } from "@/components/ui/button";
+ import { Badge } from "@/components/ui/badge";
+@@ -25,6 +26,12 @@ export function CartDrawer() {
+   const handleCheckout = () => {
+     const checkoutUrl = getCheckoutUrl();
+     if (checkoutUrl) {
++      // GA4: leaving for the Shopify checkout (the purchase itself is sent by the Shopify checkout pixel)
++      track("begin_checkout", {
++        currency: "USD",
++        value: items.reduce((sum, i) => sum + Number(i.price?.amount ?? 0) * i.quantity, 0),
++        items: items.map((i) => ({ item_id: i.variantId.split("/").pop(), item_name: i.product?.node?.title, item_variant: i.variantTitle, price: Number(i.price?.amount ?? 0), quantity: i.quantity })),
++      });
+       // Same tab on the real site; Shopify refuses to load inside the editor preview frame, so open a tab there.
+       if (window.self === window.top) {
+         window.location.assign(checkoutUrl);
+diff --git a/src/components/PartsRequestForm.tsx b/src/components/PartsRequestForm.tsx
+index fcd9557..b94afb1 100644
+--- a/src/components/PartsRequestForm.tsx
++++ b/src/components/PartsRequestForm.tsx
+@@ -1,4 +1,5 @@
+ import { useRef, useState } from "react";
++import { track } from "@/lib/analytics";
+ import { Upload, FileText, X, Loader2, CheckCircle2 } from "lucide-react";
+ import { toast } from "sonner";
+ import { Button } from "@/components/ui/button";
+@@ -84,6 +85,7 @@ export function PartsRequestForm() {
+         const data = await res.json().catch(() => ({}));
+         throw new Error(data?.error || "Submission failed");
+       }
++      track("generate_lead", { lead_source: "parts_request", brand: form.brand || undefined });
+       setSubmitted(true);
+       setForm({ name: "", company: "", email: "", phone: "", brand: "", parts: "", notes: "" });
+       setFiles([]);
+diff --git a/src/components/configurator/Configurator.tsx b/src/components/configurator/Configurator.tsx
+index ea1a7bf..155a0fb 100644
+--- a/src/components/configurator/Configurator.tsx
++++ b/src/components/configurator/Configurator.tsx
+@@ -1,4 +1,5 @@
+ import { isValidPhone } from "@/lib/validation/phone";
++import { track } from "@/lib/analytics";
+ import { LIFT_GATE_CHARGE, quoteTotal, requiresCeilingHeight, validCeilingHeight } from "@/lib/quote-requirements";
+ import { useConfiguratorStore, type Material } from "@/stores/configuratorStore";
+ import { StepIndicator } from "./StepIndicator";
+@@ -22,6 +23,11 @@ import { MATERIALS, BRACINGS, LAYOUTS, STEP_LABELS } from "./ConfiguratorData";
+ export function Configurator({ initialMaterial, initialQuantity }: { initialMaterial?: Material; initialQuantity?: number } = {}) {
+   const store = useConfiguratorStore();
+   const { step, setStep, prevStep } = store;
++
++  // GA4: which configurator step the visitor reaches (shows where people drop out)
++  useEffect(() => {
++    track("configurator_step", { step_number: step });
++  }, [step]);
+   const contentRef = useRef<HTMLDivElement>(null);
+ 
+   useEffect(() => {
+@@ -298,6 +304,8 @@ export function Configurator({ initialMaterial, initialQuantity }: { initialMate
+         body: JSON.stringify(payload),
+       });
+       if (!res.ok) throw new Error(`Request failed (${res.status})`);
++      // GA4: the quote request is the site's main lead (mark generate_lead as a key event in GA4)
++      track("generate_lead", { lead_source: "configurator", currency: "USD", value: grandTotal || undefined, material: materialName, mounting: bracingName, rooms: allRooms.length });
+       setSubmittedInfo({ name: store.contact.name, email: store.contact.email });
+       store.reset();
+       window.scrollTo({ top: 0, behavior: "smooth" });
+diff --git a/src/lib/analytics.ts b/src/lib/analytics.ts
+new file mode 100644
+index 0000000..6fd09fd
+--- /dev/null
++++ b/src/lib/analytics.ts
+@@ -0,0 +1,54 @@
++// Google Analytics 4 events (gtag is loaded in __root.tsx with G-4XB8G6X7LY). Every call is a no-op when gtag
++// isn't there (server render, blocked by the browser, editor preview), so tracking can never break a page.
++// Event names follow GA4's recommended ecommerce and lead events, so GA4 reports and Google Ads can use them as is.
++type Params = Record<string, unknown>;
++type Gtag = (...args: unknown[]) => void;
++
++const gtag = (): Gtag | null =>
++  typeof window !== "undefined" && typeof (window as unknown as { gtag?: Gtag }).gtag === "function"
++    ? (window as unknown as { gtag: Gtag }).gtag
++    : null;
++
++export function track(name: string, params: Params = {}) {
++  try {
++    gtag()?.("event", name, params);
++  } catch {
++    /* tracking must never break the page */
++  }
++}
++
++// GA4 ecommerce item from a Shopify product + variant
++export function gaItem(product: { title?: string; handle?: string }, variant: { id?: string; title?: string; price?: { amount?: string } } | undefined, quantity = 1) {
++  return {
++    item_id: variant?.id?.split("/").pop() ?? product.handle,
++    item_name: product.title,
++    item_variant: variant?.title,
++    price: variant?.price?.amount ? Number(variant.price.amount) : undefined,
++    quantity,
++  };
++}
++
++// The visitor's GA client id (from the _ga cookie, shared across nextpartitions.com and shop.nextpartitions.com).
++// Sent with the cart so the Shopify checkout pixel can attribute the purchase to the same visitor.
++export function gaClientId(): string | null {
++  if (typeof document === "undefined") return null;
++  const m = document.cookie.match(/(?:^|;\s*)_ga=GA\d\.\d\.(\d+\.\d+)/);
++  return m ? m[1] : null;
++}
++
++// Phone, email and file-download clicks anywhere on the site, with one listener
++export function installClickTracking() {
++  if (typeof document === "undefined") return;
++  document.addEventListener(
++    "click",
++    (e) => {
++      const a = (e.target as Element | null)?.closest?.("a");
++      const href = a?.getAttribute("href") ?? "";
++      const where = location.pathname;
++      if (href.startsWith("tel:")) track("click_phone", { link_url: href, page_path: where });
++      else if (href.startsWith("mailto:")) track("click_email", { link_url: href, page_path: where });
++      else if (/\.pdf(\?|$)/i.test(href)) track("file_download", { link_url: href, file_extension: "pdf", page_path: where });
++    },
++    { capture: true },
++  );
++}
+diff --git a/src/routes/__root.tsx b/src/routes/__root.tsx
+index aaacf13..026ac6e 100644
+--- a/src/routes/__root.tsx
++++ b/src/routes/__root.tsx
+@@ -1,4 +1,6 @@
+ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
++import { useEffect } from "react";
++import { installClickTracking } from "@/lib/analytics";
+ import { Toaster } from "sonner";
+ import { Header } from "@/components/Header";
+ import { Footer } from "@/components/Footer";
+@@ -125,6 +127,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
+ 
+ function RootComponent() {
+   useCartSync();
++  // GA4: phone, email and PDF clicks anywhere on the site
++  useEffect(() => installClickTracking(), []);
+   return (
+     <div className="min-h-screen flex flex-col">
+       <BrandThemeProvider />
+diff --git a/src/routes/contact.tsx b/src/routes/contact.tsx
+index 7037fb6..e67f76c 100644
+--- a/src/routes/contact.tsx
++++ b/src/routes/contact.tsx
+@@ -1,4 +1,5 @@
+ import { createFileRoute, Link } from "@tanstack/react-router";
++import { track } from "@/lib/analytics";
+ import { buildHead } from "@/lib/seo";
+ import { Button } from "@/components/ui/button";
+ import { Input } from "@/components/ui/input";
+@@ -50,6 +51,7 @@ function ContactPage() {
+         const data = await res.json().catch(() => ({}));
+         throw new Error(data?.error || "Submission failed");
+       }
++      track("generate_lead", { lead_source: "contact_form" });
+       setSubmitted(true);
+       toast.success("Message sent — we'll reply within 1 business day.");
+       setForm({ name: "", company: "", email: "", phone: "", subject: "", message: "" });
+diff --git a/src/routes/products.$handle.tsx b/src/routes/products.$handle.tsx
+index 5d28cf1..ea13df5 100644
+--- a/src/routes/products.$handle.tsx
++++ b/src/routes/products.$handle.tsx
+@@ -1,5 +1,6 @@
+ import { createFileRoute, notFound } from "@tanstack/react-router";
+ import { useEffect, useState } from "react";
++import { track, gaItem } from "@/lib/analytics";
+ import {
+   storefrontApiRequest,
+   STOREFRONT_PRODUCT_BY_HANDLE_QUERY,
+@@ -311,6 +312,12 @@ function ProductDetail({ product, related }: { product: any; related: ShopifyPro
+   };
+   const images = product.images.edges;
+ 
++  // GA4: the product was viewed (once per product)
++  useEffect(() => {
++    const v = variants[0]?.node;
++    track("view_item", { currency: v?.price?.currencyCode ?? "USD", value: v?.price?.amount ? Number(v.price.amount) : undefined, items: [gaItem(product, v)] });
++  }, [product.handle]);
++
+   const handleAddToCart = async () => {
+     if (!selectedVariant) return;
+     if (needsColor && !color) {
+@@ -330,6 +337,11 @@ function ProductDetail({ product, related }: { product: any; related: ShopifyPro
+       ],
+       attributes: colorLabel ? [{ key: "Color", value: colorLabel }] : [],
+     });
++    track("add_to_cart", {
++      currency: selectedVariant.price?.currencyCode ?? "USD",
++      value: Number(selectedVariant.price?.amount ?? 0) * quantity,
++      items: [{ ...gaItem(product, selectedVariant, quantity), item_category: colorLabel ?? undefined }],
++    });
+   };
+ 
+   return (
+diff --git a/src/stores/cartStore.ts b/src/stores/cartStore.ts
+index b6d62a3..50d04d6 100644
+--- a/src/stores/cartStore.ts
++++ b/src/stores/cartStore.ts
+@@ -1,4 +1,5 @@
+ import { create } from 'zustand';
++import { gaClientId } from "@/lib/analytics";
+ import { persist, createJSONStorage } from 'zustand/middleware';
+ import { storefrontApiRequest, type ShopifyProduct } from '@/lib/shopify';
+ import { toast } from 'sonner';
+@@ -95,7 +96,11 @@ const UNAVAILABLE_MESSAGE = "This option can't be ordered online right now. Plea
+ 
+ async function createShopifyCart(item: CartItem): Promise<{ cartId: string; checkoutUrl: string; lineId: string } | 'unavailable' | null> {
+   const data = await storefrontApiRequest(CART_CREATE_MUTATION, {
+-    input: { lines: [{ quantity: item.quantity, merchandiseId: item.variantId, attributes: item.attributes ?? [] }] },
++    input: {
++      lines: [{ quantity: item.quantity, merchandiseId: item.variantId, attributes: item.attributes ?? [] }],
++      // hidden cart attribute (leading underscore): the visitor's GA client id, read by the Shopify checkout pixel
++      ...(gaClientId() ? { attributes: [{ key: "_ga_cid", value: gaClientId() as string }] } : {}),
++    },
+   });
+   if (data?.data?.cartCreate?.userErrors?.length > 0) return null;
+   const cart = data?.data?.cartCreate?.cart;
+-- 
+2.43.0
+
