@@ -6,8 +6,8 @@ The 96 kit products carry the same names and addresses as PartitionPlus
 
 ## New pattern
 
-- Name: `2-Stall Toilet Partition Kit – Between Walls, Right Hand`; with an accessible stall: `2-Stall ADA Toilet Partition Kit – Between Walls, Right Hand`
-- Address: `/products/2-stall-toilet-partition-kit-between-walls-right-hand` (ADA: `2-stall-ada-toilet-partition-kit-…`)
+- Name: `2-Stall Bathroom Partition Kit – Between Walls, Right Hand`; with an accessible stall: `2-Stall ADA Bathroom Partition Kit – Between Walls, Right Hand`
+- Address: `/products/2-stall-bathroom-partition-kit-between-walls-right-hand` (ADA: `2-stall-ada-bathroom-partition-kit-…`)
 - "Standard" is dropped (a kit without "ADA" is the standard one); "In Corner" becomes "Corner"; "Free Standing" becomes "Freestanding".
 - The four addresses ending in `-copy` or `-2` get clean addresses.
 
