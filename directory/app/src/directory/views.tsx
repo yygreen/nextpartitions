@@ -76,11 +76,11 @@ function StateRules({ name, info }: { name: string; info: StateHubData['info'] }
       <h2 id="rules" className="text-xl font-bold">Who may install partitions in {name}</h2>
       {info?.licenseSummary ? (
         <>
-          <p className="max-w-[75ch]">
+          <p>
             {info.licenseStatus && <b>{LICENSE_HEADLINE[info.licenseStatus]}. </b>}
             {info.licenseSummary} We check every listed installer's insurance, registration and references.
           </p>
-          <p className="text-sm text-muted-foreground max-w-[90ch]">
+          <p className="text-sm text-muted-foreground">
             {info.licenseLaw && <>Law: {info.licenseLawUrl ? <a className="underline" href={info.licenseLawUrl} rel="nofollow noopener" target="_blank">{info.licenseLaw}</a> : info.licenseLaw} · </>}
             {info.licenseSourceUrl && <><a className="underline" href={info.licenseSourceUrl} rel="nofollow noopener" target="_blank">Source</a> · </>}
             {info.licenseChecked && <>Last checked {info.licenseChecked} · </>}
@@ -88,7 +88,7 @@ function StateRules({ name, info }: { name: string; info: StateHubData['info'] }
           </p>
         </>
       ) : (
-        <p className="max-w-[75ch]">Buying partitions doesn't need a permit. Installers may need a state or city contractor license or registration; we check this for every installer we list, along with insurance and references.</p>
+        <p>Buying partitions doesn't need a permit. Installers may need a state or city contractor license or registration; we check this for every installer we list, along with insurance and references.</p>
       )}
     </section>
   )
