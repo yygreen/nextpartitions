@@ -20,6 +20,9 @@ const PAGES = '../pages', OUT = '../preview', CURRENT = '../current'
 // referenced by path (/images/...) instead of inlined.
 const EXPORT = process.argv.includes('--export') ? process.argv[process.argv.indexOf('--export') + 1] : null
 const exported = []
+// Installer pages that are live on installers.nextpartitions.com, as "/<state>/<city>" (none yet). See the export step.
+const PUBLISHED_INSTALLER_PAGES = new Set([])
+const cityIndex = [] // the city and state buy pages, for the app's service area page and sitemap
 // `node build.mjs --export-blog <app dir>`: the blog posts as draft rows for the app's blog (a SQL migration), with
 // the drawings and renders they use. The app's blog lives at /blog/<blog>/<post>, in the "news" blog.
 const EXPORT_BLOG = process.argv.includes('--export-blog') ? process.argv[process.argv.indexOf('--export-blog') + 1] : null
@@ -637,10 +640,23 @@ ${shell.match(/<section class="border-t border-border bg-accent\/30">[\s\S]*?<\/
     const body = main
       .replace(/^<main[^>]*>\n?/, '').replace(/<\/main>\s*$/, '')
       .replace(/<section class="border-t border-border bg-accent\/30">[\s\S]*?<\/section>/, '') // the app renders <RelatedCategories/>
-    const html = appBlogLinks(body)
+    let html = appBlogLinks(body)
+    // City buy pages: the sentence that points at the installer directory goes out only once that city's installer
+    // page is published (PUBLISHED_INSTALLER_PAGES, "/<state>/<city>"); then it links to the directory's subdomain.
+    // Until then the sentence is left out of the page and of the FAQ schema, so nothing links to a page that isn't there.
+    if (seg[0] === 'service-area') {
+      const dropped = []
+      html = html.replace(/\s*Our directory[^<.]*<a [^>]*href="\/installers(\/[^"]+)"[^>]*>[^<]*<\/a>[^<.]*\./g, (m, path) => {
+        if (PUBLISHED_INSTALLER_PAGES.has(path)) return m.replace(/href="\/installers(\/[^"]+)"/, 'href="https://installers.nextpartitions.com$1/"')
+        dropped.push(strip(m).trim()); return ''
+      })
+      if (html.includes('"/installers/')) throw new Error(`${file}: installer link left in the exported page`)
+      for (const x of ld) if (x['@type'] === 'FAQPage') for (const q of x.mainEntity) for (const d of dropped) q.acceptedAnswer.text = q.acceptedAnswer.text.replace(d, '').replace(/\s{2,}/g, ' ').trim()
+    }
     // Nothing unfinished goes to the live site: a placeholder left in a page stops the export.
     const open = html.match(/Placeholder for the answer|\[[^\]<]*(?:data from|from Abe)[^\]<]*\]|\[Name\]|\[Role\]/)
     if (open) throw new Error(`${file}: placeholder in the exported page: "${open[0]}"`)
+    if (seg[0] === 'service-area' && seg.length === 2) cityIndex.push({ slug: seg[1], name: fm.hub ? fm.state : fm.city, state: fm.state, hub: !!fm.hub })
     exported.push({ file: fileFor(url).replace(/\.html$/, ''), url, title: fm.title, description: fm.meta, h1: fm.h1,
       crumbs: crumbs.map(([name, path]) => ({ name, path })), schema: ld.filter((x) => x['@type'] !== 'BreadcrumbList'), html })
     return null
@@ -774,6 +790,7 @@ if (EXPORT) {
     for (const m of page.html.matchAll(/\/images\/renders\/([a-z0-9-]+)\.jpg/g)) renders.add(m[1])
     writeFileSync(`${pagesDir}/${file}.json`, JSON.stringify(page, null, 1) + '\n')
   }
+  writeFileSync(`${EXPORT}/src/content/service-area-index.json`, JSON.stringify(cityIndex.sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name)), null, 1) + '\n')
   for (const n of renders) cpSync(`${RENDERS}${n}.jpg`, `${EXPORT}/public/images/renders/${n}.jpg`)
   cpSync('../../prototypes/img/logo.png', `${EXPORT}/public/images/content/np-logo.png`)
   // The page CSS, scoped to .np-content (CSS nesting; Tailwind's build flattens it) so it can't touch other pages.
