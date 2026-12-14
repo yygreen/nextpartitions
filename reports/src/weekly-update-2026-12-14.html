@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weekly Update: Next Partitions, December 14, 2026</title>
+<style>
+  @page { size: letter; margin: 0.45in 0.55in 0.6in; }
+  :root { --teal: #3a8698; --teal-dark: #2c6f80; --text: #1b1f22; --muted: #5b6268; --box: #eff5f6; --line: #c9d3d6; }
+  * { box-sizing: border-box; }
+  body { font-family: Inter, sans-serif; color: var(--text); font-size: 10.5pt; line-height: 1.5; margin: 0; letter-spacing: 0.005em; }
+  header { display: flex; align-items: stretch; height: 0.95in; margin-bottom: 0.22in; }
+  header .logo { width: 1.25in; display: flex; align-items: center; justify-content: center; }
+  header .logo img { width: 0.85in; }
+  header .bar { flex: 1; background: var(--teal); color: #fff; position: relative; padding: 0.14in 0.25in; overflow: hidden; }
+  header h1 { margin: 0; font-size: 19pt; font-weight: 400; line-height: 1.2; }
+  header h1 b { font-weight: 800; }
+  header .date { font-style: italic; font-size: 11pt; margin-top: 0.1in; }
+  header svg { position: absolute; right: 0; bottom: 0; width: 1.3in; height: 0.62in; }
+  .intro { margin: 0 0.25in 0.18in; }
+  h2 { color: var(--teal-dark); font-size: 14pt; margin: 0.2in 0 0.1in; padding-bottom: 0.05in; border-bottom: 1.5px solid var(--teal-dark); }
+  .box { background: var(--box); padding: 0.12in 0.18in 0.14in; }
+  ol { margin: 0; padding-left: 0.3in; }
+  ol > li { margin-bottom: 0.1in; }
+  ul { margin: 0.04in 0 0; padding-left: 0.22in; list-style: circle; }
+  ul li { margin-bottom: 0.03in; }
+  ol ol > li { margin-bottom: 0.04in; }
+  figure { margin: 0.08in 0 0.04in; background: #fff; border: 1px solid var(--line); padding: 0.1in; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; display: block; margin: 0 auto; }
+  figcaption { color: var(--muted); font-size: 9pt; text-align: left; margin-top: 0.06in; }
+  a { color: var(--teal-dark); }
+  .note { font-style: italic; color: var(--muted); font-size: 9.5pt; margin-top: 0.1in; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><img src="img/rf-logo.png" alt="Rank Friendly"></div>
+  <div class="bar">
+    <h1><b>Weekly Update:</b> Next Partitions</h1>
+    <div class="date">December 14, 2026 · Since November 30</div>
+    <svg viewBox="0 0 130 62" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,62 42,20 62,40 62,62" fill="#c9e39a"/>
+      <polygon points="26,62 68,20 98,50 98,62" fill="#9ccb48"/>
+      <polygon points="56,62 98,20 130,52 130,62" fill="#7fb536"/>
+    </svg>
+  </div>
+</header>
+
+<p class="intro">Your selling prices went public, so much of what we had prepared is now live: the city and state buy pages with a price range in their questionnaire, and the installer directory on its own address. We also closed a leak that showed your supplier costs, and fixed a list of smaller issues from a full check of the site.</p>
+
+<h2>What we did since the last update</h2>
+<div class="box">
+<ol>
+  <li><b>City and state buy pages are live.</b> All 99 city pages and the 22 state pages are on nextpartitions.com, reached from the Service Area page, where each state now links to its page.
+    <ul>
+      <li>Each city page has a four-question price check: number of stalls, accessible stall, material and mounting. It then shows the price range from your shop for that choice, before freight, and leads into the configurator.</li>
+      <li>The pages are held back from Google until the lawyer has read the wording.</li>
+    </ul>
+    <figure><img src="img/pricer-result.png" alt="Price range on the Houston page"><figcaption>The result on the Houston page for three stalls in powder coated steel, read live from your shop prices.</figcaption></figure>
+  </li>
+  <li><b>Your supplier costs are no longer readable on the site.</b> The configurator's code in the visitor's browser contained what you pay your suppliers and your markups. Prices are now worked out on your server, and the browser only receives selling prices.
+    <ul>
+      <li>We compared 13,200 priced configurations before and after: every price is identical.</li>
+      <li>We checked the live site afterwards: no cost figure is left in any of its files. The Designer was checked too and is clean.</li>
+    </ul>
+  </li>
+  <li><b>Shop prices recorded, cost guide written.</b> We read every price in your shop: 96 kits with 4,608 option prices. The guide "How Much Do Bathroom Partitions Cost?" is now filled with them and waits as a draft in your site's admin.</li>
+  <li><b>The installer directory has its own address.</b> It runs on installers.nextpartitions.com with the main site's header, footer and look. No area is published yet and it is held back from Google until the lawyer's review.</li>
+  <li><b>Full check of the site, and fixes.</b> We went through nextpartitions.com page by page and through Search Console. Fixed and live:
+    <ul>
+      <li>the main menu no longer shifts when a menu opens</li>
+      <li>the "Read more" button on material, mounting and hardware pages works every time</li>
+      <li>the configurator's progress bar only marks steps you have passed</li>
+      <li>a stray photo is gone from the five material pages</li>
+      <li>blog posts have a "Planning a restroom?" box beside the text that leads to a quote</li>
+    </ul>
+  </li>
+  <li><b>Installation videos: more prepared.</b> Solid plastic, plastic laminate and stainless steel, stalls in a room corner, and a video on how to measure a restroom. The voice-over scripts for seven videos are written.</li>
+  <li><b>Tracking: first part set up.</b> Google Analytics is configured for the site and the shop, and the site events are prepared for Marc.</li>
+  <li><b>Product names.</b> A naming pattern and the new names for all 96 shop products are ready for your review.</li>
+</ol>
+</div>
+
+<div class="keep">
+<h2>Coming next</h2>
+<ol>
+  <li><b>Publish the cost guide.</b> It is ready in the admin under Posts.</li>
+  <li><b>Two lines to align with the shop prices:</b> the FAQ says "We don't publish a per-stall price", and the homepage says "From $358/stall" while the lowest shop price is $368.73.</li>
+  <li><b>The lawyer's review,</b> so the city pages and the directory can be opened to Google.</li>
+  <li><b>Photos of finished jobs</b> on the material, industry and city pages.</li>
+  <li><b>First contact with installers,</b> starting with the 43 that only install.</li>
+  <li><b>Tracking of quote requests,</b> and voice-over and music for the videos.</li>
+</ol>
+<p class="note">Videos are drafts and not live yet. Installers and examples in the directory previews are samples.</p>
+</div>
+</body>
+</html>
