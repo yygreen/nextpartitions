@@ -9,9 +9,9 @@ export function StartConfigure() {
       <p className="text-muted-foreground mt-1.5 mb-4">Configure your restroom in about 2 minutes. You see your partitions price right away, plus an installation estimate for your area.</p>
       <ButtonLink href={configuratorHref({ from: 'hub' })} size="lg" className="w-full sm:w-auto">Configure your partitions →</ButtonLink>
       <ol className="grid sm:grid-cols-3 gap-3 mt-5 text-sm">
-        <li className="border-t-2 border-border pt-2"><b className="block text-brand-red text-xs uppercase tracking-wide">1 · Configure</b>Material, mounting, stall count. Instant partitions price.</li>
-        <li className="border-t-2 border-border pt-2"><b className="block text-brand-red text-xs uppercase tracking-wide">2 · Installers confirm</b>Verified installers price your job through us. Your contact details stay with us.</li>
-        <li className="border-t-2 border-border pt-2"><b className="block text-brand-red text-xs uppercase tracking-wide">3 · We coordinate</b>Delivery and install dates lined up for you.</li>
+        <li className="border-t-2 border-border pt-2"><b className="block text-brand-red text-xs uppercase tracking-wide">1 · Configure</b>Material, mounting, stalls: instant price.</li>
+        <li className="border-t-2 border-border pt-2"><b className="block text-brand-red text-xs uppercase tracking-wide">2 · Installers confirm</b>Verified installers price your job through us.</li>
+        <li className="border-t-2 border-border pt-2"><b className="block text-brand-red text-xs uppercase tracking-wide">3 · We coordinate</b>We line up delivery and install dates.</li>
       </ol>
     </section>
   )
