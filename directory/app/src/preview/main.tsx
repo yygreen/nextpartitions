@@ -9,7 +9,7 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { applyHref, areaHref, configuratorHref, installerHref, portalHref, quoteHref, setLinkMode, stateHref } from '../directory/links'
 import { SiteChrome } from '../shell/SiteChrome'
 import { sampleRepo as db } from '../directory/repo.sample'
-import { serviceAreaData, stateHubData } from '../directory/hub'
+import { serviceAreaData, stateHubData, stateShape } from '../directory/hub'
 import { AreaView, InstallerView, ServiceAreaView, StateHubView } from '../directory/views'
 import { PortalApp } from '../portal/components/PortalApp'
 import { resetSample, sampleStore, saveSample, setSampleRole } from '../portal/repo.sample'
@@ -43,7 +43,7 @@ async function page(path: string, query: URLSearchParams): Promise<{ title: stri
     if (area) {
       const installers = await db.installersInArea(slug)
       const rateCards = await db.rateCards(installers.map((i) => i.slug))
-      return { title: `Bathroom Partitions in ${area.name}`, view: <AreaView area={area} installers={installers} rateCards={rateCards} preset={query.get('installer') ?? undefined} sample />, chrome: true }
+      return { title: `Bathroom Partitions in ${area.name}`, view: <AreaView area={area} installers={installers} rateCards={rateCards} preset={query.get('installer') ?? undefined} shape={stateShape(area.stateSlug)} sample />, chrome: true }
     }
   }
   if (kind === 'installer') {

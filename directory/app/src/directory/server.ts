@@ -4,7 +4,7 @@ import { z } from 'zod'
 import type { DirectoryRepo } from './repo'
 import { sampleRepo } from './repo.sample'
 import { supabaseRepo } from './repo.supabase'
-import { serviceAreaData, stateHubData } from './hub'
+import { serviceAreaData, stateHubData, stateShape } from './hub'
 
 // Server-side only. Uses Supabase when configured, otherwise the fictional sample data.
 function repo(): { db: DirectoryRepo; sample: boolean } {
@@ -40,7 +40,7 @@ export const getAreaDirectory = createServerFn({ method: 'GET' })
     if (!area || (data.state && data.state !== area.stateSlug) || (!area.published && !showUnpublished())) throw notFound()
     const installers = await db.installersInArea(area.slug)
     const rateCards = await db.rateCards(installers.map((i) => i.slug))
-    return { area, installers, rateCards, sample, unpublished: !area.published }
+    return { area, installers, rateCards, sample, unpublished: !area.published, shape: stateShape(area.stateSlug) }
   })
 
 export const getInstallerProfile = createServerFn({ method: 'GET' })

@@ -4,6 +4,8 @@ import { areaHref, configuratorHref, homeHref, installersHref, stateHref } from 
 import { AreaInstallers } from './components/AreaInstallers'
 import { ConfigureStart } from './components/ConfigureStart'
 import { CoverageMap } from './components/CoverageMap'
+import { StateMap } from './components/StateMap'
+import type { StateShape } from './state-shapes.gen'
 import { areaLead } from './copy'
 import { MobileConfigureBar, StartConfigure } from './components/StartConfigure'
 import { Breadcrumbs, ButtonLink, Disclaimer, SampleBanner, Stars } from './components/ui'
@@ -94,7 +96,7 @@ function StateRules({ name, info }: { name: string; info: StateHubData['info'] }
   )
 }
 
-export function StateHubView({ state, info, areas, counts, sample, showUnpublished }: StateHubData & { sample: boolean; showUnpublished?: boolean }) {
+export function StateHubView({ state, info, areas, counts, shape, sample, showUnpublished }: StateHubData & { sample: boolean; showUnpublished?: boolean }) {
   const total = counts.reduce((n, c) => n + c.installers, 0)
   const live = areas.filter((a) => a.published || showUnpublished)
   const upcoming = areas.filter((a) => !a.published && !showUnpublished)
@@ -105,6 +107,7 @@ export function StateHubView({ state, info, areas, counts, sample, showUnpublish
       <SampleBanner show={sample} />
       <Hero crumbs={[{ label: 'Home', href: homeHref() }, { label: 'Installers', href: installersHref() }, { label: state.name }]}
         title={`Bathroom Partition Installers in ${state.name}`}
+        aside={<StateMap shape={shape} stateSlug={state.slug} stateName={state.name} places={areas.map((a) => ({ name: a.shortName, ...a.center }))} />}
         lead={published
           ? `Price your toilet partitions with us, and we match the job with approved, insured installers in ${published} ${state.name} area${published === 1 ? '' : 's'}. You deal with one team from quote to installed restroom.`
           : `We ship commercial toilet partitions nationwide, including anywhere in ${state.name}. Price your partitions now; we're adding approved local installers area by area.`}>
@@ -161,8 +164,8 @@ function LocalRules({ area }: { area: Area }) {
   )
 }
 
-export function AreaView({ area, installers, rateCards, preset, sample, unpublished }: {
-  area: Area; installers: Installer[]; rateCards: RateCard[]; preset?: string; sample: boolean; unpublished?: boolean
+export function AreaView({ area, installers, rateCards, preset, sample, unpublished, shape }: {
+  shape?: StateShape | null; area: Area; installers: Installer[]; rateCards: RateCard[]; preset?: string; sample: boolean; unpublished?: boolean
 }) {
   return (
     <>
@@ -171,7 +174,9 @@ export function AreaView({ area, installers, rateCards, preset, sample, unpublis
       <Hero crumbs={[{ label: 'Home', href: homeHref() }, { label: 'Installers', href: installersHref() }, { label: stateName(area.stateSlug, area.state), href: stateHref(area.stateSlug) }, { label: area.name }]}
         title={`Bathroom Partition Installers in ${area.name}`}
         lead={areaLead(area)}
-        aside={installers.length > 0 ? <CoverageMap area={area} installers={installers} /> : undefined}>
+        aside={installers.length > 0
+          ? <CoverageMap area={area} installers={installers} />
+          : <StateMap shape={shape} stateSlug={area.stateSlug} stateName={stateName(area.stateSlug, area.state)} places={[{ name: area.shortName, ...area.center }]} />}>
         <AreaHeroPoints count={installers.length} />
       </Hero>
       <main className={`${WRAP} py-10 grid gap-10`}>
