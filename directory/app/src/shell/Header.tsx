@@ -134,14 +134,25 @@ const megaMenus: MegaMenu[] = [
   },
 ];
 
-function MegaMenuPanel({ menu, onClose }: { menu: MegaMenu; onClose: () => void }) {
+function MegaMenuPanel({
+  menu,
+  onClose,
+  onMouseEnter,
+}: {
+  menu: MegaMenu;
+  onClose: () => void;
+  onMouseEnter?: () => void;
+}) {
   const totalColumns = menu.columns.length + (menu.featured ? 1 : 0);
 
   return (
-    <div className="absolute top-full left-0 right-0 pt-0 z-50 animate-in fade-in duration-150">
+    <div
+      className="absolute top-full left-0 right-0 pt-0 z-50 animate-in fade-in duration-150"
+      onMouseEnter={onMouseEnter}
+    >
       <div className="border-t border-border bg-card shadow-2xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className={`min-h-[26.5rem] grid gap-8 ${totalColumns === 3 ? "grid-cols-3" : totalColumns === 2 ? "grid-cols-2" : "grid-cols-1"} ${menu.featured ? "" : ""}`}
+          <div className={`grid items-start gap-8 ${totalColumns === 3 ? "grid-cols-3" : totalColumns === 2 ? "grid-cols-2" : "grid-cols-1"} ${menu.featured ? "" : ""}`}
                style={{ gridTemplateColumns: menu.featured ? `repeat(${menu.columns.length}, 1fr) 1.1fr` : `repeat(${menu.columns.length}, 1fr)` }}>
             {menu.columns.map((col, i) => (
               <div key={i}>
@@ -175,7 +186,7 @@ function MegaMenuPanel({ menu, onClose }: { menu: MegaMenu; onClose: () => void 
             ))}
 
             {menu.featured && (
-              <div className="bg-accent/60 rounded-xl p-6 flex flex-col justify-between">
+              <div className="bg-accent/60 rounded-xl p-6 flex flex-col gap-2">
                 <div>
                   <h3 className="font-semibold text-foreground mb-2">{menu.featured.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{menu.featured.description}</p>
@@ -274,10 +285,13 @@ function DesktopNav() {
           </button>
         );
       })}
+      {/* The panel is positioned outside the row of menu words, so opening it doesn't move them. */}
       {openMenu && (
-        <div onMouseEnter={() => clearTimeout(timer.current)}>
-          <MegaMenuPanel menu={openMenu} onClose={close} />
-        </div>
+        <MegaMenuPanel
+          menu={openMenu}
+          onClose={close}
+          onMouseEnter={() => clearTimeout(timer.current)}
+        />
       )}
     </nav>
   );
