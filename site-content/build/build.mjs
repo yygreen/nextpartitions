@@ -446,7 +446,7 @@ function hubCard(item, big, filter) {
   }
   const date = page?.fm.date && type === 'Blog' ? `<span class="np-hc-date">${esc(page.fm.date)}</span>` : ''
   const data = filter ? ` data-cat="${esc(item.cat || '')}" data-text="${esc(`${item.label} ${summary} ${item.cat || ''}`.toLowerCase())}"` : ''
-  return `<a class="np-hc${big ? ' np-hc-big' : ''}" href="${item.href}"${data}><div class="np-hc-media">${thumb}</div><div class="np-hc-body"><div class="np-hc-meta"><span class="np-hc-type">${esc(item.cat || type)}</span>${date}</div><h3>${esc(item.label)}</h3><p>${esc(summary)}</p><span class="np-hc-go">${type === 'Blog' ? 'Read the post' : type === 'City' ? 'See the city page' : 'Read more'} ${ICON_ARROW}</span></div></a>`
+  return `<a class="np-hc${big ? ' np-hc-big' : ''}" href="${item.href}"${data}><div class="np-hc-media">${thumb}</div><div class="np-hc-body"><div class="np-hc-meta"><span class="np-hc-type">${esc(item.cat || type)}</span>${date}</div><h3>${esc(item.label)}</h3><p>${esc(summary)}</p><span class="np-hc-go">${type === 'Blog' ? 'Read the post' : type === 'City' ? `Buy bathroom partitions in ${esc(item.label)}` : 'Read more'} ${ICON_ARROW}</span></div></a>`
 }
 const HUB_CSS = `.np-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.np-chips a{padding:6px 14px;border-radius:999px;border:1px solid rgba(251,250,249,.3);font-size:14px;font-weight:500;color:#fbfaf9}.np-chips a:hover{border-color:#fe7802;color:#fe7802}
 .np-hs{padding:48px 0;border-bottom:1px solid var(--border,#e5e0da);scroll-margin-top:120px}.np-hs:last-of-type{border-bottom:0}.np-hs h2{font-size:26px;font-weight:700;margin:0 0 6px}.np-hs>div>p{color:var(--muted-foreground,#7a6a5e);margin:0 0 24px;max-width:46rem}
