@@ -194,3 +194,58 @@ Collect the following and report it back as plain text with the exact numbers an
 
 End with a short list of anything that looked wrong or surprising to you, and a list of anything you could not open.
 ```
+
+## 9. Cloudflare inspection for nextpartitions.com (read only)
+
+```
+I'm logged in to Cloudflare in this browser. Inspect the setup for the domain nextpartitions.com and report back. This is READ ONLY: do not add, edit, delete, pause, purge or toggle anything, do not click any Save, Add, Create, Delete, Enable or Disable button, and do not start any purchase or plan change. If a page asks for confirmation of a change, cancel and move on. Never reveal or copy API tokens, keys or passwords; if a page shows one, do not open or copy it.
+
+Start at https://dash.cloudflare.com
+
+1. Account
+   - Which account(s) can this login see? Give each account's name.
+   - Which account holds nextpartitions.com? If the domain is not in any account, say so and stop.
+   - Open Manage Account > Members: how many members, and each one's role. Give names or email domains only (e.g. "someone @gmail.com, Super Administrator"), not full email addresses. What role does MY login have?
+   - Which other domains are in the same account (names only)?
+
+2. Domain overview (nextpartitions.com)
+   - Plan (Free, Pro, ...), status (Active?), and the two nameservers Cloudflare shows.
+   - Is the domain registered through Cloudflare Registrar, or elsewhere?
+
+3. DNS > Records: list EVERY record in a table with these columns:
+   Type | Name | Content (target) | Proxy status (Proxied / DNS only) | TTL
+   Include A, AAAA, CNAME, MX, TXT, NS, SRV, CAA and anything else. For TXT records give the full text (SPF, DKIM, DMARC, verification codes are fine to copy; they are public).
+   Then answer: is there already a record named "installers", "www", "app", "staging" or a wildcard "*"?
+
+4. SSL/TLS
+   - Overview: the encryption mode (Off / Flexible / Full / Full (strict)).
+   - Edge Certificates: which certificates are listed and their status; "Always Use HTTPS" on or off.
+   - Custom Hostnames (under SSL/TLS, if the menu exists): is anything listed?
+
+5. Rules (open each that exists in the menu and list what is configured, or "none"):
+   - Redirect Rules, Bulk Redirects, Page Rules, Transform Rules, Origin Rules, Cache Rules, Configuration Rules.
+   For each rule: its name, what it matches, what it does, and whether it is enabled.
+
+6. Workers and Pages
+   - Under the domain: Workers Routes. List each route pattern and the Worker it runs, or "none".
+   - Under the account: Workers & Pages. List every Worker or Pages project by name, with any custom domain attached to it.
+
+7. Email
+   - Email Routing: enabled or not; if enabled, how many routing addresses (count only, no addresses).
+
+8. Security and speed (only what is switched on)
+   - Security > WAF custom rules and rate limiting rules: count and names.
+   - Security > Bots: Bot Fight Mode on or off.
+   - Caching > Configuration: caching level and browser cache TTL.
+   - Speed: anything switched on that changes pages (Rocket Loader, Auto Minify, Early Hints).
+
+9. Recent changes
+   - Manage Account > Audit Log: the last 15 entries for nextpartitions.com: date, what changed, and who (name or email domain only). If the audit log is not available on this plan or role, say so.
+
+Report format: one section per number above, tables where asked, and "not available" or "none" where a page does not exist or is empty. End with:
+   a) a short list of anything that looked wrong, unusual or risky,
+   b) a list of pages you could not open and why,
+   c) one line confirming that you changed nothing.
+```
+
+Paste the report back to Claude Code. It decides how the installer directory gets its address (subdomain record, or the `/installers/` path through a Worker route).
