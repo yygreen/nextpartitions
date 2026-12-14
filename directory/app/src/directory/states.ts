@@ -1,5 +1,5 @@
-// The 50 states and DC, each with an installer hub at /installers/<slug>/. Installer profiles share that URL
-// space (/installers/<installer>/), so the database keeps installer slugs off state slugs (dir_reserved_slug).
+// The 50 states and DC, each with an installer hub at /<slug>/. Installer profiles share that URL
+// space (/<installer>/), so the database keeps installer slugs off state slugs (dir_reserved_slug).
 // New York state is 'new-york-state' because 'new-york' is the New York City area.
 export interface UsState { slug: string; code: string; name: string }
 

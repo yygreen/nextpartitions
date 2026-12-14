@@ -265,7 +265,7 @@ export function renderMessages(c: OutboxContext, cfg: Config): Message[] {
     }
     case 'application_approved': {
       toApplicant("You're listed with Next Partitions",
-        body('Hello,', `Your profile is live${inst ? `: ${cfg.siteUrl}/installers/${inst.slug}` : ''}. It shows the Verified label; your first completed job for one of our customers earns the Approved label.`,
+        body('Hello,', `Your profile is live${inst ? `: ${cfg.siteUrl}/${inst.slug}/` : ''}. It shows the Verified label; your first completed job for one of our customers earns the Approved label.`,
           p.note ? String(p.note) : null,
           `Job requests arrive by email and in your portal: ${portal}. Please keep your rates and service area up to date there.`,
           sign(FOOT_INSTALLER)))

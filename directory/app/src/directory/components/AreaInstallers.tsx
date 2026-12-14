@@ -3,7 +3,7 @@ import type { Area, Installer } from '../types'
 import { InstallerCard } from './InstallerCard'
 import { Disclaimer } from './ui'
 
-// The installer section of an /installers/<state>/<city>/ page, below the configure step.
+// The installer section of a /<state>/<city>/ page, below the configure step.
 export function AreaInstallers({ area, installers }: { area: Area; installers: Installer[] }) {
   const rows = [...installers].sort((a, b) => b.installs - a.installs || (b.rating ?? 0) - (a.rating ?? 0))
   return (

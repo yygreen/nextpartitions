@@ -10,31 +10,36 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as InstallersIndexRouteImport } from './routes/installers/index'
-import { Route as InstallersInstallerRouteImport } from './routes/installers/$installer'
-import { Route as InstallersApplyRouteImport } from './routes/installers/apply'
+import { Route as InstallerRouteImport } from './routes/$installer'
+import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as InstallerAreaRouteImport } from './routes/$installer_.$area'
+import { Route as InstallersSplatRouteImport } from './routes/installers.$'
 import { Route as PortalIndexRouteImport } from './routes/portal/index'
 import { Route as QuoteTokenRouteImport } from './routes/quote/$token'
-import { Route as InstallersInstallerAreaRouteImport } from './routes/installers/$installer_.$area'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InstallersIndexRoute = InstallersIndexRouteImport.update({
-  id: '/installers/',
-  path: '/installers/',
+const InstallerRoute = InstallerRouteImport.update({
+  id: '/$installer',
+  path: '/$installer',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InstallersInstallerRoute = InstallersInstallerRouteImport.update({
-  id: '/installers/$installer',
-  path: '/installers/$installer',
+const ApplyRoute = ApplyRouteImport.update({
+  id: '/apply',
+  path: '/apply',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InstallersApplyRoute = InstallersApplyRouteImport.update({
-  id: '/installers/apply',
-  path: '/installers/apply',
+const InstallerAreaRoute = InstallerAreaRouteImport.update({
+  id: '/$installer_/$area',
+  path: '/$installer/$area',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstallersSplatRoute = InstallersSplatRouteImport.update({
+  id: '/installers/$',
+  path: '/installers/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortalIndexRoute = PortalIndexRouteImport.update({
@@ -47,78 +52,73 @@ const QuoteTokenRoute = QuoteTokenRouteImport.update({
   path: '/quote/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InstallersInstallerAreaRoute = InstallersInstallerAreaRouteImport.update({
-  id: '/installers/$installer_/$area',
-  path: '/installers/$installer/$area',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/installers/$installer': typeof InstallersInstallerRoute
-  '/installers/apply': typeof InstallersApplyRoute
+  '/$installer': typeof InstallerRoute
+  '/apply': typeof ApplyRoute
+  '/$installer/$area': typeof InstallerAreaRoute
+  '/installers/$': typeof InstallersSplatRoute
   '/quote/$token': typeof QuoteTokenRoute
-  '/installers/': typeof InstallersIndexRoute
   '/portal/': typeof PortalIndexRoute
-  '/installers/$installer/$area': typeof InstallersInstallerAreaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/installers/$installer': typeof InstallersInstallerRoute
-  '/installers/apply': typeof InstallersApplyRoute
+  '/$installer': typeof InstallerRoute
+  '/apply': typeof ApplyRoute
+  '/$installer/$area': typeof InstallerAreaRoute
+  '/installers/$': typeof InstallersSplatRoute
   '/quote/$token': typeof QuoteTokenRoute
-  '/installers': typeof InstallersIndexRoute
   '/portal': typeof PortalIndexRoute
-  '/installers/$installer/$area': typeof InstallersInstallerAreaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/installers/$installer': typeof InstallersInstallerRoute
-  '/installers/apply': typeof InstallersApplyRoute
+  '/$installer': typeof InstallerRoute
+  '/apply': typeof ApplyRoute
+  '/$installer_/$area': typeof InstallerAreaRoute
+  '/installers/$': typeof InstallersSplatRoute
   '/quote/$token': typeof QuoteTokenRoute
-  '/installers/': typeof InstallersIndexRoute
   '/portal/': typeof PortalIndexRoute
-  '/installers/$installer_/$area': typeof InstallersInstallerAreaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/installers/$installer'
-    | '/installers/apply'
+    | '/$installer'
+    | '/apply'
+    | '/$installer/$area'
+    | '/installers/$'
     | '/quote/$token'
-    | '/installers/'
     | '/portal/'
-    | '/installers/$installer/$area'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/installers/$installer'
-    | '/installers/apply'
+    | '/$installer'
+    | '/apply'
+    | '/$installer/$area'
+    | '/installers/$'
     | '/quote/$token'
-    | '/installers'
     | '/portal'
-    | '/installers/$installer/$area'
   id:
     | '__root__'
     | '/'
-    | '/installers/$installer'
-    | '/installers/apply'
+    | '/$installer'
+    | '/apply'
+    | '/$installer_/$area'
+    | '/installers/$'
     | '/quote/$token'
-    | '/installers/'
     | '/portal/'
-    | '/installers/$installer_/$area'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  InstallersInstallerRoute: typeof InstallersInstallerRoute
-  InstallersApplyRoute: typeof InstallersApplyRoute
+  InstallerRoute: typeof InstallerRoute
+  ApplyRoute: typeof ApplyRoute
+  InstallerAreaRoute: typeof InstallerAreaRoute
+  InstallersSplatRoute: typeof InstallersSplatRoute
   QuoteTokenRoute: typeof QuoteTokenRoute
-  InstallersIndexRoute: typeof InstallersIndexRoute
   PortalIndexRoute: typeof PortalIndexRoute
-  InstallersInstallerAreaRoute: typeof InstallersInstallerAreaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -130,25 +130,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/installers/': {
-      id: '/installers/'
-      path: '/installers'
-      fullPath: '/installers/'
-      preLoaderRoute: typeof InstallersIndexRouteImport
+    '/$installer': {
+      id: '/$installer'
+      path: '/$installer'
+      fullPath: '/$installer'
+      preLoaderRoute: typeof InstallerRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/installers/$installer': {
-      id: '/installers/$installer'
-      path: '/installers/$installer'
-      fullPath: '/installers/$installer'
-      preLoaderRoute: typeof InstallersInstallerRouteImport
+    '/apply': {
+      id: '/apply'
+      path: '/apply'
+      fullPath: '/apply'
+      preLoaderRoute: typeof ApplyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/installers/apply': {
-      id: '/installers/apply'
-      path: '/installers/apply'
-      fullPath: '/installers/apply'
-      preLoaderRoute: typeof InstallersApplyRouteImport
+    '/$installer_/$area': {
+      id: '/$installer_/$area'
+      path: '/$installer/$area'
+      fullPath: '/$installer/$area'
+      preLoaderRoute: typeof InstallerAreaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/installers/$': {
+      id: '/installers/$'
+      path: '/installers/$'
+      fullPath: '/installers/$'
+      preLoaderRoute: typeof InstallersSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portal/': {
@@ -165,24 +172,17 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuoteTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/installers/$installer_/$area': {
-      id: '/installers/$installer_/$area'
-      path: '/installers/$installer/$area'
-      fullPath: '/installers/$installer/$area'
-      preLoaderRoute: typeof InstallersInstallerAreaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  InstallersInstallerRoute: InstallersInstallerRoute,
-  InstallersApplyRoute: InstallersApplyRoute,
+  InstallerRoute: InstallerRoute,
+  ApplyRoute: ApplyRoute,
+  InstallerAreaRoute: InstallerAreaRoute,
+  InstallersSplatRoute: InstallersSplatRoute,
   QuoteTokenRoute: QuoteTokenRoute,
-  InstallersIndexRoute: InstallersIndexRoute,
   PortalIndexRoute: PortalIndexRoute,
-  InstallersInstallerAreaRoute: InstallersInstallerAreaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

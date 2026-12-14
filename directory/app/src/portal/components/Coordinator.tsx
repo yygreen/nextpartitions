@@ -417,7 +417,7 @@ function QuoteCard({ jobId }: { jobId: string }) {
   if (!q) return null
   const form = f ?? { ref: q.quoteRef ?? '', parts: q.partitionsCents ? String(q.partitionsCents / 100) : '', freight: q.freightCents ? String(q.freightCents / 100) : '',
     tax: q.taxNote ?? '', until: q.validUntil ?? '' }
-  const link = typeof location !== 'undefined' ? new URL(quoteHref(q.token), location.href).toString() : `https://nextpartitions.com/quote/${q.token}`
+  const link = typeof location !== 'undefined' ? new URL(quoteHref(q.token), location.href).toString() : `https://installers.nextpartitions.com/quote/${q.token}`
   const done = (s: string | null, label: string) => s && <li>{label}</li>
   return (
     <Card title="Customer quote page">

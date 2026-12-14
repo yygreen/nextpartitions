@@ -6,20 +6,21 @@ type Mode = 'app' | 'static'
 let mode: Mode = 'app'
 export const setLinkMode = (m: Mode) => { mode = m }
 
-const CONFIGURATOR = import.meta.env.VITE_CONFIGURATOR_URL ?? 'https://nextpartitions.com/get-a-quote'
+const CONFIGURATOR = import.meta.env.VITE_CONFIGURATOR_URL ?? 'https://nextpartitions.com/configurator'
 
-export const homeHref = () => (mode === 'app' ? '/' : '#/')
-// The directory lives under /installers/ (kept apart from the main site's /service-area/[city]/ buy pages):
-// /installers/ (all states), /installers/<state>/ (hub), /installers/<state>/<city>/ (area), /installers/<installer>/ (profile).
-export const installersHref = () => (mode === 'app' ? '/installers/' : '#/service-area')
-export const stateHref = (state: string) => (mode === 'app' ? `/installers/${state}/` : `#/state/${state}`)
-export const areaHref = (state: string, area: string) => (mode === 'app' ? `/installers/${state}/${area}/` : `#/area/${area}`)
-export const installerHref = (slug: string) => (mode === 'app' ? `/installers/${slug}/` : `#/installer/${slug}`)
-export const applyHref = () => (mode === 'app' ? '/installers/apply/' : '#/apply')
+// 'Home' is the main site (the shop); the directory sits on its own subdomain.
+export const homeHref = () => (mode === 'app' ? 'https://nextpartitions.com/' : '#/')
+// The directory lives on installers.nextpartitions.com (kept apart from the main site's /service-area/[city]/ buy pages):
+// / (all states), /<state>/ (hub), /<state>/<city>/ (area), /<installer>/ (profile), /apply/, /portal/, /quote/<token>.
+export const installersHref = () => (mode === 'app' ? '/' : '#/service-area')
+export const stateHref = (state: string) => (mode === 'app' ? `/${state}/` : `#/state/${state}`)
+export const areaHref = (state: string, area: string) => (mode === 'app' ? `/${state}/${area}/` : `#/area/${area}`)
+export const installerHref = (slug: string) => (mode === 'app' ? `/${slug}/` : `#/installer/${slug}`)
+export const applyHref = () => (mode === 'app' ? '/apply/' : '#/apply')
 // The portal's sample switches role with ?as=coordinator (app) or its own route (preview).
 export const portalHref = (as: 'installer' | 'coordinator' = 'installer') =>
   mode === 'app' ? (as === 'coordinator' ? '/portal/?as=coordinator' : '/portal/') : (as === 'coordinator' ? '#/portal/coordinator' : '#/portal')
-export const quoteHref = (token: string) => (mode === 'app' ? `/quote/${token}` : `#/quote/${token}`)
+export const quoteHref = (token: string) => (mode === 'app' ? `/quote/${token}/` : `#/quote/${token}`)
 
 // "Price with Acme" on an area page: same page, configure step, installer pre-selected.
 export const priceWithHref = (area: { slug: string; stateSlug: string }, slug: string) => `${areaHref(area.stateSlug, area.slug)}?installer=${slug}#configure`

@@ -22,7 +22,7 @@ export const inviteInstallerLogin = createServerFn({ method: 'POST' })
     if (!installer) throw new Error('Installer not found')
     if (installer.user_id) throw new Error('This installer already has a login')
 
-    const site = process.env.SITE_URL ?? 'https://nextpartitions.com'
+    const site = process.env.SITE_URL ?? 'https://installers.nextpartitions.com'
     const { data: invited, error } = await admin.auth.admin.inviteUserByEmail(data.email, { redirectTo: `${site}/portal/` })
     if (error || !invited.user) throw new Error(error?.message ?? 'Could not send the invite')
     const linked = await admin.from('dir_installers').update({ user_id: invited.user.id }).eq('id', installer.id)

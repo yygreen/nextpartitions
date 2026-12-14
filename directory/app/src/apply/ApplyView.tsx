@@ -8,7 +8,7 @@ import {
   type ApplicationForm,
 } from './form'
 
-// /installers/apply/: the installer application (design: prototypes/installer-apply.html), form first. Four short
+// /apply/: the installer application (design: prototypes/installer-apply.html), form first. Four short
 // steps; rates are set later in the installer portal, and anything else we need comes up in vetting.
 const WRAP = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'
 const INPUT = 'font-normal border border-border bg-card px-3 min-h-11 w-full aria-[invalid=true]:border-red-700'

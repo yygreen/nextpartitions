@@ -64,5 +64,5 @@ export const getInstallersLink = createServerFn({ method: 'GET' })
   .handler(async ({ data }) => {
     const { db } = repo()
     const area = await db.area(data.area)
-    return area?.published ? { href: `/installers/${area.stateSlug}/${area.slug}/`, label: `Installers in ${area.shortName}` } : null
+    return area?.published ? { href: `https://installers.nextpartitions.com/${area.stateSlug}/${area.slug}/`, label: `Installers in ${area.shortName}` } : null
   })

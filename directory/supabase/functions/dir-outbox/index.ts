@@ -9,7 +9,7 @@
 //   RESEND_API_KEY     with EMAIL_PROVIDER=resend
 //   EMAIL_FROM         e.g. "Next Partitions <sales@nextpartitions.com>" (a domain verified with the provider)
 //   COORDINATOR_EMAIL  the job coordinator's inbox
-//   SITE_URL           e.g. https://nextpartitions.com (links in the emails)
+//   SITE_URL           e.g. https://installers.nextpartitions.com (links in the emails)
 //   SITE_PHONE         default 1-833-997-7489
 //   TIME_ZONE          default America/Chicago (the pilot area)
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are set by Supabase.
@@ -40,7 +40,7 @@ async function send(m: Message, key: string) {
 Deno.serve(async () => {
   const db = createClient(env('SUPABASE_URL')!, env('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } })
   const cfg = {
-    siteUrl: env('SITE_URL', 'https://nextpartitions.com')!.replace(/\/$/, ''),
+    siteUrl: env('SITE_URL', 'https://installers.nextpartitions.com')!.replace(/\/$/, ''),
     coordinatorEmail: env('COORDINATOR_EMAIL', '')!,
     phone: env('SITE_PHONE', '1-833-997-7489')!,
     timeZone: env('TIME_ZONE', 'America/Chicago')!,
