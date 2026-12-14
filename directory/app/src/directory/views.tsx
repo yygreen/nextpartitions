@@ -72,23 +72,24 @@ const LICENSE_HEADLINE: Record<NonNullable<NonNullable<StateHubData['info']>['li
 // the authority to confirm with (content principles in CLAUDE.md). Never implies a permit is needed to buy.
 function StateRules({ name, info }: { name: string; info: StateHubData['info'] }) {
   return (
-    <section aria-labelledby="rules" className="bg-card border border-border rounded-lg p-5 grid gap-2">
+    <section aria-labelledby="rules" className="bg-card border border-border rounded-lg p-6 sm:p-8 grid gap-4">
       <h2 id="rules" className="text-xl font-bold">Who may install partitions in {name}</h2>
       {info?.licenseSummary ? (
         <>
-          {info.licenseStatus && <p className="font-semibold">{LICENSE_HEADLINE[info.licenseStatus]}</p>}
-          <p>{info.licenseSummary}</p>
-          {info.licenseLaw && <p className="text-sm"><b>Law:</b> {info.licenseLawUrl ? <a className="underline" href={info.licenseLawUrl} rel="nofollow noopener" target="_blank">{info.licenseLaw}</a> : info.licenseLaw}</p>}
-          <p className="text-sm text-muted-foreground">
+          <p className="max-w-[75ch]">
+            {info.licenseStatus && <b>{LICENSE_HEADLINE[info.licenseStatus]}. </b>}
+            {info.licenseSummary} We check every listed installer's insurance, registration and references.
+          </p>
+          <p className="text-sm text-muted-foreground max-w-[90ch]">
+            {info.licenseLaw && <>Law: {info.licenseLawUrl ? <a className="underline" href={info.licenseLawUrl} rel="nofollow noopener" target="_blank">{info.licenseLaw}</a> : info.licenseLaw} · </>}
             {info.licenseSourceUrl && <><a className="underline" href={info.licenseSourceUrl} rel="nofollow noopener" target="_blank">Source</a> · </>}
             {info.licenseChecked && <>Last checked {info.licenseChecked} · </>}
             Confirm with {info.licenseAuthority ?? `the ${name} contractor licensing authority`}. Cities and school districts may add their own registration rules. You don't need a permit to buy partitions.
           </p>
         </>
       ) : (
-        <p>Buying partitions doesn't need a permit. Installers may need a state or city contractor license or registration; we check this for every installer we list.</p>
+        <p className="max-w-[75ch]">Buying partitions doesn't need a permit. Installers may need a state or city contractor license or registration; we check this for every installer we list, along with insurance and references.</p>
       )}
-      <p className="text-sm">We check every listed installer's insurance, registration and references.</p>
     </section>
   )
 }
