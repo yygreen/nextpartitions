@@ -4,13 +4,13 @@ import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from '@
 import css from '../styles.css?url'
 import { SiteChrome } from '../shell/SiteChrome'
 
-// Standalone shell only. On merge, the live site's own root layout (header, footer, fonts) replaces this.
+// Fonts, the style-bold class and the header and footer match the main site's root layout.
 export const Route = createRootRoute({
   head: () => ({
     meta: [{ charSet: 'utf-8' }, { name: 'viewport', content: 'width=device-width, initial-scale=1' }],
     links: [
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' },
+      { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap' },
       { rel: 'stylesheet', href: css },
     ],
   }),
@@ -29,7 +29,7 @@ function Chrome({ children }: { children: ReactNode }) {
 
 function Document({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className="style-bold">
       <head><HeadContent /></head>
       <body className="pb-20 sm:pb-0">{children}<Scripts /></body>
     </html>
