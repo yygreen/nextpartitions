@@ -51,11 +51,52 @@ function draw(name, W, H, { city, state, lat, lng }) {
 `
 }
 
+// A state page's drawing: the state's outline with every city that has a page, each dot and name a link to that
+// city's page. Names are placed where they don't run into each other; a name with no free spot is left off (its dot
+// still links, and the page lists every city under the drawing).
+function drawState(name, W, H, state, cities) {
+  const st = STATES.find((f) => f.properties.name === state)
+  if (!st) throw new Error(`no outline for state "${state}"`)
+  const big = W > 400, pad = big ? 70 : 46, fs = big ? 15 : 13, r = big ? 6 : 5
+  const proj = geoMercator().fitExtent([[pad, 16], [W - pad, H - 16]], st)
+  const path = geoPath(proj)
+  const pts = cities.map((c) => ({ ...c, xy: proj([c.lng, c.lat]) }))
+  const boxes = pts.map(({ xy: [x, y] }) => [x - r - 2, y - r - 2, x + r + 2, y + r + 2])
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]
+  const labels = pts.map((p, i) => {
+    const [x, y] = p.xy, tw = p.name.length * fs * 0.58, g = r + 6
+    const spots = [
+      ['start', x + g, y + fs * 0.35, [x + g, y - fs * 0.6, x + g + tw, y + fs * 0.6]],
+      ['end', x - g, y + fs * 0.35, [x - g - tw, y - fs * 0.6, x - g, y + fs * 0.6]],
+      ['middle', x, y - g - 2, [x - tw / 2, y - g - fs - 2, x + tw / 2, y - g]],
+      ['middle', x, y + g + fs, [x - tw / 2, y + g, x + tw / 2, y + g + fs + 2]],
+    ]
+    const ok = spots.find(([, , , b]) => b[0] > 2 && b[2] < W - 2 && b[1] > 2 && b[3] < H - 2 && !boxes.some((o, j) => j !== i && hit(b, o)))
+    if (ok) boxes.push(ok[3])
+    return ok
+  })
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="np-state-map" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="${esc(state)}: cities with their own page" font-family="${FONT}">
+<defs><pattern id="hatch-${name}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="${C.struct}"/><line x1="0" y1="0" x2="0" y2="8" stroke="${C.hatch}" stroke-width="1.5"/></pattern></defs>
+<path d="${r1(path(st))}" fill="url(#hatch-${name})" stroke="${C.ink}" stroke-width="1.5" stroke-linejoin="round"/>
+${pts.map((p, i) => { const [x, y] = p.xy, l = labels[i]; return `<a href="/service-area/${p.slug}"><title>Bathroom partitions in ${esc(p.name)}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r + 9}" fill="transparent"/><circle class="np-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${C.orange}" stroke="#ffffff" stroke-width="2"/>${l ? `<text x="${l[1].toFixed(1)}" y="${l[2].toFixed(1)}" text-anchor="${l[0]}" font-size="${fs}" font-weight="700" fill="${C.ink}" stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${esc(p.name)}</text>` : ''}</a>` }).join('\n')}
+</svg>
+`
+}
+
+const byState = {}, hubs = []
 for (const f of readdirSync(PAGES).filter((x) => /^service-area_.+\.md$/.test(x))) {
   const fm = Object.fromEntries(readFileSync(`${PAGES}/${f}`, 'utf8').match(/^---\n([\s\S]*?)\n---/)[1].split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]))
+  if (fm.hub === 'state') { hubs.push([f.replace(/^service-area_|\.md$/g, ''), fm.state]); continue }
   if (!fm.lat || !fm.lng) { console.log('skipped (no lat/lng):', f); continue }
+  ;(byState[fm.state] ||= []).push({ name: fm.city, slug: f.replace(/^service-area_|\.md$/g, ''), lat: +fm.lat, lng: +fm.lng })
   const slug = f.replace(/^service-area_|\.md$/g, ''), d = { city: fm.city, state: fm.state, lat: +fm.lat, lng: +fm.lng }
   writeFileSync(`${OUT}/city-${slug}.svg`, draw(`city-${slug}`, 780, 400, d))
   writeFileSync(`${OUT}/city-${slug}-m.svg`, draw(`city-${slug}-m`, 360, 300, d))
   console.log('wrote city-' + slug, (readFileSync(`${OUT}/city-${slug}.svg`).length / 1024).toFixed(0) + ' KB')
+}
+for (const [slug, state] of hubs) {
+  const cities = (byState[state] || []).sort((a, b) => a.name.localeCompare(b.name))
+  writeFileSync(`${OUT}/state-${slug}.svg`, drawState(`state-${slug}`, 640, 460, state, cities))
+  writeFileSync(`${OUT}/state-${slug}-m.svg`, drawState(`state-${slug}-m`, 360, 300, state, cities))
+  console.log('wrote state-' + slug, cities.length + ' cities')
 }
