@@ -42,6 +42,8 @@ Working notes for the nextpartitions.com redesign and the installer directory. R
 
 ## Client relationship
 
+- **AMP Partitions (told 2026-12-14):** Abe Gold's own installation company. He has a full archive of AMP's installation photos that may be used on the site (material, industry, city and mounting pages, a projects page, blog). Captions say "Installed by AMP Partitions", never that Next Partitions installed. Open: where the archive is, labels per photo, and (lawyer) how common ownership is disclosed if AMP is listed in the installer directory.
+
 - The client (Abe Gold) will consider renewing for a full year if the first month goes well. Aim to overdeliver in month one: visible shipped work every week, and success measures agreed at onboarding with a day-30 review.
 
 ## Prototype pages (claude.ai artifacts)
