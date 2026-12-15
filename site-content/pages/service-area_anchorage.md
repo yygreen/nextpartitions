@@ -1,8 +1,8 @@
 ---
 url: /service-area/anchorage
-title: Bathroom Partitions in Anchorage, AK | Next Partitions
+title: Buy Bathroom Partitions in Anchorage, AK | Next Partitions
 meta: Commercial bathroom partitions delivered to Anchorage job sites. Price your restroom, pick a material and see the Anchorage building rules that apply.
-h1: Bathroom Partitions in Anchorage
+h1: Buy Bathroom Partitions in Anchorage
 city: Anchorage
 state: Alaska
 lat: 61.1743
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions anchorage, toilet partitions anchorage,
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Anchorage
+# Buy Bathroom Partitions in Anchorage
 
 Commercial bathroom partitions for Anchorage offices, schools, clinics and air cargo warehouses, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are Anchorage's minimums for the whole building, and at least one stall in
 
 To find your building's capacity, Anchorage's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Anchorage
+## Installing toilet partitions in Anchorage
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Anchorage](/installers/alaska/anchorage) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Airport, air cargo and military buildings:** HDPE or phenolic where restrooms take hard use around the clock, stainless steel in public terminals.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Anchorage and nearby cities
+## Restroom partitions delivered to Anchorage and nearby cities
 
 Toilet partitions for Anchorage ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

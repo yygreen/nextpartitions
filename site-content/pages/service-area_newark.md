@@ -1,8 +1,8 @@
 ---
 url: /service-area/newark
-title: Bathroom Partitions in Newark, NJ | Next Partitions
+title: Buy Bathroom Partitions in Newark, NJ | Next Partitions
 meta: Commercial bathroom partitions delivered to Newark job sites. Price your restroom, pick a material and see the New Jersey rules that apply in Newark.
-h1: Bathroom Partitions in Newark
+h1: Buy Bathroom Partitions in Newark
 city: Newark
 state: New Jersey
 lat: 40.7242
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions newark, toilet partitions newark, comme
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Newark
+# Buy Bathroom Partitions in Newark
 
 Commercial bathroom partitions for Newark offices, schools, college buildings and port warehouses, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building, for the number of people served. The 
 
 To find a building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room with tables and chairs at one per 15 square feet and a classroom at one per 20, and a restaurant is never counted below its number of seats.
 
-## Installation in Newark
+## Installing toilet partitions in Newark
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Newark](/installers/new-jersey/newark) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **College and hospital buildings:** phenolic or solid plastic in busy public restrooms, with extra-privacy stalls where the owner asks for them.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Newark and nearby cities
+## Restroom partitions delivered to Newark and nearby cities
 
 Toilet partitions for Newark ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

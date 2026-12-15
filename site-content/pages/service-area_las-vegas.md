@@ -1,8 +1,8 @@
 ---
 url: /service-area/las-vegas
-title: Bathroom Partitions in Las Vegas, NV | Next Partitions
+title: Buy Bathroom Partitions in Las Vegas, NV | Next Partitions
 meta: Commercial bathroom partitions delivered to Las Vegas job sites. Price your restroom, pick a material for the desert climate and see the rules that apply.
-h1: Bathroom Partitions in Las Vegas
+h1: Buy Bathroom Partitions in Las Vegas
 city: Las Vegas
 state: Nevada
 lat: 36.2335
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions las vegas, toilet partitions las vegas,
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Las Vegas
+# Buy Bathroom Partitions in Las Vegas
 
 Commercial bathroom partitions for Las Vegas hotels, casinos, restaurants and schools, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building. Urinals are optional: in each restroo
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Las Vegas
+## Installing toilet partitions in Las Vegas
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Las Vegas](/installers/nevada/las-vegas) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels, casinos and convention venues:** finishes that match the property in guest-facing restrooms, HDPE or phenolic where crowds and round-the-clock cleaning are hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Las Vegas and nearby cities
+## Restroom partitions delivered to Las Vegas and nearby cities
 
 Toilet partitions for Las Vegas ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

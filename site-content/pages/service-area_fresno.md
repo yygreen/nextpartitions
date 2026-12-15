@@ -1,8 +1,8 @@
 ---
 url: /service-area/fresno
-title: Bathroom Partitions in Fresno, CA | Next Partitions
+title: Buy Bathroom Partitions in Fresno, CA | Next Partitions
 meta: Commercial bathroom partitions delivered to Fresno job sites. Price your restroom in five questions and see the California and city rules that apply.
-h1: Bathroom Partitions in Fresno
+h1: Buy Bathroom Partitions in Fresno
 city: Fresno
 state: California
 state_url: /service-area/california
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions fresno, toilet partitions fresno, comme
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Fresno
+# Buy Bathroom Partitions in Fresno
 
 Commercial bathroom partitions for Fresno schools, hospitals, packing houses and distribution centers, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for new buildings, additions and changes of use that bring in
 
 To find your building's capacity, California's plumbing rules count an office at one person per 150 square feet of floor, and a restaurant dining room or a classroom at one per 30 square feet. Your architect or City of Fresno Building and Safety sets the final number.
 
-## Installation in Fresno
+## Installing toilet partitions in Fresno
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Fresno](/installers/california/fresno) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Packing houses and food processors:** solid plastic (HDPE) or stainless steel for restrooms that are washed down every day.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Fresno and nearby cities
+## Restroom partitions delivered to Fresno and nearby cities
 
 Toilet partitions for Fresno ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

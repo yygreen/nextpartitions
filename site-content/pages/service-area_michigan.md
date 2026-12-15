@@ -1,15 +1,15 @@
 ---
 url: /service-area/michigan
-title: Bathroom Partitions in Michigan | Next Partitions
+title: Buy Bathroom Partitions in Michigan | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Michigan. Pick your city: Detroit, Grand Rapids.
-h1: Bathroom Partitions in Michigan
+h1: Buy Bathroom Partitions in Michigan
 hub: state
 state: Michigan
 primary_keyword: bathroom partitions michigan
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Michigan
+# Buy Bathroom Partitions in Michigan
 
 Next Partitions delivers commercial bathroom partitions to job sites across Michigan. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

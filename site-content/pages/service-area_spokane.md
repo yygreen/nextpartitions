@@ -1,8 +1,8 @@
 ---
 url: /service-area/spokane
-title: Bathroom Partitions in Spokane, WA | Next Partitions
+title: Buy Bathroom Partitions in Spokane, WA | Next Partitions
 meta: Commercial bathroom partitions delivered to Spokane job sites. Price your restroom, pick a material for the room and see the Spokane rules that apply.
-h1: Bathroom Partitions in Spokane
+h1: Buy Bathroom Partitions in Spokane
 city: Spokane
 state: Washington
 state_url: /service-area/washington
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions spokane, toilet partitions spokane, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Spokane
+# Buy Bathroom Partitions in Spokane
 
 Commercial bathroom partitions for Spokane schools, hospitals and clinics, university buildings and restaurants, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ Small businesses may be allowed one shared restroom: up to 25 people in an offic
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor and a restaurant dining room at one per 15 square feet. A school is counted at one student per 100 square feet of the whole building. Your architect or the Spokane Development Services Center sets the final number.
 
-## Installation in Spokane
+## Installing toilet partitions in Spokane
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Spokane](/installers/washington/spokane) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, medical offices and university buildings:** phenolic or stainless steel where restrooms are cleaned often, with accessible stalls in every room.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Spokane and nearby cities
+## Restroom partitions delivered to Spokane and nearby cities
 
 Toilet partitions for Spokane ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

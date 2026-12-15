@@ -1,8 +1,8 @@
 ---
 url: /service-area/mesa
-title: Bathroom Partitions in Mesa, AZ | Next Partitions
+title: Buy Bathroom Partitions in Mesa, AZ | Next Partitions
 meta: Commercial bathroom partitions delivered to Mesa job sites. Price your restroom, pick a material for the desert climate and see the rules that apply.
-h1: Bathroom Partitions in Mesa
+h1: Buy Bathroom Partitions in Mesa
 city: Mesa
 state: Arizona
 state_url: /service-area/arizona
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions mesa, toilet partitions mesa, commercia
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Mesa
+# Buy Bathroom Partitions in Mesa
 
 Commercial bathroom partitions for Mesa schools, medical offices, manufacturing plants and ballparks, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, Mesa's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Mesa Development Services sets the final number.
 
-## Installation in Mesa
+## Installing toilet partitions in Mesa
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Mesa](/installers/arizona/mesa) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Ballparks, sports complexes and recreation centers:** HDPE or phenolic in restrooms that take game-day crowds and are hosed down afterwards.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Mesa and nearby cities
+## Restroom partitions delivered to Mesa and nearby cities
 
 Toilet partitions for Mesa ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

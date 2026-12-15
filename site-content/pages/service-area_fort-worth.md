@@ -1,8 +1,8 @@
 ---
 url: /service-area/fort-worth
-title: Bathroom Partitions in Fort Worth, TX | Next Partitions
+title: Buy Bathroom Partitions in Fort Worth, TX | Next Partitions
 meta: Commercial bathroom partitions delivered to Fort Worth job sites. Price your restroom, pick the right material and see the Fort Worth and Texas rules.
-h1: Bathroom Partitions in Fort Worth
+h1: Buy Bathroom Partitions in Fort Worth
 city: Fort Worth
 state: Texas
 state_url: /service-area/texas
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions fort worth, toilet partitions fort wort
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Fort Worth
+# Buy Bathroom Partitions in Fort Worth
 
 Commercial bathroom partitions for Fort Worth offices, schools, restaurants and distribution centers, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building. Where a building or tenant space hold
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Fort Worth Development Services sets the final number.
 
-## Installation in Fort Worth
+## Installing toilet partitions in Fort Worth
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Fort Worth](/installers/texas/fort-worth) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Arenas, event halls and Stockyards venues:** HDPE or phenolic for restrooms that take big crowds and frequent washdown.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Fort Worth and nearby cities
+## Restroom partitions delivered to Fort Worth and nearby cities
 
 Toilet partitions for Fort Worth ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

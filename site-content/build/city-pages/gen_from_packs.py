@@ -41,16 +41,16 @@ def write_hubs():
         names = [c['name'] for c in cs]
         open(R('site-content/pages/service-area_%s.md' % sslug), 'w').write(f'''---
 url: /service-area/{sslug}
-title: Bathroom Partitions in {state} | Next Partitions
+title: Buy Bathroom Partitions in {state} | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across {state}. Pick your city: {', '.join(names[:6])}{' and more' if len(names) > 6 else ''}.
-h1: Bathroom Partitions in {state}
+h1: Buy Bathroom Partitions in {state}
 hub: state
 state: {state}
 primary_keyword: bathroom partitions {state.lower()}
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in {state}
+# Buy Bathroom Partitions in {state}
 
 Next Partitions delivers commercial bathroom partitions to job sites across {state}. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 
@@ -207,9 +207,9 @@ def page(slug):
     fire = ', the fire-safety rule for solid plastic partitions' if g('fire_bullet') else ''
     t = f'''---
 url: /service-area/{slug}
-title: Bathroom Partitions {prep} {city}{'' if ',' in city else ', ' + st} | Next Partitions
+title: Buy Bathroom Partitions {prep} {city}{'' if ',' in city else ', ' + st} | Next Partitions
 meta: {C['meta']}
-h1: Bathroom Partitions {prep} {city}
+h1: Buy Bathroom Partitions {prep} {city}
 city: {city}
 state: {state}
 {('state_url: ' + hub_url + chr(10)) if hub_url else ''}lat: {b['lat']}
@@ -219,7 +219,7 @@ secondary_keywords: [restroom partitions {city.lower().replace(',', '')}, toilet
 date: 2026-11-24
 ---
 
-# Bathroom Partitions {prep} {city}
+# Buy Bathroom Partitions {prep} {city}
 
 {C['lead']}
 
@@ -254,7 +254,7 @@ Rules change, so confirm your project with {office} or your architect. The acces
 
 {g('capacity')}
 
-## Installation {prep} {city}
+## Installing toilet partitions {prep} {city}
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers {prep} {city}]({inst}) lists local installers, and you can ask for their prices in your quote request.
 
@@ -273,7 +273,7 @@ How tax applies depends on your contract, so confirm with {g('tax_confirm')}.
 {C.get('buyers_extra') or ''}
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to {city} and nearby cities
+## Restroom partitions delivered to {city} and nearby cities
 
 Toilet partitions for {city} ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

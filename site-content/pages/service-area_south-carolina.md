@@ -1,15 +1,15 @@
 ---
 url: /service-area/south-carolina
-title: Bathroom Partitions in South Carolina | Next Partitions
+title: Buy Bathroom Partitions in South Carolina | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across South Carolina. Pick your city: Charleston, Columbia.
-h1: Bathroom Partitions in South Carolina
+h1: Buy Bathroom Partitions in South Carolina
 hub: state
 state: South Carolina
 primary_keyword: bathroom partitions south carolina
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in South Carolina
+# Buy Bathroom Partitions in South Carolina
 
 Next Partitions delivers commercial bathroom partitions to job sites across South Carolina. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

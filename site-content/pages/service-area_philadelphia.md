@@ -1,8 +1,8 @@
 ---
 url: /service-area/philadelphia
-title: Bathroom Partitions in Philadelphia, PA | Next Partitions
+title: Buy Bathroom Partitions in Philadelphia, PA | Next Partitions
 meta: Commercial bathroom partitions delivered to Philadelphia job sites. Price your restroom, pick a material and see Philadelphia's own restroom rules.
-h1: Bathroom Partitions in Philadelphia
+h1: Buy Bathroom Partitions in Philadelphia
 city: Philadelphia
 state: Pennsylvania
 state_url: /service-area/pennsylvania
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions philadelphia, toilet partitions philade
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Philadelphia
+# Buy Bathroom Partitions in Philadelphia
 
 Commercial bathroom partitions for Philadelphia offices, schools, universities and hospitals, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building, and the men's figures show toilets on
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or L&I sets the final number.
 
-## Installation in Philadelphia
+## Installing toilet partitions in Philadelphia
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Philadelphia](/installers/pennsylvania/philadelphia) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Universities and hospitals:** phenolic or stainless steel for busy public restrooms, and full-height stalls where a shared all-gender room is planned.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Philadelphia and nearby cities
+## Restroom partitions delivered to Philadelphia and nearby cities
 
 Toilet partitions for Philadelphia ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

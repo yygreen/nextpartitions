@@ -1,8 +1,8 @@
 ---
 url: /service-area/omaha
-title: Bathroom Partitions in Omaha, NE | Next Partitions
+title: Buy Bathroom Partitions in Omaha, NE | Next Partitions
 meta: Commercial bathroom partitions delivered to Omaha job sites. Price your restroom, pick a material and see Omaha's own stall counts and restroom rules.
-h1: Bathroom Partitions in Omaha
+h1: Buy Bathroom Partitions in Omaha
 city: Omaha
 state: Nebraska
 lat: 41.2627
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions omaha, toilet partitions omaha, commerc
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Omaha
+# Buy Bathroom Partitions in Omaha
 
 Commercial bathroom partitions for Omaha offices, schools, hospitals and warehouses, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ The restaurant column also covers restaurants that serve alcohol with meals. Bar
 
 To find your building's capacity, Omaha's plumbing rules count a professional office at one person per 160 square feet, leaving out break rooms, lobbies and other shared areas. A restaurant is counted at one person per 15 square feet after taking out the kitchen, bar, restrooms and entries, and a school at one student per 35 square feet. Your architect or Omaha Permits and Inspections sets the final number.
 
-## Installation in Omaha
+## Installing toilet partitions in Omaha
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Omaha](/installers/nebraska/omaha) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals and medical campuses:** stainless steel or phenolic where restrooms are disinfected often.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Omaha and nearby cities
+## Restroom partitions delivered to Omaha and nearby cities
 
 Toilet partitions for Omaha ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

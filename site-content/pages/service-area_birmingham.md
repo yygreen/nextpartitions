@@ -1,8 +1,8 @@
 ---
 url: /service-area/birmingham
-title: Bathroom Partitions in Birmingham, AL | Next Partitions
+title: Buy Bathroom Partitions in Birmingham, AL | Next Partitions
 meta: Commercial bathroom partitions delivered to Birmingham job sites. Price your restroom, pick a material for Alabama humidity and see the city rules.
-h1: Bathroom Partitions in Birmingham
+h1: Buy Bathroom Partitions in Birmingham
 city: Birmingham
 state: Alabama
 state_url: /service-area/alabama
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions birmingham, toilet partitions birmingha
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Birmingham
+# Buy Bathroom Partitions in Birmingham
 
 Commercial bathroom partitions for Birmingham offices, hospitals, schools and manufacturing plants, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, Birmingham's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the Department of Planning, Engineering and Permits sets the final number.
 
-## Installation in Birmingham
+## Installing toilet partitions in Birmingham
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Birmingham](/installers/alabama/birmingham) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, clinics and university buildings:** phenolic or stainless steel where restrooms are cleaned many times a day, with accessible stalls in every room.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Birmingham and nearby cities
+## Restroom partitions delivered to Birmingham and nearby cities
 
 Toilet partitions for Birmingham ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

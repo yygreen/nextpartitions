@@ -1,8 +1,8 @@
 ---
 url: /service-area/san-francisco
-title: Bathroom Partitions in San Francisco, CA | Next Partitions
+title: Buy Bathroom Partitions in San Francisco, CA | Next Partitions
 meta: Commercial bathroom partitions delivered to San Francisco job sites. Price your restroom in five questions and see the California and city rules.
-h1: Bathroom Partitions in San Francisco
+h1: Buy Bathroom Partitions in San Francisco
 city: San Francisco
 state: California
 state_url: /service-area/california
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions san francisco, toilet partitions san fr
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in San Francisco
+# Buy Bathroom Partitions in San Francisco
 
 Commercial bathroom partitions for San Francisco offices, hotels, restaurants and hospitals, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ San Francisco applies these minimums to new buildings, first-time tenant build-o
 
 To find your building's capacity, San Francisco's plan checkers use the building code's floor-area figures. Your architect can ask to use the plumbing code's figures instead: one person per 150 square feet of office floor, and one per 30 square feet of restaurant dining room or classroom. Your architect or the San Francisco Department of Building Inspection sets the final number.
 
-## Installation in San Francisco
+## Installing toilet partitions in San Francisco
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in San Francisco](/installers/california/san-francisco) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels and event venues:** stainless steel or phenolic that stands up to heavy daily use.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to San Francisco and nearby cities
+## Restroom partitions delivered to San Francisco and nearby cities
 
 Toilet partitions for San Francisco ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

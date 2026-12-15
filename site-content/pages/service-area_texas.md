@@ -1,15 +1,15 @@
 ---
 url: /service-area/texas
-title: Bathroom Partitions in Texas | Next Partitions
+title: Buy Bathroom Partitions in Texas | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Texas. Pick your city: Austin, Corpus Christi, Dallas, El Paso, Fort Worth, Houston and more.
-h1: Bathroom Partitions in Texas
+h1: Buy Bathroom Partitions in Texas
 hub: state
 state: Texas
 primary_keyword: bathroom partitions texas
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Texas
+# Buy Bathroom Partitions in Texas
 
 Next Partitions delivers commercial bathroom partitions to job sites across Texas. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

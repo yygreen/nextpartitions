@@ -1,15 +1,15 @@
 ---
 url: /service-area/north-carolina
-title: Bathroom Partitions in North Carolina | Next Partitions
+title: Buy Bathroom Partitions in North Carolina | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across North Carolina. Pick your city: Charlotte, Durham, Greensboro, Raleigh.
-h1: Bathroom Partitions in North Carolina
+h1: Buy Bathroom Partitions in North Carolina
 hub: state
 state: North Carolina
 primary_keyword: bathroom partitions north carolina
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in North Carolina
+# Buy Bathroom Partitions in North Carolina
 
 Next Partitions delivers commercial bathroom partitions to job sites across North Carolina. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

@@ -1,8 +1,8 @@
 ---
 url: /service-area/lexington
-title: Bathroom Partitions in Lexington, KY | Next Partitions
+title: Buy Bathroom Partitions in Lexington, KY | Next Partitions
 meta: Commercial bathroom partitions delivered to Lexington job sites. Price your restroom, pick a material and see the Kentucky rules Lexington enforces.
-h1: Bathroom Partitions in Lexington
+h1: Buy Bathroom Partitions in Lexington
 city: Lexington
 state: Kentucky
 state_url: /service-area/kentucky
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions lexington, toilet partitions lexington,
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Lexington
+# Buy Bathroom Partitions in Lexington
 
 Commercial bathroom partitions for Lexington university buildings, hospitals, schools and horse farms, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ Kentucky's office figures are totals for the building. Its rules don't say how t
 
 To find your building's capacity, Kentucky's building rules count an office at one person per 100 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Lexington
+## Installing toilet partitions in Lexington
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Lexington](/installers/kentucky/lexington) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Horse farms, sales pavilions and racetracks:** solid plastic or phenolic for restrooms that are open to the weather or hosed down, with heavy-duty hardware for sale-day and race-day crowds.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Lexington and nearby cities
+## Restroom partitions delivered to Lexington and nearby cities
 
 Toilet partitions for Lexington ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

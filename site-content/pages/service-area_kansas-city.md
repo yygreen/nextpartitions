@@ -1,8 +1,8 @@
 ---
 url: /service-area/kansas-city
-title: Bathroom Partitions in Kansas City, MO | Next Partitions
+title: Buy Bathroom Partitions in Kansas City, MO | Next Partitions
 meta: Commercial bathroom partitions delivered to Kansas City job sites. Price your restroom, pick a material and see the city rules and tax that apply.
-h1: Bathroom Partitions in Kansas City
+h1: Buy Bathroom Partitions in Kansas City
 city: Kansas City
 state: Missouri
 state_url: /service-area/missouri
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions kansas city, toilet partitions kansas c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Kansas City
+# Buy Bathroom Partitions in Kansas City
 
 Commercial bathroom partitions for Kansas City offices, schools, distribution centers and sports venues, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building. Separate men's and women's rooms aren
 
 To find your building's capacity, Kansas City's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the City Planning and Development Department sets the final number.
 
-## Installation in Kansas City
+## Installing toilet partitions in Kansas City
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Kansas City](/installers/missouri/kansas-city) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Stadiums, arenas and convention halls:** HDPE or phenolic stalls that stand up to event crowds and nightly washdown.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Kansas City and nearby cities
+## Restroom partitions delivered to Kansas City and nearby cities
 
 Toilet partitions for Kansas City ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

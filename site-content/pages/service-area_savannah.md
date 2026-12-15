@@ -1,8 +1,8 @@
 ---
 url: /service-area/savannah
-title: Bathroom Partitions in Savannah, GA | Next Partitions
+title: Buy Bathroom Partitions in Savannah, GA | Next Partitions
 meta: Commercial bathroom partitions delivered to Savannah job sites. Price your restroom, pick a material for coastal humidity and see the rules that apply.
-h1: Bathroom Partitions in Savannah
+h1: Buy Bathroom Partitions in Savannah
 city: Savannah
 state: Georgia
 state_url: /service-area/georgia
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions savannah, toilet partitions savannah, c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Savannah
+# Buy Bathroom Partitions in Savannah
 
 Commercial bathroom partitions for Savannah hotels, restaurants, schools and port warehouses, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are state minimums for the whole building, and Savannah's city code does n
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Savannah Development Services sets the final number.
 
-## Installation in Savannah
+## Installing toilet partitions in Savannah
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Savannah](/installers/georgia/savannah) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels and visitor attractions:** finishes that match the property in guest-facing restrooms, HDPE or phenolic where crowds and frequent cleaning are hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Savannah and nearby cities
+## Restroom partitions delivered to Savannah and nearby cities
 
 Toilet partitions for Savannah ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

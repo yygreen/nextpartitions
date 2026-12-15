@@ -1,8 +1,8 @@
 ---
 url: /service-area/mobile
-title: Bathroom Partitions in Mobile, AL | Next Partitions
+title: Buy Bathroom Partitions in Mobile, AL | Next Partitions
 meta: Commercial bathroom partitions delivered to Mobile job sites. Price your restroom, pick a material for Gulf Coast humidity and see the rules that apply.
-h1: Bathroom Partitions in Mobile
+h1: Buy Bathroom Partitions in Mobile
 city: Mobile
 state: Alabama
 state_url: /service-area/alabama
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions mobile, toilet partitions mobile, comme
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Mobile
+# Buy Bathroom Partitions in Mobile
 
 Commercial bathroom partitions for Mobile offices, schools, restaurants and port warehouses, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, Mobile's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Mobile's plan form for commercial projects asks for the figure.
 
-## Installation in Mobile
+## Installing toilet partitions in Mobile
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Mobile](/installers/alabama/mobile) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Shipyards, port terminals and aircraft plants:** HDPE or phenolic in shop-floor restrooms open to the humid Gulf air, with hardware that takes hard use.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Mobile and nearby cities
+## Restroom partitions delivered to Mobile and nearby cities
 
 Toilet partitions for Mobile ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

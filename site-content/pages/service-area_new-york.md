@@ -1,8 +1,8 @@
 ---
 url: /service-area/new-york
-title: Bathroom Partitions in New York City, NY | Next Partitions
+title: Buy Bathroom Partitions in New York City, NY | Next Partitions
 meta: Commercial bathroom partitions delivered to New York City job sites. Price your restroom, see the city's own toilet counts and the rules that apply.
-h1: Bathroom Partitions in New York City
+h1: Buy Bathroom Partitions in New York City
 city: New York City
 state: New York
 state_url: /service-area/new-york-state
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions new york city, toilet partitions new yo
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in New York City
+# Buy Bathroom Partitions in New York City
 
 Commercial bathroom partitions for New York City office towers, schools, restaurants and theaters, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums. The office figures are for one floor that holds that many pe
 
 To find your building's capacity, New York City's building rules count an office at one person per 100 square feet of floor, a restaurant dining room with tables and chairs at one per 15 square feet and a classroom at one per 20.
 
-## Installation in New York City
+## Installing toilet partitions in New York City
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in New York City](/installers/new-york-state/new-york) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Theaters, museums and event venues:** stainless steel or phenolic where crowds are heavy and the finish is on show.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to New York City and nearby cities
+## Restroom partitions delivered to New York City and nearby cities
 
 Toilet partitions for New York City ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

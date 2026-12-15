@@ -1,8 +1,8 @@
 ---
 url: /service-area/pittsburgh
-title: Bathroom Partitions in Pittsburgh, PA | Next Partitions
+title: Buy Bathroom Partitions in Pittsburgh, PA | Next Partitions
 meta: Commercial bathroom partitions delivered to Pittsburgh job sites. Price your restroom, pick a material and see Allegheny County's toilet-count rules.
-h1: Bathroom Partitions in Pittsburgh
+h1: Buy Bathroom Partitions in Pittsburgh
 city: Pittsburgh
 state: Pennsylvania
 state_url: /service-area/pennsylvania
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions pittsburgh, toilet partitions pittsburg
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Pittsburgh
+# Buy Bathroom Partitions in Pittsburgh
 
 Commercial bathroom partitions for Pittsburgh hospitals, university buildings, downtown offices and schools, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building. Where the county's table gives the me
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Pittsburgh
+## Installing toilet partitions in Pittsburgh
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Pittsburgh](/installers/pennsylvania/pittsburgh) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals and university campuses:** one material and one hardware standard across many buildings, in solid plastic or phenolic for restrooms that are cleaned many times a day.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Pittsburgh and nearby cities
+## Restroom partitions delivered to Pittsburgh and nearby cities
 
 Toilet partitions for Pittsburgh ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

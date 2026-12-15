@@ -1,8 +1,8 @@
 ---
 url: /service-area/honolulu
-title: Bathroom Partitions in Honolulu, HI | Next Partitions
+title: Buy Bathroom Partitions in Honolulu, HI | Next Partitions
 meta: Commercial bathroom partitions for Honolulu restrooms. Price your layout, pick a material and see the Honolulu building rules and excise tax that apply.
-h1: Bathroom Partitions in Honolulu
+h1: Buy Bathroom Partitions in Honolulu
 city: Honolulu
 state: Hawaii
 lat: 21.3243
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions honolulu, toilet partitions honolulu, c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Honolulu
+# Buy Bathroom Partitions in Honolulu
 
 Commercial bathroom partitions for Honolulu hotels, restaurants, office towers and schools.
 
@@ -58,7 +58,7 @@ Honolulu applies these counts to new construction. A men's room that needs only 
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20 square feet.
 
-## Installation in Honolulu
+## Installing toilet partitions in Honolulu
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Honolulu](/installers/hawaii/honolulu) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels and resorts:** phenolic or stainless steel for lobby and restaurant restrooms, HDPE for pool and beach restrooms that stay wet.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Honolulu and nearby cities
+## Restroom partitions delivered to Honolulu and nearby cities
 
 Toilet partitions for Honolulu ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

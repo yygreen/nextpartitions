@@ -1,15 +1,15 @@
 ---
 url: /service-area/tennessee
-title: Bathroom Partitions in Tennessee | Next Partitions
+title: Buy Bathroom Partitions in Tennessee | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Tennessee. Pick your city: Chattanooga, Knoxville, Memphis, Nashville.
-h1: Bathroom Partitions in Tennessee
+h1: Buy Bathroom Partitions in Tennessee
 hub: state
 state: Tennessee
 primary_keyword: bathroom partitions tennessee
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Tennessee
+# Buy Bathroom Partitions in Tennessee
 
 Next Partitions delivers commercial bathroom partitions to job sites across Tennessee. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

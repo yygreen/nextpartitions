@@ -1,8 +1,8 @@
 ---
 url: /service-area/columbus
-title: Bathroom Partitions in Columbus, OH | Next Partitions
+title: Buy Bathroom Partitions in Columbus, OH | Next Partitions
 meta: Commercial bathroom partitions delivered to Columbus job sites. Price your restroom, choose a material and see the Ohio rules Columbus enforces.
-h1: Bathroom Partitions in Columbus
+h1: Buy Bathroom Partitions in Columbus
 city: Columbus
 state: Ohio
 state_url: /service-area/ohio
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions columbus, toilet partitions columbus, c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Columbus
+# Buy Bathroom Partitions in Columbus
 
 Commercial bathroom partitions for Columbus offices, schools, university buildings and distribution centers, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building, and the men's figures show toilets on
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Columbus
+## Installing toilet partitions in Columbus
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Columbus](/installers/ohio/columbus) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Colleges and university buildings:** HDPE or phenolic for heavy daily use, with extra-privacy stalls in residence halls and student centers.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Columbus and nearby cities
+## Restroom partitions delivered to Columbus and nearby cities
 
 Toilet partitions for Columbus ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

@@ -1,15 +1,15 @@
 ---
 url: /service-area/kentucky
-title: Bathroom Partitions in Kentucky | Next Partitions
+title: Buy Bathroom Partitions in Kentucky | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Kentucky. Pick your city: Lexington, Louisville.
-h1: Bathroom Partitions in Kentucky
+h1: Buy Bathroom Partitions in Kentucky
 hub: state
 state: Kentucky
 primary_keyword: bathroom partitions kentucky
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Kentucky
+# Buy Bathroom Partitions in Kentucky
 
 Next Partitions delivers commercial bathroom partitions to job sites across Kentucky. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

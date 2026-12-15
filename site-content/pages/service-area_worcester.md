@@ -1,8 +1,8 @@
 ---
 url: /service-area/worcester
-title: Bathroom Partitions in Worcester, MA | Next Partitions
+title: Buy Bathroom Partitions in Worcester, MA | Next Partitions
 meta: Commercial bathroom partitions delivered to Worcester job sites. Price your restroom, pick a material and see the Massachusetts rules Worcester enforces.
-h1: Bathroom Partitions in Worcester
+h1: Buy Bathroom Partitions in Worcester
 city: Worcester
 state: Massachusetts
 state_url: /service-area/massachusetts
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions worcester, toilet partitions worcester,
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Worcester
+# Buy Bathroom Partitions in Worcester
 
 Commercial bathroom partitions for Worcester colleges, hospitals, public schools and office buildings, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ School figures are for students; staff toilets are counted separately, one for e
 
 Massachusetts's toilet counts do not start from floor area: a restaurant counts its seats and the most staff on duty, an office counts the most staff on duty and its usual number of visitors, and a school counts student seats, so ask your plumbing inspector to confirm the number for your building.
 
-## Installation in Worcester
+## Installing toilet partitions in Worcester
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Worcester](/installers/massachusetts/worcester) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Colleges and hospitals:** phenolic or stainless steel where restrooms are cleaned many times a day, HDPE where student traffic is hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Worcester and nearby cities
+## Restroom partitions delivered to Worcester and nearby cities
 
 Toilet partitions for Worcester ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

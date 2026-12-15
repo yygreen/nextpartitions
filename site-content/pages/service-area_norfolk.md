@@ -1,8 +1,8 @@
 ---
 url: /service-area/norfolk
-title: Bathroom Partitions in Norfolk, VA | Next Partitions
+title: Buy Bathroom Partitions in Norfolk, VA | Next Partitions
 meta: Commercial bathroom partitions delivered to Norfolk job sites. Price your restroom, pick a material and see the Virginia rules Norfolk enforces.
-h1: Bathroom Partitions in Norfolk
+h1: Buy Bathroom Partitions in Norfolk
 city: Norfolk
 state: Virginia
 state_url: /service-area/virginia
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions norfolk, toilet partitions norfolk, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Norfolk
+# Buy Bathroom Partitions in Norfolk
 
 Commercial bathroom partitions for Norfolk offices, port and shipyard buildings, university halls and medical centers, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, Virginia's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Norfolk
+## Installing toilet partitions in Norfolk
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Norfolk](/installers/virginia/norfolk) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Port, shipyard and waterfront facilities:** solid plastic or phenolic with stainless steel hardware, for restrooms that see heavy boots, washdown and damp air.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Norfolk and nearby cities
+## Restroom partitions delivered to Norfolk and nearby cities
 
 Toilet partitions for Norfolk ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

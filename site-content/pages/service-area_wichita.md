@@ -1,8 +1,8 @@
 ---
 url: /service-area/wichita
-title: Bathroom Partitions in Wichita, KS | Next Partitions
+title: Buy Bathroom Partitions in Wichita, KS | Next Partitions
 meta: Commercial bathroom partitions delivered to Wichita job sites. Price your restroom, pick a material and see the Wichita and Sedgwick County rules.
-h1: Bathroom Partitions in Wichita
+h1: Buy Bathroom Partitions in Wichita
 city: Wichita
 state: Kansas
 lat: 37.6906
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions wichita, toilet partitions wichita, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Wichita
+# Buy Bathroom Partitions in Wichita
 
 Commercial bathroom partitions for Wichita aircraft plants, schools, hospitals and offices, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, Wichita's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or MABCD sets the final number.
 
-## Installation in Wichita
+## Installing toilet partitions in Wichita
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Wichita](/installers/kansas/wichita) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Aircraft plants and their suppliers:** HDPE or phenolic in shop-floor restrooms and locker rooms, powder coated steel or laminate in the office areas.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Wichita and nearby cities
+## Restroom partitions delivered to Wichita and nearby cities
 
 Toilet partitions for Wichita ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

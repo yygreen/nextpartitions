@@ -1,8 +1,8 @@
 ---
 url: /service-area/portland
-title: Bathroom Partitions in Portland, OR | Next Partitions
+title: Buy Bathroom Partitions in Portland, OR | Next Partitions
 meta: Commercial bathroom partitions delivered to Portland job sites. Price your restroom, pick a material and see the Oregon rules Portland enforces.
-h1: Bathroom Partitions in Portland
+h1: Buy Bathroom Partitions in Portland
 city: Portland
 state: Oregon
 lat: 45.537
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions portland, toilet partitions portland, c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Portland
+# Buy Bathroom Partitions in Portland
 
 Commercial bathroom partitions for Portland office buildings, schools, brewpubs and warehouses, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums, and the men's figures show toilets only, before any are swap
 
 To find your building's capacity, Oregon's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. For an office's toilet count, Portland counts conference rooms, break rooms and shared work areas larger than 750 square feet at one person per 15 square feet.
 
-## Installation in Portland
+## Installing toilet partitions in Portland
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Portland](/installers/oregon/portland) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Brewpubs, taprooms and food halls:** HDPE or phenolic that takes wet floors and heavy evening traffic, with full-height stalls where the room is shared by all genders.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Portland and nearby cities
+## Restroom partitions delivered to Portland and nearby cities
 
 Toilet partitions for Portland ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

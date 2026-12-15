@@ -1,8 +1,8 @@
 ---
 url: /service-area/tallahassee
-title: Bathroom Partitions in Tallahassee, FL | Next Partitions
+title: Buy Bathroom Partitions in Tallahassee, FL | Next Partitions
 meta: Commercial bathroom partitions delivered to Tallahassee job sites. Price your restroom, pick a material for North Florida humidity and see the rules.
-h1: Bathroom Partitions in Tallahassee
+h1: Buy Bathroom Partitions in Tallahassee
 city: Tallahassee
 state: Florida
 state_url: /service-area/florida
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions tallahassee, toilet partitions tallahas
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Tallahassee
+# Buy Bathroom Partitions in Tallahassee
 
 Commercial bathroom partitions for Tallahassee state offices, university buildings, schools and restaurants, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ In restaurants and other gathering places, Florida can require three women's toi
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Tallahassee Building Inspection sets the final number.
 
-## Installation in Tallahassee
+## Installing toilet partitions in Tallahassee
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Tallahassee](/installers/florida/tallahassee) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **State offices and university buildings:** HDPE or phenolic in busy public and student restrooms, with hardware that stands up to heavy daily use.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Tallahassee and nearby cities
+## Restroom partitions delivered to Tallahassee and nearby cities
 
 Toilet partitions for Tallahassee ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

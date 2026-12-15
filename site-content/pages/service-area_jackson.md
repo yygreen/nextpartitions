@@ -1,8 +1,8 @@
 ---
 url: /service-area/jackson
-title: Bathroom Partitions in Jackson, MS | Next Partitions
+title: Buy Bathroom Partitions in Jackson, MS | Next Partitions
 meta: Commercial bathroom partitions delivered to Jackson job sites. Price your restroom, pick a material for Mississippi humidity and see the rules that apply.
-h1: Bathroom Partitions in Jackson
+h1: Buy Bathroom Partitions in Jackson
 city: Jackson
 state: Mississippi
 lat: 32.3158
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions jackson, toilet partitions jackson, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Jackson
+# Buy Bathroom Partitions in Jackson
 
 Commercial bathroom partitions for Jackson offices, schools, hospitals and government buildings, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ Jackson adopted these rules with its own amendments, so confirm the count with t
 
 To find your building's capacity, the model rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the Building Permits Division sets the final number.
 
-## Installation in Jackson
+## Installing toilet partitions in Jackson
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Jackson](/installers/mississippi/jackson) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, colleges and state office buildings:** stalls that stand up to heavy daily traffic, in a finish that matches the building's standard.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Jackson and nearby cities
+## Restroom partitions delivered to Jackson and nearby cities
 
 Toilet partitions for Jackson ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

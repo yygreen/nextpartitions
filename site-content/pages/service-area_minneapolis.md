@@ -1,8 +1,8 @@
 ---
 url: /service-area/minneapolis
-title: Bathroom Partitions in Minneapolis, MN | Next Partitions
+title: Buy Bathroom Partitions in Minneapolis, MN | Next Partitions
 meta: Commercial bathroom partitions delivered to Minneapolis job sites. Price your restroom, pick a material and see the Minnesota rules Minneapolis enforces.
-h1: Bathroom Partitions in Minneapolis
+h1: Buy Bathroom Partitions in Minneapolis
 city: Minneapolis
 state: Minnesota
 lat: 44.9633
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions minneapolis, toilet partitions minneapo
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Minneapolis
+# Buy Bathroom Partitions in Minneapolis
 
 Commercial bathroom partitions for Minneapolis office towers, university buildings, hospitals and restaurants, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building, and the men's figures show toilets on
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Minneapolis Construction Code Services sets the final number.
 
-## Installation in Minneapolis
+## Installing toilet partitions in Minneapolis
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Minneapolis](/installers/minnesota/minneapolis) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Downtown office towers and skyway-level tenants:** one material and finish repeated floor after floor, with ceiling-hung or overhead braced stalls for restrooms that see heavy weekday traffic.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Minneapolis and nearby cities
+## Restroom partitions delivered to Minneapolis and nearby cities
 
 Toilet partitions for Minneapolis ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

@@ -1,8 +1,8 @@
 ---
 url: /service-area/long-island
-title: Bathroom Partitions on Long Island, NY | Next Partitions
+title: Buy Bathroom Partitions on Long Island, NY | Next Partitions
 meta: Commercial bathroom partitions delivered to Long Island job sites. Price your restroom, pick a material and see the rules in Nassau and Suffolk counties.
-h1: Bathroom Partitions on Long Island
+h1: Buy Bathroom Partitions on Long Island
 city: Long Island
 state: New York
 state_url: /service-area/new-york-state
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions long island, toilet partitions long isl
 date: 2026-11-24
 ---
 
-# Bathroom Partitions on Long Island
+# Buy Bathroom Partitions on Long Island
 
 Commercial bathroom partitions for Long Island schools, hospitals, office parks and shopping centers, shipped by freight to your job site in Nassau or Suffolk County.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building. An office for 25 people or fewer, or 
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room with tables and chairs at one per 15 square feet and a classroom at one per 20.
 
-## Installation on Long Island
+## Installing toilet partitions on Long Island
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers on Long Island](/installers/new-york-state/long-island) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, shopping centers and park and beach facilities:** phenolic or stainless steel where restrooms are cleaned many times a day, HDPE where the room is unheated or hosed down.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Long Island and nearby cities
+## Restroom partitions delivered to Long Island and nearby cities
 
 Toilet partitions for Long Island ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

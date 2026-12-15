@@ -1,8 +1,8 @@
 ---
 url: /service-area/charleston
-title: Bathroom Partitions in Charleston, SC | Next Partitions
+title: Buy Bathroom Partitions in Charleston, SC | Next Partitions
 meta: Commercial bathroom partitions delivered to Charleston job sites. Price your restroom, pick a material and see the South Carolina rules that apply.
-h1: Bathroom Partitions in Charleston
+h1: Buy Bathroom Partitions in Charleston
 city: Charleston
 state: South Carolina
 state_url: /service-area/south-carolina
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions charleston, toilet partitions charlesto
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Charleston
+# Buy Bathroom Partitions in Charleston
 
 Commercial bathroom partitions for Charleston hotels, restaurants, hospitals and port warehouses, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, South Carolina's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. When a business applies for its certificate of occupancy, Charleston's Building Inspections Division assigns the maximum number of people for the space and checks that it has enough toilets.
 
-## Installation in Charleston
+## Installing toilet partitions in Charleston
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Charleston](/installers/south-carolina/charleston) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels, hospitals and port buildings:** phenolic or stainless steel where restrooms are cleaned many times a day, HDPE or phenolic where the room is open to outside air.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Charleston and nearby cities
+## Restroom partitions delivered to Charleston and nearby cities
 
 Toilet partitions for Charleston ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

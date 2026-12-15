@@ -1,8 +1,8 @@
 ---
 url: /service-area/orlando
-title: Bathroom Partitions in Orlando, FL | Next Partitions
+title: Buy Bathroom Partitions in Orlando, FL | Next Partitions
 meta: Commercial bathroom partitions delivered to Orlando job sites. Price your restroom, pick a material for Florida humidity and see the rules that apply.
-h1: Bathroom Partitions in Orlando
+h1: Buy Bathroom Partitions in Orlando
 city: Orlando
 state: Florida
 state_url: /service-area/florida
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions orlando, toilet partitions orlando, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Orlando
+# Buy Bathroom Partitions in Orlando
 
 Commercial bathroom partitions for Orlando hotels, attractions, schools and offices, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ In restaurants and other gathering places, Florida can require three women's toi
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Orlando Permitting Services sets the final number.
 
-## Installation in Orlando
+## Installing toilet partitions in Orlando
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Orlando](/installers/florida/orlando) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels, attractions and convention venues:** HDPE or phenolic where crowds are heavy and stalls are washed down every night, and finishes that match the property in guest-facing restrooms.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Orlando and nearby cities
+## Restroom partitions delivered to Orlando and nearby cities
 
 Toilet partitions for Orlando ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

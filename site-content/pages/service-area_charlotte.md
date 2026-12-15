@@ -1,8 +1,8 @@
 ---
 url: /service-area/charlotte
-title: Bathroom Partitions in Charlotte, NC | Next Partitions
+title: Buy Bathroom Partitions in Charlotte, NC | Next Partitions
 meta: Commercial bathroom partitions delivered to Charlotte job sites. Price your restroom, pick a material and see the Mecklenburg County rules that apply.
-h1: Bathroom Partitions in Charlotte
+h1: Buy Bathroom Partitions in Charlotte
 city: Charlotte
 state: North Carolina
 state_url: /service-area/north-carolina
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions charlotte, toilet partitions charlotte,
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Charlotte
+# Buy Bathroom Partitions in Charlotte
 
 Commercial bathroom partitions for Charlotte office towers, schools, hospitals and distribution centers, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ The school column counts students through grade 8; in grades 9 to 12 the boys' s
 
 North Carolina's building rules count an office at one person per 100 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20, and a public school is counted at 29 students per classroom through grade 8 and 33 in grades 9 to 12.
 
-## Installation in Charlotte
+## Installing toilet partitions in Charlotte
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Charlotte](/installers/north-carolina/charlotte) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Office towers and corporate campuses:** one finish and one hardware standard repeated on every floor, with extra-privacy stalls where tenants ask for them.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Charlotte and nearby cities
+## Restroom partitions delivered to Charlotte and nearby cities
 
 Toilet partitions for Charlotte ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

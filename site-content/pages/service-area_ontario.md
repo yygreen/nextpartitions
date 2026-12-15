@@ -1,8 +1,8 @@
 ---
 url: /service-area/ontario
-title: Bathroom Partitions in Ontario, CA | Next Partitions
+title: Buy Bathroom Partitions in Ontario, CA | Next Partitions
 meta: Commercial bathroom partitions delivered to Ontario, CA job sites. Price your restroom in five questions and see the California and city rules that apply.
-h1: Bathroom Partitions in Ontario
+h1: Buy Bathroom Partitions in Ontario
 city: Ontario
 state: California
 state_url: /service-area/california
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions ontario, toilet partitions ontario, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Ontario
+# Buy Bathroom Partitions in Ontario
 
 Commercial bathroom partitions for Ontario warehouses, distribution centers, hotels and schools, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for new buildings, additions and changes of use that bring in
 
 To find your building's capacity, California's plumbing rules count an office at one person per 150 square feet of floor, and a restaurant dining room or a classroom at one per 30 square feet. Your architect or the City of Ontario Building Department sets the final number.
 
-## Installation in Ontario
+## Installing toilet partitions in Ontario
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Ontario](/installers/california/ontario) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels, arenas and convention venues:** stainless steel or phenolic that stands up to crowds.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Ontario and nearby cities
+## Restroom partitions delivered to Ontario and nearby cities
 
 Toilet partitions for Ontario ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

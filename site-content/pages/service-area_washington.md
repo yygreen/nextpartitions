@@ -1,15 +1,15 @@
 ---
 url: /service-area/washington
-title: Bathroom Partitions in Washington | Next Partitions
+title: Buy Bathroom Partitions in Washington | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Washington. Pick your city: Seattle, Spokane, Tacoma.
-h1: Bathroom Partitions in Washington
+h1: Buy Bathroom Partitions in Washington
 hub: state
 state: Washington
 primary_keyword: bathroom partitions washington
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Washington
+# Buy Bathroom Partitions in Washington
 
 Next Partitions delivers commercial bathroom partitions to job sites across Washington. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

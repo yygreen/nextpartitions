@@ -1,8 +1,8 @@
 ---
 url: /service-area/atlanta
-title: Bathroom Partitions in Atlanta, GA | Next Partitions
+title: Buy Bathroom Partitions in Atlanta, GA | Next Partitions
 meta: Commercial bathroom partitions delivered to Atlanta job sites. Price your restroom, pick the right material and see the Atlanta and Georgia rules.
-h1: Bathroom Partitions in Atlanta
+h1: Buy Bathroom Partitions in Atlanta
 city: Atlanta
 state: Georgia
 state_url: /service-area/georgia
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions atlanta, toilet partitions atlanta, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Atlanta
+# Buy Bathroom Partitions in Atlanta
 
 Commercial bathroom partitions for Atlanta offices, schools, hotels and distribution centers, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are state minimums for the whole building. A city may set stricter ones, s
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the Atlanta Office of Buildings sets the final number.
 
-## Installation in Atlanta
+## Installing toilet partitions in Atlanta
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Atlanta](/installers/georgia/atlanta) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels, stadiums and convention venues:** finishes that match the property in guest-facing restrooms, HDPE or phenolic where crowds and frequent washdown are hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Atlanta and nearby cities
+## Restroom partitions delivered to Atlanta and nearby cities
 
 Toilet partitions for Atlanta ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

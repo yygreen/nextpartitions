@@ -1,8 +1,8 @@
 ---
 url: /service-area/chicago
-title: Bathroom Partitions in Chicago, IL | Next Partitions
+title: Buy Bathroom Partitions in Chicago, IL | Next Partitions
 meta: Commercial bathroom partitions delivered to Chicago job sites. Price your restroom, see Chicago's own toilet counts and the rules that apply.
-h1: Bathroom Partitions in Chicago
+h1: Buy Bathroom Partitions in Chicago
 city: Chicago
 state: Illinois
 lat: 41.837
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions chicago, toilet partitions chicago, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Chicago
+# Buy Bathroom Partitions in Chicago
 
 Commercial bathroom partitions for Chicago office towers, schools, restaurants and event venues, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building. For offices and schools the city's ta
 
 To find your building's capacity, Chicago's building rules count an office at one person per 100 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. The plumbing rules allow a lower number where not everyone is in the building at the same time. Your architect or the Chicago Department of Buildings sets the final number.
 
-## Installation in Chicago
+## Installing toilet partitions in Chicago
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Chicago](/installers/illinois/chicago) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Arenas, convention halls and event venues:** HDPE or phenolic where crowds and nightly washdown are hard on stalls. Illinois law sets its own toilet numbers for these venues.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Chicago and nearby cities
+## Restroom partitions delivered to Chicago and nearby cities
 
 Toilet partitions for Chicago ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

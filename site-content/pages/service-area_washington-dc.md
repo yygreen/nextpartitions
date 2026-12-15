@@ -1,8 +1,8 @@
 ---
 url: /service-area/washington-dc
-title: Bathroom Partitions in Washington, DC | Next Partitions
+title: Buy Bathroom Partitions in Washington, DC | Next Partitions
 meta: Commercial bathroom partitions delivered to Washington, DC job sites. Price your restroom and see the District's stall counts, permit and license rules.
-h1: Bathroom Partitions in Washington, DC
+h1: Buy Bathroom Partitions in Washington, DC
 city: Washington, DC
 state: District of Columbia
 lat: 38.9042
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions washington dc, toilet partitions washin
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Washington, DC
+# Buy Bathroom Partitions in Washington, DC
 
 Commercial bathroom partitions for Washington, DC offices, schools, hotels and museums, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, the District's building rules count an office at one person per 100 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Washington, DC
+## Installing toilet partitions in Washington, DC
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Washington, DC](/installers/district-of-columbia/washington-dc) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hotels, museums and universities:** finishes that match the building in visitor restrooms, HDPE or phenolic where crowds are hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Washington, DC and nearby cities
+## Restroom partitions delivered to Washington, DC and nearby cities
 
 Toilet partitions for Washington, DC ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

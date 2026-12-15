@@ -1,8 +1,8 @@
 ---
 url: /service-area/jacksonville
-title: Bathroom Partitions in Jacksonville, FL | Next Partitions
+title: Buy Bathroom Partitions in Jacksonville, FL | Next Partitions
 meta: Commercial bathroom partitions delivered to Jacksonville job sites. Price your restroom, pick a material for coastal humidity and see the local rules.
-h1: Bathroom Partitions in Jacksonville
+h1: Buy Bathroom Partitions in Jacksonville
 city: Jacksonville
 state: Florida
 state_url: /service-area/florida
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions jacksonville, toilet partitions jackson
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Jacksonville
+# Buy Bathroom Partitions in Jacksonville
 
 Commercial bathroom partitions for Jacksonville offices, schools, hospitals and port warehouses, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ In restaurants and other gathering places, Florida can require three women's toi
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the Jacksonville Building Inspection Division sets the final number.
 
-## Installation in Jacksonville
+## Installing toilet partitions in Jacksonville
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Jacksonville](/installers/florida/jacksonville) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals and medical offices:** phenolic or stainless steel that stands up to frequent cleaning, with privacy options for patient and staff restrooms.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Jacksonville and nearby cities
+## Restroom partitions delivered to Jacksonville and nearby cities
 
 Toilet partitions for Jacksonville ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

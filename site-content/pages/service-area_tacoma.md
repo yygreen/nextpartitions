@@ -1,8 +1,8 @@
 ---
 url: /service-area/tacoma
-title: Bathroom Partitions in Tacoma, WA | Next Partitions
+title: Buy Bathroom Partitions in Tacoma, WA | Next Partitions
 meta: Commercial bathroom partitions delivered to Tacoma job sites. Price your restroom, pick a material for a damp climate and see the Tacoma rules that apply.
-h1: Bathroom Partitions in Tacoma
+h1: Buy Bathroom Partitions in Tacoma
 city: Tacoma
 state: Washington
 state_url: /service-area/washington
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions tacoma, toilet partitions tacoma, comme
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Tacoma
+# Buy Bathroom Partitions in Tacoma
 
 Commercial bathroom partitions for Tacoma schools, clinics, restaurants and port and industrial buildings, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ Small businesses may be allowed one shared restroom: up to 25 people in an offic
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor and a restaurant dining room at one per 15 square feet. A school is counted at one student per 100 square feet of the whole building. Your architect or Tacoma Planning and Development Services sets the final number.
 
-## Installation in Tacoma
+## Installing toilet partitions in Tacoma
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Tacoma](/installers/washington/tacoma) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Port terminals, marine shops and waterfront parks:** solid plastic or phenolic for unheated restrooms and rooms open to outside air.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Tacoma and nearby cities
+## Restroom partitions delivered to Tacoma and nearby cities
 
 Toilet partitions for Tacoma ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

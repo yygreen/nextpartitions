@@ -1,15 +1,15 @@
 ---
 url: /service-area/california
-title: Bathroom Partitions in California | Next Partitions
+title: Buy Bathroom Partitions in California | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across California. Pick your city: Bakersfield, Fresno, Long Beach, Los Angeles, Modesto, Ontario and more.
-h1: Bathroom Partitions in California
+h1: Buy Bathroom Partitions in California
 hub: state
 state: California
 primary_keyword: bathroom partitions california
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in California
+# Buy Bathroom Partitions in California
 
 Next Partitions delivers commercial bathroom partitions to job sites across California. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

@@ -1,8 +1,8 @@
 ---
 url: /service-area/durham
-title: Bathroom Partitions in Durham, NC | Next Partitions
+title: Buy Bathroom Partitions in Durham, NC | Next Partitions
 meta: Commercial bathroom partitions delivered to Durham job sites. Price your restroom, pick a material and see the North Carolina rules Durham enforces.
-h1: Bathroom Partitions in Durham
+h1: Buy Bathroom Partitions in Durham
 city: Durham
 state: North Carolina
 state_url: /service-area/north-carolina
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions durham, toilet partitions durham, comme
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Durham
+# Buy Bathroom Partitions in Durham
 
 Commercial bathroom partitions for Durham university buildings, hospitals and clinics, research labs and schools, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ The school column counts students through grade 8; in grades 9 to 12 the boys' s
 
 North Carolina's building rules count an office at one person per 100 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20, and a public school is counted at 29 students per classroom through grade 8 and 33 in grades 9 to 12.
 
-## Installation in Durham
+## Installing toilet partitions in Durham
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Durham](/installers/north-carolina/durham) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Universities, hospitals and research labs:** one material and one hardware standard across many buildings, in finishes that stand up to frequent cleaning.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Durham and nearby cities
+## Restroom partitions delivered to Durham and nearby cities
 
 Toilet partitions for Durham ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

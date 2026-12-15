@@ -1,8 +1,8 @@
 ---
 url: /service-area/dallas
-title: Bathroom Partitions in Dallas, TX | Next Partitions
+title: Buy Bathroom Partitions in Dallas, TX | Next Partitions
 meta: Commercial bathroom partitions delivered to Dallas job sites. Price your restroom, pick the right material and see the Dallas and Texas codes that apply.
-h1: Bathroom Partitions in Dallas
+h1: Buy Bathroom Partitions in Dallas
 city: Dallas
 state: Texas
 state_url: /service-area/texas
@@ -14,7 +14,7 @@ date: 2026-11-24
 words: 1,040 (1,240 with FAQ)
 ---
 
-# Bathroom Partitions in Dallas
+# Buy Bathroom Partitions in Dallas
 
 Commercial bathroom partitions for Dallas offices, schools, restaurants and warehouses, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ The counts split the people half men and half women. At least one stall in each 
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Dallas Building Inspection sets the final number.
 
-## Installation in Dallas
+## Installing toilet partitions in Dallas
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Dallas](/installers/texas/dallas) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Warehouses, plants and distribution centers:** stalls that take hard use and washdown.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Dallas and nearby cities
+## Restroom partitions delivered to Dallas and nearby cities
 
 Toilet partitions for Dallas ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

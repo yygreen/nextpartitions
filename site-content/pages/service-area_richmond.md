@@ -1,8 +1,8 @@
 ---
 url: /service-area/richmond
-title: Bathroom Partitions in Richmond, VA | Next Partitions
+title: Buy Bathroom Partitions in Richmond, VA | Next Partitions
 meta: Commercial bathroom partitions delivered to Richmond job sites. Price your restroom, pick a material and see the Virginia rules Richmond enforces.
-h1: Bathroom Partitions in Richmond
+h1: Buy Bathroom Partitions in Richmond
 city: Richmond
 state: Virginia
 state_url: /service-area/virginia
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions richmond, toilet partitions richmond, c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Richmond
+# Buy Bathroom Partitions in Richmond
 
 Commercial bathroom partitions for Richmond state office buildings, university halls, medical centers and restaurants, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, Virginia's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Richmond
+## Installing toilet partitions in Richmond
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Richmond](/installers/virginia/richmond) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **State offices, courts and university buildings:** phenolic or stainless steel with heavy-duty hardware, for restrooms that serve the public all day.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Richmond and nearby cities
+## Restroom partitions delivered to Richmond and nearby cities
 
 Toilet partitions for Richmond ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

@@ -1,8 +1,8 @@
 ---
 url: /service-area/san-jose
-title: Bathroom Partitions in San Jose, CA | Next Partitions
+title: Buy Bathroom Partitions in San Jose, CA | Next Partitions
 meta: Commercial bathroom partitions delivered to San Jose job sites. Price your restroom in five questions and see the California and city rules that apply.
-h1: Bathroom Partitions in San Jose
+h1: Buy Bathroom Partitions in San Jose
 city: San Jose
 state: California
 state_url: /service-area/california
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions san jose, toilet partitions san jose, c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in San Jose
+# Buy Bathroom Partitions in San Jose
 
 Commercial bathroom partitions for San Jose tech offices, schools, restaurants and warehouses, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for new buildings, additions and changes of use that bring in
 
 To find your building's capacity, California's plumbing rules count an office at one person per 150 square feet of floor, and a restaurant dining room or a classroom at one per 30 square feet. Your architect or the City of San Jose Building Division sets the final number.
 
-## Installation in San Jose
+## Installing toilet partitions in San Jose
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in San Jose](/installers/california/san-jose) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Tech campuses and research buildings:** phenolic or stainless steel in a finish that matches the rest of the fit-out.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to San Jose and nearby cities
+## Restroom partitions delivered to San Jose and nearby cities
 
 Toilet partitions for San Jose ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

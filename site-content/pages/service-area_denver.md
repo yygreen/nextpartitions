@@ -1,8 +1,8 @@
 ---
 url: /service-area/denver
-title: Bathroom Partitions in Denver, CO | Next Partitions
+title: Buy Bathroom Partitions in Denver, CO | Next Partitions
 meta: Commercial bathroom partitions delivered to Denver job sites. Price your restroom, pick a material and see the Denver building rules that apply.
-h1: Bathroom Partitions in Denver
+h1: Buy Bathroom Partitions in Denver
 city: Denver
 state: Colorado
 state_url: /service-area/colorado
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions denver, toilet partitions denver, comme
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Denver
+# Buy Bathroom Partitions in Denver
 
 Commercial bathroom partitions for Denver offices, schools, breweries and airport-area warehouses, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are Denver's minimums for the whole building. An office that holds 25 peop
 
 To find your building's capacity, Denver's building rules count an office at one person per 150 square feet of the whole floor or one per 100 square feet of the office space itself, whichever gives more people, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Denver Community Planning and Development sets the final number.
 
-## Installation in Denver
+## Installing toilet partitions in Denver
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Denver](/installers/colorado/denver) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant, the D
 - **Breweries, music venues and stadiums:** HDPE or phenolic where crowds and nightly washdown are hard on stalls, stainless steel in premium public restrooms.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Denver and nearby cities
+## Restroom partitions delivered to Denver and nearby cities
 
 Toilet partitions for Denver ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

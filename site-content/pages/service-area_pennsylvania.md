@@ -1,15 +1,15 @@
 ---
 url: /service-area/pennsylvania
-title: Bathroom Partitions in Pennsylvania | Next Partitions
+title: Buy Bathroom Partitions in Pennsylvania | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Pennsylvania. Pick your city: Philadelphia, Pittsburgh.
-h1: Bathroom Partitions in Pennsylvania
+h1: Buy Bathroom Partitions in Pennsylvania
 hub: state
 state: Pennsylvania
 primary_keyword: bathroom partitions pennsylvania
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Pennsylvania
+# Buy Bathroom Partitions in Pennsylvania
 
 Next Partitions delivers commercial bathroom partitions to job sites across Pennsylvania. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

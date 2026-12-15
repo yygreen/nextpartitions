@@ -1,8 +1,8 @@
 ---
 url: /service-area/detroit
-title: Bathroom Partitions in Detroit, MI | Next Partitions
+title: Buy Bathroom Partitions in Detroit, MI | Next Partitions
 meta: Commercial bathroom partitions delivered to Detroit job sites. Price your restroom, pick a material and see the Michigan rules that apply in Detroit.
-h1: Bathroom Partitions in Detroit
+h1: Buy Bathroom Partitions in Detroit
 city: Detroit
 state: Michigan
 state_url: /service-area/michigan
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions detroit, toilet partitions detroit, com
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Detroit
+# Buy Bathroom Partitions in Detroit
 
 Commercial bathroom partitions for Detroit offices, schools, auto plants and hospitals, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, Michigan's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Detroit
+## Installing toilet partitions in Detroit
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Detroit](/installers/michigan/detroit) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Stadiums, casinos and event venues:** HDPE or phenolic where crowds and nightly washdown are hard on stalls, stainless steel in premium public restrooms.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Detroit and nearby cities
+## Restroom partitions delivered to Detroit and nearby cities
 
 Toilet partitions for Detroit ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

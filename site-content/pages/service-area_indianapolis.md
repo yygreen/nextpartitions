@@ -1,8 +1,8 @@
 ---
 url: /service-area/indianapolis
-title: Bathroom Partitions in Indianapolis, IN | Next Partitions
+title: Buy Bathroom Partitions in Indianapolis, IN | Next Partitions
 meta: Commercial bathroom partitions delivered to Indianapolis job sites. Price your restroom, pick a material and see the Indiana rules that apply.
-h1: Bathroom Partitions in Indianapolis
+h1: Buy Bathroom Partitions in Indianapolis
 city: Indianapolis
 state: Indiana
 lat: 39.7767
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions indianapolis, toilet partitions indiana
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Indianapolis
+# Buy Bathroom Partitions in Indianapolis
 
 Commercial bathroom partitions for Indianapolis offices, schools, hospitals and distribution centers, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building, and the men's figures show toilets on
 
 To find your building's capacity, the building rules count an office at one person per 100 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the Indianapolis Department of Business and Neighborhood Services sets the final number.
 
-## Installation in Indianapolis
+## Installing toilet partitions in Indianapolis
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Indianapolis](/installers/indiana/indianapolis) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Stadiums, arenas and convention halls:** HDPE or phenolic where event crowds and washdown are hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Indianapolis and nearby cities
+## Restroom partitions delivered to Indianapolis and nearby cities
 
 Toilet partitions for Indianapolis ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

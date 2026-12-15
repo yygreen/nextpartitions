@@ -1,8 +1,8 @@
 ---
 url: /service-area/springfield
-title: Bathroom Partitions in Springfield, MO | Next Partitions
+title: Buy Bathroom Partitions in Springfield, MO | Next Partitions
 meta: Commercial bathroom partitions delivered to Springfield, MO job sites. Price your restroom and see the city rules, the 2027 code change and local tax.
-h1: Bathroom Partitions in Springfield
+h1: Buy Bathroom Partitions in Springfield
 city: Springfield
 state: Missouri
 state_url: /service-area/missouri
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions springfield, toilet partitions springfi
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Springfield
+# Buy Bathroom Partitions in Springfield
 
 Commercial bathroom partitions for Springfield offices, schools, medical centers and distribution centers, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums for the whole building, and they are the same under the rules
 
 To find your building's capacity, Springfield's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Building Development Services sets the final number.
 
-## Installation in Springfield
+## Installing toilet partitions in Springfield
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Springfield](/installers/missouri/springfield) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, medical offices and college campuses:** phenolic or stainless steel stalls for restrooms that are cleaned many times a day.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Springfield and nearby cities
+## Restroom partitions delivered to Springfield and nearby cities
 
 Toilet partitions for Springfield ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

@@ -1,8 +1,8 @@
 ---
 url: /service-area/houston
-title: Bathroom Partitions in Houston, TX | Next Partitions
+title: Buy Bathroom Partitions in Houston, TX | Next Partitions
 meta: Commercial bathroom partitions delivered to Houston job sites. Price your restroom, pick a material for Gulf Coast humidity and see the codes that apply.
-h1: Bathroom Partitions in Houston
+h1: Buy Bathroom Partitions in Houston
 city: Houston
 state: Texas
 state_url: /service-area/texas
@@ -14,7 +14,7 @@ date: 2026-11-23
 words: 790 (980 with FAQ)
 ---
 
-# Bathroom Partitions in Houston
+# Buy Bathroom Partitions in Houston
 
 Commercial bathroom partitions for Houston offices, schools, restaurants and warehouses, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ Where the men's side needs 3 or 5, the city doesn't say how "half" rounds, so co
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the Houston Permitting Center sets the final number.
 
-## Installation in Houston
+## Installing toilet partitions in Houston
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Houston](/installers/texas/houston) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Warehouses, plants and distribution centers:** stalls that take hard use and washdown.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Houston and nearby cities
+## Restroom partitions delivered to Houston and nearby cities
 
 Toilet partitions for Houston ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

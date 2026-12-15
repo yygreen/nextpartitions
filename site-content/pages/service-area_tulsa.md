@@ -1,8 +1,8 @@
 ---
 url: /service-area/tulsa
-title: Bathroom Partitions in Tulsa, OK | Next Partitions
+title: Buy Bathroom Partitions in Tulsa, OK | Next Partitions
 meta: Commercial bathroom partitions delivered to Tulsa job sites. Price your restroom, pick a material and see the rules Tulsa's Permit Center applies.
-h1: Bathroom Partitions in Tulsa
+h1: Buy Bathroom Partitions in Tulsa
 city: Tulsa
 state: Oklahoma
 state_url: /service-area/oklahoma
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions tulsa, toilet partitions tulsa, commerc
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Tulsa
+# Buy Bathroom Partitions in Tulsa
 
 Commercial bathroom partitions for Tulsa office towers, aerospace and manufacturing plants, schools and event venues, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums for the whole building. The counts are the same under the 201
 
 Tulsa's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Tulsa
+## Installing toilet partitions in Tulsa
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Tulsa](/installers/oklahoma/tulsa) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Arenas, convention halls and event venues:** long runs of stalls with heavy-duty hardware, in a material that takes crowds and nightly cleaning.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Tulsa and nearby cities
+## Restroom partitions delivered to Tulsa and nearby cities
 
 Toilet partitions for Tulsa ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

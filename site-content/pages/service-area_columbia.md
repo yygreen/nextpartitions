@@ -1,8 +1,8 @@
 ---
 url: /service-area/columbia
-title: Bathroom Partitions in Columbia, SC | Next Partitions
+title: Buy Bathroom Partitions in Columbia, SC | Next Partitions
 meta: Commercial bathroom partitions delivered to Columbia, SC job sites. Price your restroom, pick a material for Midlands humidity and see the local rules.
-h1: Bathroom Partitions in Columbia
+h1: Buy Bathroom Partitions in Columbia
 city: Columbia
 state: South Carolina
 state_url: /service-area/south-carolina
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions columbia, toilet partitions columbia, c
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Columbia
+# Buy Bathroom Partitions in Columbia
 
 Commercial bathroom partitions for Columbia state offices, university buildings, hospitals and schools, shipped by freight to your job site.
 
@@ -60,7 +60,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, South Carolina's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Columbia
+## Installing toilet partitions in Columbia
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Columbia](/installers/south-carolina/columbia) lists local installers, and you can ask for their prices in your quote request.
 
@@ -83,7 +83,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **State offices, university buildings and hospitals:** phenolic or stainless steel where restrooms are cleaned many times a day, HDPE where heavy traffic is hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Columbia and nearby cities
+## Restroom partitions delivered to Columbia and nearby cities
 
 Toilet partitions for Columbia ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

@@ -1,8 +1,8 @@
 ---
 url: /service-area/baltimore
-title: Bathroom Partitions in Baltimore, MD | Next Partitions
+title: Buy Bathroom Partitions in Baltimore, MD | Next Partitions
 meta: Commercial bathroom partitions delivered to Baltimore job sites. Price your restroom, pick a material and see the Baltimore building rules that apply.
-h1: Bathroom Partitions in Baltimore
+h1: Buy Bathroom Partitions in Baltimore
 city: Baltimore
 state: Maryland
 lat: 39.3
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions baltimore, toilet partitions baltimore,
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Baltimore
+# Buy Bathroom Partitions in Baltimore
 
 Commercial bathroom partitions for Baltimore offices, hospitals, university buildings and port warehouses, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are Baltimore's minimums for the whole building, and at least one stall in
 
 To find your building's capacity, Baltimore's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Baltimore
+## Installing toilet partitions in Baltimore
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Baltimore](/installers/maryland/baltimore) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, universities and stadiums:** phenolic or stainless steel where restrooms are cleaned many times a day, HDPE where crowds are hard on stalls.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Baltimore and nearby cities
+## Restroom partitions delivered to Baltimore and nearby cities
 
 Toilet partitions for Baltimore ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

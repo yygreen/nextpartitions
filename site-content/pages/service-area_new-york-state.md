@@ -1,15 +1,15 @@
 ---
 url: /service-area/new-york-state
-title: Bathroom Partitions in New York | Next Partitions
+title: Buy Bathroom Partitions in New York | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across New York. Pick your city: Buffalo, Long Island, New York City, Rochester.
-h1: Bathroom Partitions in New York
+h1: Buy Bathroom Partitions in New York
 hub: state
 state: New York
 primary_keyword: bathroom partitions new york
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in New York
+# Buy Bathroom Partitions in New York
 
 Next Partitions delivers commercial bathroom partitions to job sites across New York. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

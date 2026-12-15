@@ -1,15 +1,15 @@
 ---
 url: /service-area/massachusetts
-title: Bathroom Partitions in Massachusetts | Next Partitions
+title: Buy Bathroom Partitions in Massachusetts | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Massachusetts. Pick your city: Boston, Worcester.
-h1: Bathroom Partitions in Massachusetts
+h1: Buy Bathroom Partitions in Massachusetts
 hub: state
 state: Massachusetts
 primary_keyword: bathroom partitions massachusetts
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Massachusetts
+# Buy Bathroom Partitions in Massachusetts
 
 Next Partitions delivers commercial bathroom partitions to job sites across Massachusetts. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

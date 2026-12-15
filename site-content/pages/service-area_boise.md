@@ -1,8 +1,8 @@
 ---
 url: /service-area/boise
-title: Bathroom Partitions in Boise, ID | Next Partitions
+title: Buy Bathroom Partitions in Boise, ID | Next Partitions
 meta: Commercial bathroom partitions delivered to Boise job sites. Price your restroom, pick a material for Boise's dry climate and see the rules that apply.
-h1: Bathroom Partitions in Boise
+h1: Buy Bathroom Partitions in Boise
 city: Boise
 state: Idaho
 lat: 43.5993
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions boise, toilet partitions boise, commerc
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Boise
+# Buy Bathroom Partitions in Boise
 
 Commercial bathroom partitions for Boise offices, schools, clinics and manufacturing plants, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ Urinals are optional in Boise. The city's building code lets urinals replace up 
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or the Boise Building Division sets the final number.
 
-## Installation in Boise
+## Installing toilet partitions in Boise
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Boise](/installers/idaho/boise) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **State offices, colleges and hospitals:** phenolic or stainless steel for busy public restrooms, with accessible stalls in every room.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Boise and nearby cities
+## Restroom partitions delivered to Boise and nearby cities
 
 Toilet partitions for Boise ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

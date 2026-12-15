@@ -1,15 +1,15 @@
 ---
 url: /service-area/alabama
-title: Bathroom Partitions in Alabama | Next Partitions
+title: Buy Bathroom Partitions in Alabama | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Alabama. Pick your city: Birmingham, Mobile.
-h1: Bathroom Partitions in Alabama
+h1: Buy Bathroom Partitions in Alabama
 hub: state
 state: Alabama
 primary_keyword: bathroom partitions alabama
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Alabama
+# Buy Bathroom Partitions in Alabama
 
 Next Partitions delivers commercial bathroom partitions to job sites across Alabama. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

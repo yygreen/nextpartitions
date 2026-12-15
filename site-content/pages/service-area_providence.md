@@ -1,8 +1,8 @@
 ---
 url: /service-area/providence
-title: Bathroom Partitions in Providence, RI | Next Partitions
+title: Buy Bathroom Partitions in Providence, RI | Next Partitions
 meta: Commercial bathroom partitions delivered to Providence job sites. Price your restroom, pick a material for New England weather and see the local rules.
-h1: Bathroom Partitions in Providence
+h1: Buy Bathroom Partitions in Providence
 city: Providence
 state: Rhode Island
 lat: 41.8231
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions providence, toilet partitions providenc
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Providence
+# Buy Bathroom Partitions in Providence
 
 Commercial bathroom partitions for Providence colleges, hospitals, offices and restaurants, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building, and the same table applies in every R
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Providence
+## Installing toilet partitions in Providence
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Providence](/installers/rhode-island/providence) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Colleges, universities and hospitals:** phenolic or HDPE in dormitory, classroom and public restrooms that see heavy daily use, stainless steel where the finish matters.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Providence and nearby cities
+## Restroom partitions delivered to Providence and nearby cities
 
 Toilet partitions for Providence ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

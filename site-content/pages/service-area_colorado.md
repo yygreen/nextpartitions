@@ -1,15 +1,15 @@
 ---
 url: /service-area/colorado
-title: Bathroom Partitions in Colorado | Next Partitions
+title: Buy Bathroom Partitions in Colorado | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Colorado. Pick your city: Colorado Springs, Denver.
-h1: Bathroom Partitions in Colorado
+h1: Buy Bathroom Partitions in Colorado
 hub: state
 state: Colorado
 primary_keyword: bathroom partitions colorado
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Colorado
+# Buy Bathroom Partitions in Colorado
 
 Next Partitions delivers commercial bathroom partitions to job sites across Colorado. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

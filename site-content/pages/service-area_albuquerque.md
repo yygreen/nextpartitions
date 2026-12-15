@@ -1,8 +1,8 @@
 ---
 url: /service-area/albuquerque
-title: Bathroom Partitions in Albuquerque, NM | Next Partitions
+title: Buy Bathroom Partitions in Albuquerque, NM | Next Partitions
 meta: Commercial bathroom partitions delivered to Albuquerque job sites. Price your restroom, pick a material and see the New Mexico rules the city enforces.
-h1: Bathroom Partitions in Albuquerque
+h1: Buy Bathroom Partitions in Albuquerque
 city: Albuquerque
 state: New Mexico
 lat: 35.1048
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions albuquerque, toilet partitions albuquer
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Albuquerque
+# Buy Bathroom Partitions in Albuquerque
 
 Commercial bathroom partitions for Albuquerque offices, schools, hospitals and university buildings, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building, and at least one stall in each room m
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20. Your architect or Albuquerque's Building Safety Division sets the final number.
 
-## Installation in Albuquerque
+## Installing toilet partitions in Albuquerque
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Albuquerque](/installers/new-mexico/albuquerque) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, university and research buildings:** phenolic or stainless steel where restrooms are cleaned many times a day.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Albuquerque and nearby cities
+## Restroom partitions delivered to Albuquerque and nearby cities
 
 Toilet partitions for Albuquerque ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

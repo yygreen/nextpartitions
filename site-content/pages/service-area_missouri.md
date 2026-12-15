@@ -1,15 +1,15 @@
 ---
 url: /service-area/missouri
-title: Bathroom Partitions in Missouri | Next Partitions
+title: Buy Bathroom Partitions in Missouri | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Missouri. Pick your city: Kansas City, Springfield, St. Louis.
-h1: Bathroom Partitions in Missouri
+h1: Buy Bathroom Partitions in Missouri
 hub: state
 state: Missouri
 primary_keyword: bathroom partitions missouri
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Missouri
+# Buy Bathroom Partitions in Missouri
 
 Next Partitions delivers commercial bathroom partitions to job sites across Missouri. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

@@ -1,8 +1,8 @@
 ---
 url: /service-area/salt-lake-city
-title: Bathroom Partitions in Salt Lake City, UT | Next Partitions
+title: Buy Bathroom Partitions in Salt Lake City, UT | Next Partitions
 meta: Commercial bathroom partitions delivered to Salt Lake City job sites. Price your restroom, pick a material and see the Utah rules that apply.
-h1: Bathroom Partitions in Salt Lake City
+h1: Buy Bathroom Partitions in Salt Lake City
 city: Salt Lake City
 state: Utah
 lat: 40.7769
@@ -12,7 +12,7 @@ secondary_keywords: [restroom partitions salt lake city, toilet partitions salt 
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Salt Lake City
+# Buy Bathroom Partitions in Salt Lake City
 
 Commercial bathroom partitions for Salt Lake City offices, schools, clinics and distribution centers, shipped by freight to your job site.
 
@@ -58,7 +58,7 @@ These are minimums for the whole building, and Utah's rules are the same in ever
 
 To find your building's capacity, Utah's building rules count an office at one person per 150 square feet of floor, a restaurant dining room at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Salt Lake City
+## Installing toilet partitions in Salt Lake City
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Salt Lake City](/installers/utah/salt-lake-city) lists local installers, and you can ask for their prices in your quote request.
 
@@ -81,7 +81,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals and university buildings:** phenolic or stainless steel where restrooms are cleaned often, with full-height privacy options.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Salt Lake City and nearby cities
+## Restroom partitions delivered to Salt Lake City and nearby cities
 
 Toilet partitions for Salt Lake City ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

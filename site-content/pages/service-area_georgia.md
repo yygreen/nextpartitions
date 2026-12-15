@@ -1,15 +1,15 @@
 ---
 url: /service-area/georgia
-title: Bathroom Partitions in Georgia | Next Partitions
+title: Buy Bathroom Partitions in Georgia | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Georgia. Pick your city: Atlanta, Savannah.
-h1: Bathroom Partitions in Georgia
+h1: Buy Bathroom Partitions in Georgia
 hub: state
 state: Georgia
 primary_keyword: bathroom partitions georgia
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Georgia
+# Buy Bathroom Partitions in Georgia
 
 Next Partitions delivers commercial bathroom partitions to job sites across Georgia. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

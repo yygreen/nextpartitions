@@ -1,8 +1,8 @@
 ---
 url: /service-area/rochester
-title: Bathroom Partitions in Rochester, NY | Next Partitions
+title: Buy Bathroom Partitions in Rochester, NY | Next Partitions
 meta: Commercial bathroom partitions delivered to Rochester job sites. Price your restroom, pick a material and see the New York rules that apply.
-h1: Bathroom Partitions in Rochester
+h1: Buy Bathroom Partitions in Rochester
 city: Rochester
 state: New York
 state_url: /service-area/new-york-state
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions rochester, toilet partitions rochester,
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Rochester
+# Buy Bathroom Partitions in Rochester
 
 Commercial bathroom partitions for Rochester offices, university buildings, hospitals and manufacturing plants, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ These are minimums for the whole building. An office for 25 people or fewer, or 
 
 To find your building's capacity, the building rules count an office at one person per 150 square feet of floor, a restaurant dining room with tables and chairs at one per 15 square feet and a classroom at one per 20.
 
-## Installation in Rochester
+## Installing toilet partitions in Rochester
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Rochester](/installers/new-york-state/rochester) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Universities, hospitals and manufacturing plants:** phenolic or stainless steel where restrooms are cleaned many times a day, HDPE where stalls take hard use.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Rochester and nearby cities
+## Restroom partitions delivered to Rochester and nearby cities
 
 Toilet partitions for Rochester ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 

@@ -1,15 +1,15 @@
 ---
 url: /service-area/louisiana
-title: Bathroom Partitions in Louisiana | Next Partitions
+title: Buy Bathroom Partitions in Louisiana | Next Partitions
 meta: Commercial bathroom partitions delivered to job sites across Louisiana. Pick your city: New Orleans, Shreveport.
-h1: Bathroom Partitions in Louisiana
+h1: Buy Bathroom Partitions in Louisiana
 hub: state
 state: Louisiana
 primary_keyword: bathroom partitions louisiana
 date: 2026-11-25
 ---
 
-# Bathroom Partitions in Louisiana
+# Buy Bathroom Partitions in Louisiana
 
 Next Partitions delivers commercial bathroom partitions to job sites across Louisiana. Each city page has that city's stall counts, permit rules, sales tax and local installers.
 

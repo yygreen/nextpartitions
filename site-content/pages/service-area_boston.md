@@ -1,8 +1,8 @@
 ---
 url: /service-area/boston
-title: Bathroom Partitions in Boston, MA | Next Partitions
+title: Buy Bathroom Partitions in Boston, MA | Next Partitions
 meta: Commercial bathroom partitions delivered to Boston job sites. Price your restroom, pick a material and see the Massachusetts rules Boston enforces.
-h1: Bathroom Partitions in Boston
+h1: Buy Bathroom Partitions in Boston
 city: Boston
 state: Massachusetts
 state_url: /service-area/massachusetts
@@ -13,7 +13,7 @@ secondary_keywords: [restroom partitions boston, toilet partitions boston, comme
 date: 2026-11-24
 ---
 
-# Bathroom Partitions in Boston
+# Buy Bathroom Partitions in Boston
 
 Commercial bathroom partitions for Boston offices, hospitals, university buildings and restaurants, shipped by freight to your job site.
 
@@ -59,7 +59,7 @@ School figures are for students; staff toilets are counted separately, one for e
 
 Massachusetts's toilet counts do not start from floor area: a restaurant counts its seats and the most staff on duty, an office counts the most staff on duty and its usual number of visitors, and a school counts student seats, so ask your plumbing inspector to confirm the number for your building.
 
-## Installation in Boston
+## Installing toilet partitions in Boston
 
 Next Partitions supplies the partitions and the shop drawings; a contractor you hire installs them. Our directory of [partition installers in Boston](/installers/massachusetts/boston) lists local installers, and you can ask for their prices in your quote request.
 
@@ -82,7 +82,7 @@ How tax applies depends on your contract, so confirm with your accountant or the
 - **Hospitals, universities and labs:** phenolic or stainless steel where restrooms are cleaned many times a day, HDPE in student buildings that see hard use.
 - **Schools, restaurants, offices, warehouses and clinics:** what each usually chooses is on the [schools page](/industries/schools) and the other [industry pages](/industries).
 
-## Delivery to Boston and nearby cities
+## Restroom partitions delivered to Boston and nearby cities
 
 Toilet partitions for Boston ship by freight carrier, crated, palletized and tracked, and freight is quoted with the partitions. Delivery is curbside, with a liftgate on request if the site has no loading dock, so give the delivery address and say whether it has a dock in your quote request.
 
