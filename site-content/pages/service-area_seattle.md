@@ -72,7 +72,7 @@ Our [installation guide](/guides/how-to-install-toilet-partitions) shows the wor
 
 - **Local labor rates:** carpenters in the Seattle–Tacoma–Bellevue area earn a median of $36.74 an hour, about 26% above the national median of $29.12. It's a guide to local labor rates, not a quote: installers set their own prices.
 - **Public jobs:** Washington requires the state-set wage on every public job, with no minimum project size. The Department of Labor & Industries publishes the current King County carpenter rate in its online wage lookup.
-- **Sales tax:** 10.55% in Seattle (6.5% state and 4.05% local), rising to 10.66% on January 1, 2027.
+- **Sales tax:** 10.55% in Seattle through December 31, 2026 (6.5% state and 4.05% local), and 10.66% from January 1, 2027 (6.5% state and 4.16% local).
 - **Tax on installation:** in Washington, installation labor is taxed like the partitions themselves, at the job site's rate.
 - **Buying without installation:** partitions shipped to Seattle are taxable, freight included. If the seller doesn't collect the tax, the buyer owes it to the state.
 
@@ -106,7 +106,7 @@ A contractor you hire. We supply the partitions and the shop drawings. In Washin
 In a heated, ventilated restroom, any of the five. In an unheated restroom or one open to outside air, choose solid plastic (HDPE) or phenolic, which handle constant moisture.
 
 ### What tax applies to partitions delivered to Seattle?
-10.55% in Seattle (6.5% state and 4.05% local), rising to 10.66% on January 1, 2027. How tax applies to installation depends on your contract, so confirm with your accountant or the Washington Department of Revenue.
+10.55% in Seattle through December 31, 2026 (6.5% state and 4.05% local), and 10.66% from January 1, 2027 (6.5% state and 4.16% local). How tax applies to installation depends on your contract, so confirm with your accountant or the Washington Department of Revenue.
 
 ## Sources
 
@@ -123,7 +123,7 @@ In a heated, ventilated restroom, any of the five. In an unheated restroom or on
 - Public jobs: [Washington L&I, awarding agencies](https://lni.wa.gov/licensing-permits/public-works-projects/awarding-agencies/) and its [wage lookup](https://secure.lni.wa.gov/wagelookup/rates/journey-level-rates). Checked 2026-11-24.
 - Washington's stall rules beyond the federal ones: [WAC 51-50-1101](https://app.leg.wa.gov/WAC/default.aspx?cite=51-50-1101), [Seattle Building Code Chapter 11](https://www.seattle.gov/documents/Departments/SDCI/Codes/SeattleBuildingCode/2021SBCChapter11.pdf) and ICC A117.1-2017 (read on a [secondary copy](https://up.codes/viewer/washington/icc-a117.1-2017/chapter/6/plumbing-elements-and-facilities)). Checked 2026-11-24.
 - Restroom rules: [Seattle Office for Civil Rights, all-gender restrooms](https://seattle.gov/civilrights/laws-we-enforce/all-gender-restrooms) and [WAC 51-50-2902](https://app.leg.wa.gov/WAC/default.aspx?cite=51-50-2902). Checked 2026-11-24.
-- Sales tax: Washington Department of Revenue, [local rates by county](https://dor.wa.gov/sites/default/files/2026-08/Q426_LSU-flyer-by-county.pdf), [King County change on January 1, 2027](https://dor.wa.gov/sites/default/files/2026-11/Q127_King_County_CFS_TBD.pdf), [out-of-state businesses](https://dor.wa.gov/education/industry-guides/out-state-businesses-reporting-thresholds-and-nexus) and [RCW 82.04.050](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.050). Checked 2026-11-24.
+- Sales tax: Washington Department of Revenue, [local rates by county](https://dor.wa.gov/sites/default/files/2026-08/Q426_LSU-flyer-by-county.pdf), [King County change on January 1, 2027](https://dor.wa.gov/sites/default/files/2026-11/Q127_King_County_CFS_TBD.pdf), [rates from January 1, 2027](https://dor.wa.gov/sites/default/files/2026-11/Q127_LSU-flyer-by-county.pdf), [out-of-state businesses](https://dor.wa.gov/education/industry-guides/out-state-businesses-reporting-thresholds-and-nexus) and [RCW 82.04.050](https://app.leg.wa.gov/RCW/default.aspx?cite=82.04.050). Checked 2026-12-17.
 - The rules by their official names: 2010 ADA Standards for Accessible Design; ICC A117.1-2017 with Washington amendments (WAC 51-50, Seattle Building Code Chapter 11); 2021 Seattle Building Code (the 2021 International Building Code with Seattle amendments); 2021 Seattle Plumbing Code (the 2021 Washington State Plumbing Code with Seattle amendments); NFPA 286 for HDPE.
 
 <!-- For Marc -->
@@ -137,4 +137,4 @@ In a heated, ventilated restroom, any of the five. In an unheated restroom or on
 - A lawyer reviews the codes wording.
 - To confirm before launch: whether a partition replacement over $6,000 needs an SDCI permit (Seattle Building Code Section 106.2), the Downtown Traffic Control Zone's boundaries, and when Seattle moves to the 2024 code editions.
 - Stall-count table: read on official pages. Recheck when Seattle and Washington move to the 2024 editions. Data in `research/state-codes/fixtures/seattle.json`.
-- City data (2026-11-24, `research/city-data/seattle.json`): **update the sales tax line on January 1, 2027** (10.66%); the state wage for a King County carpenter is only in L&I's interactive lookup and wasn't read (phone 360-902-5335); the code gives no dimension for "full-height" (ask SDCI).
+- City data (2026-11-24, `research/city-data/seattle.json`): the sales tax lines give both rates (10.55% through December 31, 2026; 10.66% from January 1, 2027, confirmed on the Department's Q1 2027 flyer on 2026-12-17): drop the 2026 rate in January; the state wage for a King County carpenter is only in L&I's interactive lookup and wasn't read (phone 360-902-5335); the code gives no dimension for "full-height" (ask SDCI).

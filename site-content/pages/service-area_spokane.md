@@ -72,7 +72,7 @@ Our [installation guide](/guides/how-to-install-toilet-partitions) shows the wor
 
 - **Local labor rates:** carpenters in the Spokane–Spokane Valley area earn a median of $29.76 an hour, about 2% above the national median of $29.12. It's a guide to local labor rates, not a quote: installers set their own prices.
 - **Public jobs:** Washington requires the state-set wage on every public job, with no minimum project size. The Department of Labor & Industries publishes the current Spokane County carpenter rate in its online wage lookup. Where federal money is in the project, the federal rate for a carpenter on building work in Spokane County is $44.21 an hour plus $17.28 in benefits.
-- **Sales tax:** 9.1% in Spokane: 6.5% state and 2.6% local. On January 1, 2027 it rises to 9.3%, when the city and the county each add 0.1%.
+- **Sales tax:** 9.1% in Spokane through December 31, 2026 (6.5% state and 2.6% local), and 9.3% from January 1, 2027, when the city and the county each add 0.1%.
 - **Tax on installation:** in Washington, installation labor is taxed like the partitions themselves, at the job site's rate.
 - **Buying without installation:** partitions shipped to Spokane are taxable, freight included. If the seller doesn't collect the tax, the buyer owes it to the state.
 
@@ -106,7 +106,7 @@ A contractor you hire. We supply the partitions and the shop drawings. A contrac
 The dry climate suits all five. Choose HDPE or phenolic only where the room itself gets wet: pools, locker rooms and restrooms that are hosed down.
 
 ### What tax applies to partitions delivered to Spokane?
-9.1% in Spokane: 6.5% state and 2.6% local. On January 1, 2027 it rises to 9.3%, when the city and the county each add 0.1%. How tax applies to installation depends on your contract, so confirm with your accountant or the Washington Department of Revenue.
+9.1% in Spokane through December 31, 2026 (6.5% state and 2.6% local), and 9.3% from January 1, 2027, when the city and the county each add 0.1%. How tax applies to installation depends on your contract, so confirm with your accountant or the Washington Department of Revenue.
 
 ## Sources
 
@@ -121,6 +121,7 @@ The dry climate suits all five. Choose HDPE or phenolic only where the room itse
 - Spokane sales tax: Washington Department of Revenue, [local sales and use tax rates, October 1 to December 31, 2026](https://dor.wa.gov/sites/default/files/2026-08/Q426_LSU-flyer-by-county.pdf) (Spokane, location code 3210: .0260 local, .0650 state, .0910 combined), the [City of Spokane change notice for April 1, 2025](https://dor.wa.gov/sites/default/files/2025-01/SpokaneCity_PST-Q2_25.pdf), the [City of Spokane](https://dor.wa.gov/sites/default/files/2026-11/Q127_Spokane_City_LLEP.pdf) and [Spokane County](https://dor.wa.gov/sites/default/files/2026-11/Q127_Spokane_County_LLEP.pdf) change notices for January 1, 2027, the [rates from January 1, 2027](https://dor.wa.gov/sites/default/files/2026-11/Q127_LSU-flyer-by-county.pdf) (.0280 local, .0930 combined) and the [address rate lookup](https://webgis.dor.wa.gov/webapi/AddressRates.aspx?output=xml&addr=808%20W%20Spokane%20Falls%20Blvd&city=Spokane&zip=99201) for 808 W Spokane Falls Boulevard. Checked 2026-11-24.
 - Spokane County carpenter rate on federally funded building work: [federal wage determination WA20260114, modification 2, May 18, 2026](https://sam.gov/wage-determination/WA20260114/2). State rate: [Washington L&I wage lookup](https://secure.lni.wa.gov/wagelookup/rates/journey-level-rates) (Spokane County, Carpenters). Checked 2026-11-24.
 - Spokane business license and state registration for permit applicants: City of Spokane, [SMC and RCW on permit eligibility](https://static.spokanecity.org/documents/business/resources/permitting/edr/smc-and-rcw-on-permit-eligibility.pdf), quoting Spokane Municipal Code 17G.010.070. Checked 2026-11-24.
+- Spokane sales tax from January 1, 2027: Washington Department of Revenue, [local sales and use tax rates, January 1 to March 31, 2027](https://dor.wa.gov/sites/default/files/2026-11/Q127_LSU-flyer-by-county.pdf) (Spokane, location code 3210, 9.3%) and the [City of Spokane change notice](https://dor.wa.gov/sites/default/files/2026-11/Q127_Spokane_City_LLEP.pdf). Checked 2026-12-17.
 - ICC A117.1-2017 in Washington: [WAC 51-50, Washington State Building Code](https://app.leg.wa.gov/WAC/default.aspx?cite=51-50&full=true). Checked 2026-11-23.
 - Washington toilet counts: [WAC 51-50-2902](https://app.leg.wa.gov/WAC/default.aspx?cite=51-50-2902); the plumbing code points there ([WAC 51-56-0400](https://app.leg.wa.gov/WAC/default.aspx?cite=51-56-0400)). Checked 2026-11-24.
 - Public jobs: [Washington L&I, awarding agencies](https://lni.wa.gov/licensing-permits/public-works-projects/awarding-agencies/) and its [wage lookup](https://secure.lni.wa.gov/wagelookup/rates/journey-level-rates). Checked 2026-11-24.

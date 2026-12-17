@@ -149,3 +149,4 @@ In a heated, ventilated restroom, any of the five. In an unheated restroom or on
 - Sales tax: 10.5% since July 1, 2026 (Pierce County added 0.1%); the Department of Revenue's January 2027 flyer shows no change for Tacoma.
 - The fire-test rule for HDPE and the 5% and family-restroom points are International Building Code text that Washington adopts without change; Tacoma has no amendment to those chapters, but the text itself wasn't read on a Tacoma or state page (ICC's site blocks scripts).
 - The climate figures come from the Seattle-Tacoma airport station, the nearest long-term NOAA station.
+- 2026-12-17: Tacoma's rate is unchanged on January 1, 2027 (10.5%; Department of Revenue Q1 2027 flyer, location code 2717).
