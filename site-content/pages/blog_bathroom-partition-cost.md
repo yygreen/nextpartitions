@@ -149,10 +149,6 @@ The [stall dimensions guide](/guides/bathroom-stall-dimensions) shows the standa
 
 [Get a Quote](/get-a-quote)
 
-:::expert
-When a buyer asks what a stall costs, what do you need from them before you can give a number they can rely on?
-:::
-
 ## What a partition quote should show
 
 When quotes arrive, check that each one lists the same things, so you compare like with like:
@@ -228,6 +224,7 @@ Points found while writing that affect other pages (not fixed here):
 
 ## Implementation notes
 
+- Expert box removed 2026-12-18 at the owner's request so the post can go out. Abe's question, to add back with his answer: "When a buyer asks what a stall costs, what do you need from them before you can give a number they can rely on?"
 - Material render gallery removed (2026-11-02): the renders differ only in color, so they suggested a difference that isn't the real one. The edge-view drawings carry the comparison. Close-up renders of each door edge would be the photo-like alternative.
 
 - **Update the year in the title every January** (title, H1, and the "Published prices in 2026" heading), and re-check every price, its source and the checked date at the same time. The URL has no year on purpose: all year-variant keywords ("2025/2026 commercial toilet partition cost installed per stall" and the rest) target this one permanent page.
