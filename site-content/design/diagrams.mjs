@@ -2122,6 +2122,23 @@ function ambPlan(xr, ys, k, ph) {
   })
 }
 
+// Cover of the cost post: the shop's starting price for a 3-stall row in each material (the post's own table).
+// Update the figures here when the post's table changes.
+{
+  const rows = [['Powder coated steel', 1386], ['Plastic laminate', 1761], ['Stainless steel', 2957], ['Solid plastic (HDPE)', 3085], ['Phenolic', 3361]]
+  const x0 = 250, top = 86, bh = 34, gap = 22, k = 420 / 3500
+  let b = text(60, 46, '3-stall row, starting price by material', { size: 18, weight: 700 })
+  b += line(x0, top - 16, x0, top + rows.length * (bh + gap) - gap + 16, { stroke: C.muted, sw: 1.5 })
+  rows.forEach(([name, price], i) => {
+    const y = top + i * (bh + gap), w = Math.round(price * k)
+    b += text(x0 - 16, y + bh / 2 + 5, name, { size: 15, anchor: 'end' })
+    b += `<rect x="${x0}" y="${y}" width="${w}" height="${bh}" fill="${C.orange}"/>`
+    b += text(x0 + w + 12, y + bh / 2 + 6, '$' + price.toLocaleString('en-US'), { size: 17, weight: 700 })
+  })
+  made.push(svg('partition-cost-by-material', 780, 400, 'Bathroom partition prices by material',
+    'Bar chart of the starting price of a 3-stall row: powder coated steel $1,386, plastic laminate $1,761, stainless steel $2,957, solid plastic $3,085, phenolic $3,361.', b))
+}
+
 // Sheets: the plan and front views (above) also get phone variants; the side view and details are 400 wide and
 // scale to the column as they are.
 console.log(`${phoneMade.length} phone variants: ${phoneMade.join(', ')}`)
