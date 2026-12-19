@@ -75,6 +75,21 @@ Yes, if the pilaster and hinges it hangs on are sound. Send the door dimensions,
 ### Can I get ADA-compliant stalls?
 Yes. The configurator has an ADA option that adjusts stall dimensions, door width and grab bar requirements. Compliance depends on your whole restroom, so confirm it with your architect or code official.
 
+## Sources
+
+Original sources, as first checked for the linked pages:
+
+- [2010 ADA Standards for Accessible Design, U.S. Access Board](https://www.access-board.gov/ada/): 404.2.3, 604.8.1.1, 604.8.1.4. Checked 2026-10-27.
+- [Bobrick, Specifying Code-Compliant Toilet Partitions (CEU)](https://www.bobrick.com/wp-content/uploads/Bobrick_Toilet-Partitions_CEU.pdf): materials, HDPE and NFPA 286. Checked 2026-10-27.
+- [Bobrick, Fact Sheet on ICC and NFPA Model Code Revisions](https://www.bobrick.com/wp-content/uploads/FACT_SHEET_ICC_IFC_AND_NFPA_MODEL_CODE_REVISIONS-1.pdf): HDPE and NFPA 286. Checked 2026-10-27.
+- [Bobrick privacy options](https://www.bobrick.com/products/toilet-partitions-cubicle-systems/privacy/): 58" panels at 12", gap reasons. Checked 2026-10-27.
+- [ASI Global Partitions, The Privacy Gap report](https://asi-globalpartitions.com/the-privacy-gap-report/): why gaps exist. Checked 2026-10-26; not re-checked 2026-10-27 (the site returned 403).
+- [Bobrick 1080 Series technical data sheet](https://www.bobrick.com/wp-content/uploads/1080_td.pdf): mounting styles. Checked 2026-10-27.
+- Part thickness, from [Bathroom Partition Parts](/hardware/parts): sources listed on that page. Checked 2026-10-26.
+- Current nextpartitions.com pages /faq, /service-area, /guides/standard-sizes, /guides/bathroom-stall-dimensions, /get-a-quote. Checked 2026-10-27.
+
+<!-- For Marc -->
+
 ## Checked 2026-10-27
 
 - ADA 2010 Standards text confirmed: 404.2.3 (32 inch clear width), 604.8.1.1 (60 wide; 56 deep wall hung, 59 deep floor mounted), 604.8.1.4 (9 inch toe clearance, 12 inch for children's compartments, with exceptions for larger compartments).
@@ -100,20 +115,6 @@ We don't install, so scheduling is between you and your installer. Draft: "Insta
 ### How long do restaurant partitions take to ship? (DRAFT)
 Same lead-time table as above.
 
-## Sources
-
-Original sources, as first checked for the linked pages:
-
-- [2010 ADA Standards for Accessible Design, U.S. Access Board](https://www.access-board.gov/ada/): 404.2.3, 604.8.1.1, 604.8.1.4. Checked 2026-10-27.
-- [Bobrick, Specifying Code-Compliant Toilet Partitions (CEU)](https://www.bobrick.com/wp-content/uploads/Bobrick_Toilet-Partitions_CEU.pdf): materials, HDPE and NFPA 286. Checked 2026-10-27.
-- [Bobrick, Fact Sheet on ICC and NFPA Model Code Revisions](https://www.bobrick.com/wp-content/uploads/FACT_SHEET_ICC_IFC_AND_NFPA_MODEL_CODE_REVISIONS-1.pdf): HDPE and NFPA 286. Checked 2026-10-27.
-- [Bobrick privacy options](https://www.bobrick.com/products/toilet-partitions-cubicle-systems/privacy/): 58" panels at 12", gap reasons. Checked 2026-10-27.
-- [ASI Global Partitions, The Privacy Gap report](https://asi-globalpartitions.com/the-privacy-gap-report/): why gaps exist. Checked 2026-10-26; not re-checked 2026-10-27 (the site returned 403).
-- [Bobrick 1080 Series technical data sheet](https://www.bobrick.com/wp-content/uploads/1080_td.pdf): mounting styles. Checked 2026-10-27.
-- Part thickness, from [Bathroom Partition Parts](/hardware/parts): sources listed on that page. Checked 2026-10-26.
-- Current nextpartitions.com pages /faq, /service-area, /guides/standard-sizes, /guides/bathroom-stall-dimensions, /get-a-quote. Checked 2026-10-27.
-
-<!-- For Marc -->
 ## Corrections to the current page
 
 - The saved page does have answers (they were in the export); the industry check was wrong that they were missing. Checked each against sources.
