@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Installation hardware test sheet</title>
+<!-- Every part from hardware.js on a studio card, large, for checking the models. ?hw=<path> loads another copy of the
+     module (e.g. out/before/hardware.js, the old one) so the two can be compared; ?only=a,b limits the parts. -->
+<script type="importmap">
+{ "imports": { "three": "/design/render3d/node_modules/three/build/three.module.js", "three/addons/": "/design/render3d/node_modules/three/examples/jsm/" } }
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font-family:Inter,system-ui,sans-serif;color:#1c0e05;width:1920px;padding:40px 48px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.02em}
+.sub{font-size:20px;color:#7a6a5e;margin:6px 0 28px}
+h2{font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fe7802;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{position:relative;background:#f6f5f3;border-radius:6px;overflow:hidden}
+.card img{display:block;width:100%;aspect-ratio:4/3}
+.card b{position:absolute;left:16px;bottom:12px;font-size:21px;font-weight:700}
+.card i{position:absolute;right:14px;top:12px;font-style:normal;font-size:15px;font-weight:700;color:#fff;background:#fe7802;padding:3px 8px;border-radius:4px}
+.card.none{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;color:#a99b8f;font-size:20px}
+</style>
+</head>
+<body>
+<h1 id="title">Installation hardware</h1>
+<div class="sub" id="sub"></div>
+<div id="out"></div>
+<script type="module">
+import * as THREE from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+const q = new URLSearchParams(location.search)
+const src = q.get('hw') ?? './hardware.js'
+const HW = await import(src.startsWith('.') || src.startsWith('/') ? src : './' + src)
+document.getElementById('sub').textContent = q.get('label') ?? (q.get('hw') ? 'Before: ' + src : 'After: hardware.js')
+
+// [section, name, () => model, new?]
+const set = (a, b) => () => { const g = new THREE.Group(); a.forEach((m) => g.add(m)); b?.(g.children); return g }
+const PARTS = [
+  ['Fasteners', 'Pan-head screw', () => HW.screw(1.1)],
+  ['Fasteners', 'Flat-head screw', () => HW.flatScrew(1.1), 1],
+  ['Fasteners', 'Hex lag bolt', () => HW.lagBolt(), 1],
+  ['Fasteners', 'Wall plug', () => HW.plug()],
+  ['Fasteners', 'Sex bolt barrel', () => HW.throughBolt()],
+  ['Fasteners', 'Barrel nut', () => HW.barrelNut()],
+  ['Fasteners', 'Hex nut', () => HW.nut(0.42, 0.32)],
+  ['Fasteners', 'Washer', () => HW.washer(0.6, 0.07)],
+  ['Fasteners', 'Star washer', () => HW.starWasher(), 1],
+  ['Fasteners', 'Threaded stud', () => HW.stud(3)],
+  ['Fasteners', 'Leveling bolt', () => HW.levelBolt()],
+  ['Fasteners', 'Nylon bushing', () => HW.bushing(), 1],
+  ['Fasteners', 'Nylon spacer', () => HW.spacer(), 1],
+  ['Brackets', 'Angle bracket', () => HW.angle()],
+  ['Brackets', 'Pilaster angle', () => HW.angle(0.75, 1.5, 2)],
+  ['Brackets', 'Floor L-bracket', () => HW.angle(1.1, 2.2, 2)],
+  ['Brackets', 'U-bracket', () => HW.channel(0.5, 1.5, 2.4)],
+  ['Brackets', 'Two-ear bracket', () => HW.earBracket(2), 1],
+  ['Brackets', 'One-ear bracket', () => HW.earBracket(1), 1],
+  ['Brackets', 'Leveling bracket', () => HW.levelBracket(8)],
+  ['Brackets', 'Headrail bracket', () => HW.railBracket()],
+  ['Brackets', 'Pilaster-top saddle', () => HW.saddle({ gap: 1.25, w: 2, drop: 1.25 }), 1],
+  ['Brackets', 'Shoe clip', () => HW.shoeClip()],
+  ['Brackets', 'Sprung shoe clip', () => HW.shoeClipSprung()],
+  ['Brackets', 'Pilaster shoe', () => HW.shoe()],
+  ['Door hardware', 'Hinge set', () => { const g = new THREE.Group(), a = HW.hingeLeaf(1.4), b = HW.hingeLeaf(1.8), k = HW.knuckle(); a.position.x = -1.65; b.position.x = 0.25; k.rotation.x = Math.PI / 2; g.add(a, b, k); return g }],
+  ['Door hardware', 'Hinge knuckle', () => HW.knuckle()],
+  ['Door hardware', 'Wrap-around hinge', () => HW.wrapLeaf(1, 1.8)],
+  ['Door hardware', 'Gravity hinge bracket', () => HW.gravityBracket(1)],
+  ['Door hardware', 'Gravity hinge, top', () => HW.gravityBracket(-1)],
+  ['Door hardware', 'Nylon cam', () => HW.hingeCam()],
+  ['Door hardware', 'Hinge pin', () => HW.hingePin()],
+  ['Door hardware', 'Slide latch', () => HW.slideLatch()],
+  ['Door hardware', 'Keeper', () => HW.keeper()],
+  ['Door hardware', 'Door pull', () => HW.pull()],
+  ['Door hardware', 'Coat hook', () => HW.coatHook()],
+  ['Door hardware', 'Door bumper', () => HW.bumper()],
+]
+const only = q.get('only')?.split(',')
+
+const W = 900, H = 675
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true })
+renderer.setPixelRatio(1); renderer.setSize(W, H)
+renderer.outputColorSpace = THREE.SRGBColorSpace
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.85
+// the same studio as the kit cards in the videos
+const kits = new HW.Kits(W, H)
+kits.setEnv(renderer, RoomEnvironment)
+const scene = kits.scene, camera = new THREE.PerspectiveCamera(26, W / H, 0.1, 400)
+const out = document.getElementById('out')
+let section = null, grid = null
+for (const [sec, name, make, isNew] of PARTS) {
+  if (only && !only.includes(name)) continue
+  if (sec !== section) { section = sec; const h = document.createElement('h2'); h.textContent = sec; out.append(h); grid = document.createElement('div'); grid.className = 'grid'; out.append(grid) }
+  let o = null
+  try { o = make() } catch { o = null }
+  if (!o) { const d = document.createElement('div'); d.className = 'card none'; d.textContent = name + ': not in this version'; grid.append(d); continue }
+  // centre it, turn it to a three-quarter view, frame it
+  const holder = new THREE.Group(), inner = new THREE.Group(); inner.add(o)
+  inner.rotation.set(0.5, 0.6 + 0.0, 0.2); holder.add(inner); scene.add(holder)
+  const b = new THREE.Box3().setFromObject(holder), c = new THREE.Vector3(), s = new THREE.Vector3(); b.getCenter(c); b.getSize(s)
+  inner.position.sub(c)
+  const k = 9.5 / Math.max(s.x, s.y, s.z); holder.scale.setScalar(k)
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false }))
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = -s.y * k / 2 - 0.4; shadow.scale.set(s.x * k * 1.2 + 1, s.z * k * 1.2 + 1, 1); scene.add(shadow)
+  camera.position.set(0, 3.6, 22); camera.lookAt(0, -0.6, 0)
+  renderer.render(scene, camera)
+  const img = new Image(); img.src = renderer.domElement.toDataURL('image/png')
+  const card = document.createElement('div'); card.className = 'card'; card.append(img)
+  const lb = document.createElement('b'); lb.textContent = name; card.append(lb)
+  if (isNew && !q.get('hw')) { const t = document.createElement('i'); t.textContent = 'New'; card.append(t) }
+  grid.append(card)
+  scene.remove(holder, shadow)
+}
+function blobTex() {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128
+  const g = cv.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+  r.addColorStop(0, 'rgba(0,0,0,0.4)'); r.addColorStop(0.5, 'rgba(0,0,0,0.15)'); r.addColorStop(1, 'rgba(0,0,0,0)')
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128)
+  return new THREE.CanvasTexture(cv)
+}
+await Promise.all([...document.images].map((i) => i.decode().catch(() => {})))
+window.__ready = true
+</script>
+</body>
+</html>
